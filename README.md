@@ -49,5 +49,5 @@
 - ビルド不要の静的サイト。`python -m http.server` で動く
 - 曲データ: `tools/src-artists.mjs`（アーティストプール）と `tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋）を編集 → `node tools/build-songs.mjs` で iTunes Search API から試聴URLを取得して `data/songs.json` を生成（iTunes APIは1分に約20回の制限があるため数十分かかる。取得済みは `tools/itunes-cache.json` にキャッシュ）
 - 曲を追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
-- テスト: `node --test test/`
+- テスト: `node --test test/game.test.mjs`
 - 音源は iTunes の30秒試聴（多くはサビ付近から始まる）

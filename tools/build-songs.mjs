@@ -42,7 +42,7 @@ for (const [title, titleYomi, artist, artistYomi, artistAliases, year, titleAlia
 let cache = {};
 try { cache = JSON.parse(await readFile(CACHE, 'utf8')); } catch {}
 
-const BAD = /(instrumental|inst\.|karaoke|カラオケ|off vocal|オフボーカル|live|ライブ|remix|acoustic|demo|tv size|tv ver|short ver|music box|オルゴール|cover)/i;
+const BAD = /(instrumental|inst\.|karaoke|カラオケ|off vocal|オフボーカル|live|ライブ|remix|acoustic|demo|tv size|tv ver|short ver|music box|first take|オルゴール|cover)/i;
 
 async function search(term) {
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=25`;
