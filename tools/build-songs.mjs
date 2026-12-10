@@ -1,4 +1,6 @@
-// 曲マスタ（手書き）→ iTunes Search API で試聴URLを解決 → data/songs.json
+// 曲マスタ → data/songs.json
+//  1. 手書き（src-artists / src-artists-extra / src-hits2026）: iTunes Search API で試聴URLを解決
+//  2. Apple Music プレイリスト由来（tools/applemusic.json。先に import-applemusic.mjs を実行）を統合
 // 使い方: node tools/build-songs.mjs        （キャッシュ済みはスキップ）
 //         node tools/build-songs.mjs --retry （失敗分だけ再検索）
 import { readFile, writeFile } from 'node:fs/promises';
@@ -6,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { ARTISTS } from './src-artists.mjs';
 import { HITS_2026 } from './src-hits2026.mjs';
+import { EXTRA_SONGS, NEW_ARTISTS } from './src-artists-extra.mjs';
 import { normalize, isMatch } from '../js/match.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,9 +21,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---- 曲リスト組み立て（重複は統合） ----
 const songs = new Map();
 const keyOf = (artist, title) => normalize(artist.split(',')[0]) + '|' + normalize(title);
+// Apple Music 側は「A & B」表記が多いので、先頭アーティストのキーでも照合する
+const mainArtist = (a) => a.split(/\s*[,×]\s*|\s+&\s+/)[0];
+const appleKeys = (a) => [keyOf(a.artist, a.title), keyOf(mainArtist(a.artist), a.title)];
+
+// 手書き: 既存アーティストに追加曲を足し、新規アーティストを加える
+const ALL_ARTISTS = [...ARTISTS, ...NEW_ARTISTS].map(([n, y, al, g, list]) => [n, y, al, g, [...list, ...(EXTRA_SONGS[n] || [])]]);
+const unknownExtra = Object.keys(EXTRA_SONGS).filter((n) => !ALL_ARTISTS.some((a) => a[0] === n));
+if (unknownExtra.length) throw new Error('EXTRA_SONGS のアーティスト名が不一致: ' + unknownExtra.join(', '));
+
+// Apple Music 由来（試聴URL取得済み）
+let apple = [];
+try { apple = JSON.parse(await readFile(join(ROOT, 'tools', 'applemusic.json'), 'utf8')); } catch { console.warn('applemusic.json なし（import-applemusic.mjs 未実行）'); }
+const appleByKey = new Map(apple.flatMap((a) => appleKeys(a).map((k) => [k, a])));
 
 const artists = [];
-for (const [name, yomi, aliases, genre, list] of ARTISTS) {
+for (const [name, yomi, aliases, genre, list] of ALL_ARTISTS) {
   const ids = [];
   for (const [title, titleYomi, year, titleAliases = []] of list) {
     const key = keyOf(name, title);
@@ -29,7 +45,7 @@ for (const [name, yomi, aliases, genre, list] of ARTISTS) {
     }
     ids.push(key);
   }
-  artists.push({ name, yomi, genre, keys: ids });
+  artists.push({ name, yomi, aliases, genre, keys: ids });
 }
 for (const [title, titleYomi, artist, artistYomi, artistAliases, year, titleAliases = []] of HITS_2026) {
   const key = keyOf(artist, title);
@@ -72,6 +88,8 @@ for (const [key, s] of list) {
   done++;
   const c = cache[key];
   if (c && (c.preview || !RETRY)) continue;
+  const ap = appleByKey.get(key);
+  if (ap) { cache[key] = { preview: ap.preview, artwork: ap.artwork, itTitle: ap.title, itArtist: ap.artist }; continue; }
   if (OFFLINE) continue;
   const mainArtist = s.artist.split(',')[0];
   let r = pick(await search(`${mainArtist} ${s.title}`), s);
@@ -82,6 +100,49 @@ for (const [key, s] of list) {
   await writeFile(CACHE, JSON.stringify(cache, null, 1));
 }
 
+await writeFile(CACHE, JSON.stringify(cache, null, 1));
+
+// ---- Apple Music 由来の統合 ----
+// 既存アーティストの曲ならそのアーティストに所属、そうでなければ新規（3曲以上で選択肢に出す）
+const artistIndex = new Map();
+for (const a of artists) for (const n of [a.name, a.yomi, ...a.aliases]) if (n) artistIndex.set(normalize(n), a);
+const appleGroups = new Map();
+let appleAdded = 0, appleDup = 0;
+for (const ap of apple) {
+  const [key, key2] = appleKeys(ap);
+  const exist = songs.get(key) || songs.get(key2);
+  if (exist) { // 手書きと重複: 最新リスト入りなら最新扱いに
+    if (ap.latest) exist.hit2026 = true;
+    appleDup++;
+    continue;
+  }
+  const main = mainArtist(ap.artist);
+  const owner = artistIndex.get(normalize(ap.artist)) || artistIndex.get(normalize(main));
+  const s = {
+    id: '', title: ap.title, titleYomi: ap.titleYomi, titleAliases: ap.titleAliases,
+    artist: owner ? owner.name : ap.artist, artistYomi: owner ? owner.yomi : ap.artistYomi,
+    artistAliases: owner ? owner.aliases : ap.artistAliases, genre: owner ? owner.genre : ap.genre,
+    year: ap.year, yearApprox: ap.yearApprox || undefined, pool: true, hit2026: !!ap.latest,
+  };
+  songs.set(key, s);
+  cache[key] = { preview: ap.preview, artwork: ap.artwork };
+  if (owner) owner.keys.push(key);
+  else {
+    const g = appleGroups.get(normalize(ap.artist)) || { name: ap.artist, yomi: ap.artistYomi, aliases: ap.artistAliases, genres: [], keys: [] };
+    g.genres.push(ap.genre);
+    g.keys.push(key);
+    appleGroups.set(normalize(ap.artist), g);
+  }
+  appleAdded++;
+}
+for (const g of appleGroups.values()) {
+  if (g.keys.length < 3) continue;
+  const genre = Object.entries(g.genres.reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1])[0][0];
+  artists.push({ name: g.name, yomi: g.yomi, aliases: g.aliases, genre, keys: g.keys });
+}
+console.log(`Apple Music 由来: 追加 ${appleAdded}曲 / 手書きと重複 ${appleDup}曲`);
+const list2 = [...songs.entries()];
+
 // ---- 出力 ----
 function stableId(key) {
   let h = 0x811c9dc5;
@@ -90,7 +151,7 @@ function stableId(key) {
 }
 const out = [];
 let n = 0;
-for (const [key, s] of list) {
+for (const [key, s] of list2) {
   const c = cache[key];
   if (!c?.preview) { fail.push(`${s.artist} / ${s.title}`); continue; }
   if (!s.titleYomi && !/^[぀-ヿー\s]+$/.test(s.title)) console.warn('読みなし(カナ以外):', s.title);
@@ -105,5 +166,5 @@ const artistsOut = artists
 for (const s of out) delete s.key;
 
 await writeFile(OUT, JSON.stringify({ builtAt: new Date().toISOString(), artists: artistsOut, songs: out }, null, 0));
-console.log(`\n出力: ${out.length}曲 / アーティスト${artistsOut.length}組 / 2026ヒット${out.filter((s) => s.hit2026).length}曲`);
+console.log(`\n出力: ${out.length}曲 / アーティスト${artistsOut.length}組 / 最新ヒット${out.filter((s) => s.hit2026).length}曲`);
 if (fail.length) console.log(`\n解決失敗 ${fail.length}件:\n` + fail.join('\n'));

@@ -2266,5 +2266,1163 @@
  },
  "チヤンミナ|sadsong": {
   "preview": null
+ },
+ "mrchildren|sign": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2c/34/a4/2c34a4fb-9abb-a317-ffbf-fe296661d388/mzaf_12107364714696242037.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/c0/73/e3c0732d-a0ea-bb1f-e08c-ba4c392970df/dj.vwvtxzla.jpg/300x300bb.jpg",
+  "itTitle": "Sign",
+  "itArtist": "Mr.Children"
+ },
+ "bz|今夜月ノ見エル丘ニ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/68/f5/16/68f516f1-01dd-6bfc-6e8e-c6e3cc746294/mzaf_737226102774676319.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1a/9f/ab/1a9fab6f-0db2-315c-4bfe-75a40e716e25/dj.zbywctsr.jpg/300x300bb.jpg",
+  "itTitle": "今夜月の見える丘に",
+  "itArtist": "B'z"
+ },
+ "larcenciel|stayaway": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/3f/8d/ef3f8d2a-9bde-d1b7-b2e0-e364ea07a1bf/mzaf_9991611546531483584.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/33/2a/32/332a32ef-5f09-9b6c-a064-e206875a97a7/jacket_KSXX00446B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "STAY AWAY",
+  "itArtist": "L'Arc-en-Ciel"
+ },
+ "宇多田ヒカル|canyoukeepasecret": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/56/00/345600d4-4314-e8f6-327b-ee461f79ce4f/mzaf_4377217079912005484.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c9/cd/39/c9cd39f8-fa43-1ecb-3781-651fdab6dded/00602577364952.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Can You Keep A Secret?",
+  "itArtist": "宇多田ヒカル"
+ },
+ "浜崎アユミ|voyage": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/ff/cd/56ffcdf4-9266-0bd6-195a-a2085d106eeb/mzaf_11429536287079166559.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music22/v4/87/f0/dc/87f0dcdc-0282-57fe-9851-88e2fcedd08c/ANTCD-18879.jpg/300x300bb.jpg",
+  "itTitle": "Voyage",
+  "itArtist": "浜崎あゆみ"
+ },
+ "orangerange|イケナイ太陽": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/44/ac/a744ac6b-f81c-b061-1dc6-dfd67ccbb2e4/mzaf_13704085025977389199.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6b/50/9c/6b509c4b-6550-40f7-2086-008eaed86c5f/jacket_SRCL07315B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "イケナイ太陽",
+  "itArtist": "ORANGE RANGE"
+ },
+ "イキモノガカリ|ジヨイフル": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/36/6a/2c366a96-5815-15fc-68ba-59b42cbb4787/mzaf_14556378596565114422.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/84/e9/05/84e905ff-2d52-d0c3-8cd5-db7c182caae7/jacket_ESCL03356B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "じょいふる",
+  "itArtist": "いきものがかり"
+ },
+ "イキモノガカリ|風ガ吹イテイル": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/0c/02/9b0c0283-56a9-670e-9062-e3b2ce4bb380/mzaf_12506271793476807340.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/89/72/1d8972f3-b7fc-01bf-054f-f4ec6611a85b/jacket_ESCL04091B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "風が吹いている",
+  "itArtist": "いきものがかり"
+ },
+ "sekainoowari|眠リ姫": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/68/6a/43/686a437d-f7a7-4b04-4cca-4ea982f322c8/mzaf_12920241644518693995.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/39/f5/1f/39f51fe9-a092-5122-617f-b54839acc849/TFCC-89382.jpg/300x300bb.jpg",
+  "itTitle": "眠り姫",
+  "itArtist": "SEKAI NO OWARI"
+ },
+ "ユズ|夏色": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/b9/15/a0b9153c-75f6-0f43-d69d-412e09bf7734/mzaf_6720718835730406897.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b5/5f/90/b55f90b8-ab04-5706-4351-ff08766c27cc/mzi.lagpuavg.jpg/300x300bb.jpg",
+  "itTitle": "夏色",
+  "itArtist": "ゆず"
+ },
+ "ユズ|栄光ノ架橋": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/47/dd/7a47ddfc-cd98-338a-2b75-ab5aa51aaf33/mzaf_8413874697143259657.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c2/0b/7b/mzi.nnnmthmk.jpg/300x300bb.jpg",
+  "itTitle": "栄光の架橋",
+  "itArtist": "ゆず"
+ },
+ "ユズ|雨ノチ晴レルヤ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/10/f4/1d10f443-b376-3366-cb4b-538c0628f2d9/mzaf_2523534678388782140.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/8e/cf/5c/8ecf5c6f-8240-4602-ed5d-ca2506615458/SNCC86926_SHINSEKAI.jpg/300x300bb.jpg",
+  "itTitle": "雨のち晴レルヤ",
+  "itArtist": "ゆず"
+ },
+ "everylittlething|fragile": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a7/6b/95/a76b9524-fc6e-57f7-065e-d95bcc78477c/mzaf_72985177180528701.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/73/7b/1f/737b1f24-bb36-de3c-5ff7-7d032218f32e/ANTCD-15003.jpg/300x300bb.jpg",
+  "itTitle": "fragile",
+  "itArtist": "Every Little Thing"
+ },
+ "everylittlething|出逢ツタ頃ノヨウニ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/8c/45/b98c4565-0153-266f-7a6a-ec520c247660/mzaf_12224596620379866691.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/f9/50/74f95055-edae-e10d-d82f-eedb5308e129/s05.lhjtrxsn.jpg/300x300bb.jpg",
+  "itTitle": "出逢った頃のように",
+  "itArtist": "Every Little Thing"
+ },
+ "globe|departures": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/a5/f6/4ba5f6b2-dbe9-8f97-763d-37e2bf5b6525/mzaf_6922425895598880254.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f5/c8/2d/f5c82d29-6c5c-b257-ea79-ade98601ee0f/s05.tbydvsua.jpg/300x300bb.jpg",
+  "itTitle": "DEPARTURES",
+  "itArtist": "globe"
+ },
+ "globe|feellikedance": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/dd/b2/f9ddb224-06cc-ccad-8f9c-e4d639e22e3a/mzaf_13467215767674034970.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f5/c8/2d/f5c82d29-6c5c-b257-ea79-ade98601ee0f/s05.tbydvsua.jpg/300x300bb.jpg",
+  "itTitle": "Feel Like dance",
+  "itArtist": "globe"
+ },
+ "speed|bodysoul": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/96/0c/bf960cef-8771-b89b-887b-9f33232b9f8b/mzaf_8846742690997372324.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/79/e2/0d/79e20d1b-d075-8891-0cef-06b41b5ffd78/mzi.pohobzdm.jpg/300x300bb.jpg",
+  "itTitle": "Body & Soul",
+  "itArtist": "SPEED"
+ },
+ "モニング娘|loveマシン": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/80/7b/c3/807bc371-bdcc-fe0a-be31-6624667f29c2/mzaf_2069769224430918723.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/f3/6f/66/mzi.yodrcfrr.jpg/300x300bb.jpg",
+  "itTitle": "LOVEマシーン",
+  "itArtist": "モーニング娘。"
+ },
+ "exile|choochootrain": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/1a/b6/fc1ab68f-fd52-658a-fb82-85cbbd8fe334/mzaf_4560820848552115145.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/a9/05/d6/mzi.wlkxzobl.jpg/300x300bb.jpg",
+  "itTitle": "Choo Choo TRAIN",
+  "itArtist": "EXILE"
+ },
+ "exile|risingsun": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/8d/9a/d88d9a4f-6c42-aab6-fdc9-df9f6ef3426c/mzaf_10849826956723488628.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/72/3d/d0723d16-9d68-e53a-96b5-a72e4c92a5ba/RZCD-46940.jpg/300x300bb.jpg",
+  "itTitle": "Rising Sun",
+  "itArtist": "EXILE"
+ },
+ "aquatimez|虹": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/74/b7/e174b743-b6c9-9314-5612-90a022573e5f/mzaf_10600330123114625451.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b8/c9/63/b8c963b1-4f29-8e76-0101-c6c1d6cc1425/4988010034696.jpg/300x300bb.jpg",
+  "itTitle": "虹",
+  "itArtist": "Aqua Timez"
+ },
+ "サカナクシヨン|アイデンテイテイ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/12/a7/c512a74f-f682-59d3-896a-92fb99e9cff3/mzaf_3777547062267024758.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/74/1c/25/741c25f1-ffb7-ecbc-d289-3154ea96f499/mzi.qlgjquao.jpg/300x300bb.jpg",
+  "itTitle": "アイデンティティ",
+  "itArtist": "サカナクション"
+ },
+ "saucydog|シンデレラボイ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/23/61/ae2361fe-18ff-5f3a-06f3-c86217f77512/mzaf_9822116209353992670.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/5c/85/d95c85ae-0227-9b9b-0d6d-ae1e45bb1ee5/25UMGIM98719.rgb.jpg/300x300bb.jpg",
+  "itTitle": "シンデレラボーイ",
+  "itArtist": "Saucy Dog"
+ },
+ "マカロニエンピツ|ナンデモナイヨ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/cb/80/c6cb8008-f87b-e359-8f9e-fb6117433136/mzaf_9979159786607019721.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d7/54/f7/d754f7c0-e818-a551-3584-545300336f3c/4517331073000.jpg/300x300bb.jpg",
+  "itTitle": "なんでもないよ、",
+  "itArtist": "マカロニえんぴつ"
+ },
+ "dish|猫": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/05/7e/d1057e92-bf11-019e-e94d-a21dff2f89f0/mzaf_10427740254087204357.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/e0/c3/f8e0c344-3035-ce6c-aaf4-9efd2cfb8a4b/jacket_SRXX02423B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "猫",
+  "itArtist": "DISH//"
+ },
+ "サザンオルスタズ|希望ノ轍": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/02/52/bc02522e-651a-b864-062a-f30a1ab62a4e/mzaf_14174318479923729747.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/1d/85/cd/1d85cd11-48db-8ca2-8c58-ff0900a1bac1/VEATP-31058.jpg/300x300bb.jpg",
+  "itTitle": "希望の轍",
+  "itArtist": "サザンオールスターズ"
+ },
+ "サザンオルスタズ|エロテイカセブン": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/f9/c4/4df9c43f-bf67-b500-458c-13ea69193278/mzaf_5613897551882422845.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/9f/15/16/9f15165a-24cc-4da3-a29a-edecbdddcf8e/VEATP-30860.jpg/300x300bb.jpg",
+  "itTitle": "エロティカ・セブン EROTICA SEVEN",
+  "itArtist": "サザンオールスターズ"
+ },
+ "サザンオルスタズ|loveaffair秘密ノデト": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/7f/33/087f336d-dc4d-0451-aea2-0085071d3d8b/mzaf_4881262877675167304.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/d2/9d/14/d29d1498-4f74-9330-ff5e-36ba33d0e531/VEATP-31060.jpg/300x300bb.jpg",
+  "itTitle": "LOVE AFFAIR~秘密のデート",
+  "itArtist": "サザンオールスターズ"
+ },
+ "mrchildren|終ワリナキ旅": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/aa/74/9f/aa749f37-5fc1-410a-2b32-be697bbf0ba3/mzaf_9045763584181825075.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/7e/5e/9b7e5e86-e4fa-722c-58ec-2a46f4da5445/dj.toijfdmn.jpg/300x300bb.jpg",
+  "itTitle": "終わりなき旅",
+  "itArtist": "Mr.Children"
+ },
+ "mrchildren|抱キシメタイ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/0f/92/bd/0f92bda8-e90f-c72c-1f9e-cb6e92841bdc/mzaf_16441508201061849950.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4a/00/f0/4a00f00c-775c-2e57-3f94-0ea1e06216bb/dj.rgydjnvo.jpg/300x300bb.jpg",
+  "itTitle": "抱きしめたい",
+  "itArtist": "Mr.Children"
+ },
+ "bz|イツカノメリクリスマス": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/d0/b6/f8/d0b6f811-f6fe-5206-321e-500d852fbd3b/mzaf_11589793057081817859.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a3/68/57/a36857ca-c15d-001e-1fae-a6db10cd2274/BMCR-9015.jpg/300x300bb.jpg",
+  "itTitle": "いつかのメリークリスマス",
+  "itArtist": "B'z"
+ },
+ "bz|ネガイ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/ac/be/d9acbedf-8208-ca18-348a-2ce5f427a816/mzaf_4319931765750704490.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c8/33/0f/c8330fd7-b55f-adf3-5eac-70785a8eee75/BMCV_8022.jpg/300x300bb.jpg",
+  "itTitle": "ねがい",
+  "itArtist": "B'z"
+ },
+ "スピツツ|渚": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/e7/ae/19e7ae0a-7a39-0a6e-b13f-aa9cc5fabde5/mzaf_10305896917244154529.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9a/26/3b/9a263bc6-cebd-04df-c362-2a0868d277dd/00602557728743.rgb.jpg/300x300bb.jpg",
+  "itTitle": "渚",
+  "itArtist": "スピッツ"
+ },
+ "スピツツ|君ガ思イ出ニナル前ニ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/e5/65/a7e56528-318c-faf5-b7c9-d735972fb2a0/mzaf_7581007428177300537.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9a/26/3b/9a263bc6-cebd-04df-c362-2a0868d277dd/00602557728743.rgb.jpg/300x300bb.jpg",
+  "itTitle": "君が思い出になる前に",
+  "itArtist": "スピッツ"
+ },
+ "スピツツ|スタゲイザ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2e/61/68/2e61687f-2f23-fefb-f538-203050a55373/mzaf_15948503672087246181.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/d4/12/08d412fa-1959-1db8-76be-cf4c12be6d37/00602557728750.rgb.jpg/300x300bb.jpg",
+  "itTitle": "スターゲイザー",
+  "itArtist": "スピッツ"
+ },
+ "glay|soullove": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/8b/c4/eb8bc473-e130-59b5-380c-3992c4b42afb/mzaf_11883507818626393033.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/9c/22/2f/9c222f06-cbfe-127c-d17d-783694f8f639/SOUL_LOVE_itunes.jpg/300x300bb.jpg",
+  "itTitle": "SOUL LOVE",
+  "itArtist": "GLAY"
+ },
+ "glay|ズツト2人デ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/89/52/a489527c-5a63-ff5f-14d4-e5ddc44aa2b1/mzaf_3465934076375911349.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/cb/d7/b1/cbd7b1eb-4905-2431-bda8-f0d9b9251e74/2_itunes.jpg/300x300bb.jpg",
+  "itTitle": "ずっと2人で…",
+  "itArtist": "GLAY"
+ },
+ "glay|春オ愛スル人": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/84/f4/64/84f46415-f1ff-d920-e833-f725377e3dbd/mzaf_7842153343436598339.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/5e/35/be5e35e5-4d94-3047-b2fe-a027ad58f7ac/DRIVE_itunes.jpg/300x300bb.jpg",
+  "itTitle": "春を愛する人",
+  "itArtist": "GLAY"
+ },
+ "larcenciel|blurryeyes": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/e3/eb/2fe3eb6e-479c-5861-a1bb-dd2e804431da/mzaf_14419517547164521810.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c8/03/8e/c8038e0a-032c-3b5c-0986-b8c5cbc70643/jacket_KSXX00157B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "Blurry Eyes",
+  "itArtist": "L'Arc-en-Ciel"
+ },
+ "larcenciel|winterfall": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/ab/f2/3babf2c0-3bfa-6eaa-03cb-2f14c4775fb6/mzaf_5252041198879788428.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/d6/17/e5d61706-785b-8f7d-dc34-407033246076/jacket_KSXX00448B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "winter fall",
+  "itArtist": "L'Arc-en-Ciel"
+ },
+ "宇多田ヒカル|光": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/38/3a/cb383ad2-7eef-b623-7c33-7479400922d5/mzaf_8413778649436544315.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/56/a0/60/56a06095-5611-a2e9-2166-3c3d433fc431/00602567242031.rgb.jpg/300x300bb.jpg",
+  "itTitle": "光",
+  "itArtist": "宇多田ヒカル"
+ },
+ "宇多田ヒカル|onelastkiss": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/dd/77/bfdd7768-60c4-fb14-9b6e-9faffee9bf37/mzaf_10150445025855385740.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0a/e9/a2/0ae9a2d9-3276-825b-cc16-ca494011531c/24UMGIM13711.rgb.jpg/300x300bb.jpg",
+  "itTitle": "One Last Kiss",
+  "itArtist": "宇多田ヒカル"
+ },
+ "浜崎アユミ|appears": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/11/1e/d3111e84-6a01-e8c4-e042-228aeb1c9f1d/mzaf_890712827590010341.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/6f/a9/306fa96a-e348-0378-e1ab-e4eea8140b0d/ANTCD-18720.jpg/300x300bb.jpg",
+  "itTitle": "appears",
+  "itArtist": "浜崎あゆみ"
+ },
+ "浜崎アユミ|independent": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/fe/d7/c0fed70c-72ea-0b3e-44ec-2751471f0261/mzaf_15933599096194612941.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/16/28/3b/16283b11-f09b-29e6-7828-7b12366f2781/dj.dfyzybtf.jpg/300x300bb.jpg",
+  "itTitle": "independent",
+  "itArtist": "浜崎あゆみ"
+ },
+ "dreamscometrue|晴レタライイネ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/42/b4/df42b45f-167f-c2fc-4cfd-edeade676957/mzaf_12789441497681370404.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b5/87/99/b5879954-774c-63fc-a0c8-f597bdc0bd61/jacket_ESCB01350B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "晴れたらいいね",
+  "itArtist": "DREAMS COME TRUE"
+ },
+ "dreamscometrue|大阪lover": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/5c/d8/ab5cd8fb-aa07-9368-776a-94d1388b29a9/mzaf_17730229824479675664.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0f/6b/5d/0f6b5dda-7da6-e1e1-2a8e-0642e730bbec/00044002557957.rgb.jpg/300x300bb.jpg",
+  "itTitle": "大阪LOVER",
+  "itArtist": "DREAMS COME TRUE"
+ },
+ "dreamscometrue|ヤサシイキスオシテ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/b9/5a/f6b95a52-cd85-62cf-e66c-7a75b6e36ce5/mzaf_14614135797460666047.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/39/35/23/39352367-c320-e3b4-8472-ca900fe86eb7/00044002558091.rgb.jpg/300x300bb.jpg",
+  "itTitle": "やさしいキスをして",
+  "itArtist": "DREAMS COME TRUE"
+ },
+ "misia|明日ヘ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/f9/2e/a3f92e95-db5a-233a-10c0-51d26dd6d080/mzaf_11566774550702035998.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b8/96/c2/b896c2da-721d-6088-f886-648c65ea0862/4988027902735.jpg/300x300bb.jpg",
+  "itTitle": "明日へ",
+  "itArtist": "MISIA"
+ },
+ "zard|キツト忘レナイ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/f3/52/caf3520b-4e2f-a8af-3c88-5ce093c488e3/mzaf_15760343951772915619.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/13/04/aa/1304aaf7-f549-a52f-0ffd-3dc5eaca994f/JBCJ-9055.jpg/300x300bb.jpg",
+  "itTitle": "きっと忘れない",
+  "itArtist": "ZARD"
+ },
+ "zard|dontyousee": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/fe/77/5cfe7766-70c3-c1df-249f-22550e833d0a/mzaf_4896966289329420424.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ee/8e/fb/ee8efbdf-395a-c3fd-9745-a2b99f6e5fa0/JBCJ-1013.jpg/300x300bb.jpg",
+  "itTitle": "Don't you see!",
+  "itArtist": "ZARD"
+ },
+ "zard|運命ノルレツト廻シテ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/65/13/55651307-455b-1c5d-a9ce-61bdec19f10f/mzaf_13008205328026501747.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4b/68/7b/4b687b97-c1c2-8cce-b3cb-e10c39d88c21/JBCJ-9076.jpg/300x300bb.jpg",
+  "itTitle": "運命のルーレット廻して",
+  "itArtist": "ZARD"
+ },
+ "orangerange|キズナ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/19/9e/47199ed9-0dc5-62e7-31b4-6f5b7430b7b3/mzaf_14072635705213985846.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/68/3c/7d/683c7dbc-f0fd-9a32-b5c7-43007b199b05/jacket_SRCL05953B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "キズナ",
+  "itArtist": "ORANGE RANGE"
+ },
+ "orangerange|ラブパレド": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/30/ef/c330efc0-d3ad-793f-84f1-9673f44a87d9/mzaf_8255571090375666183.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b3/13/d3/b313d3ad-5fd1-e82c-54b2-8d6b65a19e44/4988009061788.jpg/300x300bb.jpg",
+  "itTitle": "ラヴ・パレード",
+  "itArtist": "ORANGE RANGE"
+ },
+ "ケツメイシ|ライフイズビユテイフル": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/19/9c/28199c0e-88c6-e8b3-4224-d72e424b6a18/mzaf_11879508701185734723.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/dd/12/d2/dd12d2a1-3b53-b3cc-0d9b-2748e6b7a9ad/mzi.baxahysz.jpg/300x300bb.jpg",
+  "itTitle": "ライフイズビューティフル",
+  "itArtist": "ケツメイシ"
+ },
+ "ケツメイシ|君ニbump": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/58/bc/c058bcaa-59fa-40c6-c509-8fb834399e12/mzaf_8876051263026060998.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8e/b3/ce/8eb3ce41-3ae5-46bf-40d0-2d84fc04085f/mzi.aloqyuem.jpg/300x300bb.jpg",
+  "itTitle": "君にBUMP",
+  "itArtist": "ケツメイシ"
+ },
+ "イキモノガカリ|帰リタクナツタヨ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/f9/9d/4df99dca-b12a-4975-5bce-ceac73b7ca36/mzaf_5281050685685961288.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/2d/47/6f2d4707-7169-83d0-aa09-2c9bc6650a56/jacket_ESCL05560B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "帰りたくなったよ",
+  "itArtist": "いきものがかり"
+ },
+ "aiko|エリアシ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/32/b2/b132b205-ffb4-f4d2-6415-51ecf9926abe/mzaf_15598913277694589573.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/39/e1/2d/39e12d27-a080-b9b7-962f-08d2676e085f/dj.rvhspbob.jpg/300x300bb.jpg",
+  "itTitle": "えりあし",
+  "itArtist": "aiko"
+ },
+ "aiko|恋ノスパボル": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/ef/8e/6def8e11-9302-cb97-ab34-f1d5f810fe27/mzaf_6235633713275816673.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b5/19/5b/b5195b36-a3f6-c92b-bc50-5abfca0ded58/dj.ieadmwsc.jpg/300x300bb.jpg",
+  "itTitle": "恋のスーパーボール",
+  "itArtist": "aiko"
+ },
+ "嵐|believe": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/7c/38/0a7c3864-616d-b479-eb19-3ae4ac537a32/mzaf_8749003792519640570.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/29/7c/63/297c637a-1c6a-a976-d0d0-bf903e9c0b94/dj.cinjyjir.jpg/300x300bb.jpg",
+  "itTitle": "Believe",
+  "itArtist": "嵐"
+ },
+ "嵐|guts": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/4c/ec/8d4cec7d-9241-e0eb-ff04-ac0c471e5318/mzaf_3488003693979040610.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/92/c8/a6/92c8a64a-c2ee-f79f-8109-c72e1e051083/194491831165.jpg/300x300bb.jpg",
+  "itTitle": "GUTS!",
+  "itArtist": "嵐"
+ },
+ "嵐|troublemaker": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/d9/4f/75d94f91-19d6-a67a-daf2-88fed0ffaa84/mzaf_14101336167112799952.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f5/5b/e5/f55be5f9-01e4-2cf2-7dd9-840de9b1d32b/194491543099.jpg/300x300bb.jpg",
+  "itTitle": "Troublemaker",
+  "itArtist": "嵐"
+ },
+ "コブクロ|轍ワダチ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/35/65/90356555-3797-95fe-2610-1a84f341d0c2/mzaf_5652914936321272850.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Features/d4/b7/08/dj.aytdudrg.jpg/300x300bb.jpg",
+  "itTitle": "轍-わだち-",
+  "itArtist": "コブクロ"
+ },
+ "bumpofchicken|ray": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/0c/e4/f10ce43e-16c5-1d4e-3199-f9d7c129ff7f/mzaf_5040667903776074936.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a0/83/f4/a083f4f3-3853-d374-3870-957a7df3791a/TFCC-86457WW.jpg/300x300bb.jpg",
+  "itTitle": "ray",
+  "itArtist": "BUMP OF CHICKEN"
+ },
+ "bumpofchicken|車輪ノ唄": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/b0/80/efb080a6-9569-e996-919e-0b8c26891535/mzaf_3936317481936792988.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c4/5a/61/c45a6164-0450-03c7-56d8-654a21de65d0/TFCC-86171WW.jpg/300x300bb.jpg",
+  "itTitle": "車輪の唄",
+  "itArtist": "BUMP OF CHICKEN"
+ },
+ "radwimps|イインデスカ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/ab/d7/3eabd70b-b5ea-b3ab-1f45-486066aa63cf/mzaf_15879504204178675363.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c8/f6/3d/c8f63de5-5ac1-4ad2-4c08-734db83981d0/00600406415196.rgb.jpg/300x300bb.jpg",
+  "itTitle": "いいんですか?",
+  "itArtist": "RADWIMPS"
+ },
+ "ポルノグラフイテイ|ミユジツクアワ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/04/de/e704dec5-c0da-93e9-9fcf-7d955852e5a9/mzaf_18203456494337342145.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/74/3f/9c/743f9c6d-873f-07b5-6dd9-b1e3e87cee7e/jacket_SEXX00739B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "ミュージック・アワー",
+  "itArtist": "ポルノグラフィティ"
+ },
+ "ポルノグラフイテイ|theday": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/b1/22/abb122bf-d8d5-a8b9-54e2-8e989329a4b5/mzaf_5742299811862149723.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3c/e4/6b/3ce46b7f-f945-e6df-899e-b69a26e5df8c/jacket_SECL01924B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "THE DAY",
+  "itArtist": "ポルノグラフィティ"
+ },
+ "perfume|flash": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/de/b0/e4deb0e7-d18e-3ca4-af91-bc68769e695d/mzaf_12615584406323476191.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/6e/f5/46/6ef54665-8d9c-1a5a-5059-21a43ed0bbaf/19UMGIM72320.rgb.jpg/300x300bb.jpg",
+  "itTitle": "FLASH",
+  "itArtist": "Perfume"
+ },
+ "perfume|springoflife": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/df/c2/a7dfc245-121a-e0de-3c69-831ee3639192/mzaf_18110634792150062193.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3d/1b/f4/3d1bf429-7f0f-49ed-8f69-d9de7d85db6a/12UMGIM15731.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Spring of Life",
+  "itArtist": "Perfume"
+ },
+ "perfume|エレクトロワルド": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/1b/6b/571b6baf-ce33-945f-c358-9a82e8583dd5/mzaf_4279969589568827867.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/6e/f5/46/6ef54665-8d9c-1a5a-5059-21a43ed0bbaf/19UMGIM72320.rgb.jpg/300x300bb.jpg",
+  "itTitle": "エレクトロ・ワールド",
+  "itArtist": "Perfume"
+ },
+ "西野カナ|if": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/9d/d5/c99dd52f-36dc-fdfa-9bb8-bd41fcae326a/mzaf_13257802732848253693.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/89/03/66/890366f0-4a27-07c1-eb7c-6add36ac04de/jacket_SEXX00618B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "if",
+  "itArtist": "西野カナ"
+ },
+ "西野カナ|esperanza": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/69/a0/7a69a05b-f41b-497f-93d1-0ec8d0b55b61/mzaf_3168739012600084392.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/91/d9/22/91d922db-6b6d-f0e1-23f3-021ee1e0a44b/jacket_SEXX00617B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "Esperanza",
+  "itArtist": "西野カナ"
+ },
+ "yui|feelmysoul": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/28/d1/4428d16d-0193-869c-46d9-4cd78dcb4efb/mzaf_6330850818928507044.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/47/e8/c3/47e8c387-6e5b-cd5a-5be8-27eae7415528/jacket_SRCL06237B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "feel my soul",
+  "itArtist": "YUI"
+ },
+ "yui|life": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/26/ce/3826ce04-9243-1b6b-f505-65dc8956210c/mzaf_3297314954345441884.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f5/b4/ef/f5b4ef5e-653c-0a15-0f4b-86f87b2aad9c/jacket_SRCL08197B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "LIFE",
+  "itArtist": "YUI"
+ },
+ "中島美嘉|will": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/27/15/82271500-3771-1b1a-c052-c15f0f607c8f/mzaf_13130321836848851272.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/13/52/b8/1352b894-120b-99c0-bca2-e2a62993b6d8/jacket_AIXX00174B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "WILL",
+  "itArtist": "中島 美嘉"
+ },
+ "中島美嘉|orion": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/15/7e/0f157e88-926b-a3be-0691-17586dbbcd64/mzaf_11512579647467288813.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/66/e3/3066e33f-22af-0858-3082-e5d28c99be36/jacket_AICL01983B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "ORION",
+  "itArtist": "中島 美嘉"
+ },
+ "akb48|365日ノ紙飛行機": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/4b/7c/214b7ca0-1be9-c563-4d37-bae420fd0161/mzaf_9584345963548427853.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/0b/6e/d5/0b6ed55f-76c3-f573-9b96-dc8b20f0491d/KICS-3468-1400.jpg/300x300bb.jpg",
+  "itTitle": "365日の紙飛行機",
+  "itArtist": "AKB48"
+ },
+ "akb48|大声ダイヤモンド": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/48/2e/9c482e2b-3e05-8623-5b83-f57a4367234f/mzaf_10116182601390730555.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c6/c2/ec/mzi.mlabexlx.jpg/300x300bb.jpg",
+  "itTitle": "大声ダイヤモンド",
+  "itArtist": "AKB48"
+ },
+ "akb48|ギンガムチエツク": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/24/d3/8e24d37f-376a-5dc1-9adc-e168ca76364d/mzaf_3689709872151631339.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/9f/cd/1b/9fcd1ba8-a012-6e0f-a8f4-bcb204261a8e/AKB48_5thALBUM_TypeA_shokai.jpg/300x300bb.jpg",
+  "itTitle": "ギンガムチェック",
+  "itArtist": "AKB48"
+ },
+ "backnumber|花束": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/5c/18/995c1802-4151-e13c-77d7-8fcc9e91a5f3/mzaf_17254006090346757977.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f6/4c/e7/f64ce745-cb2a-c64c-2a18-6089665897ac/00602577303777.rgb.jpg/300x300bb.jpg",
+  "itTitle": "花束",
+  "itArtist": "back number"
+ },
+ "backnumber|瞬キ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/1a/eb/c81aeb7f-5795-5288-a4a7-99767e9b903b/mzaf_157378150925665278.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6d/f8/a2/6df8a2db-9f54-fc74-5291-5c956cd0b0ce/17UM1IM54303.rgb.jpg/300x300bb.jpg",
+  "itTitle": "瞬き",
+  "itArtist": "back number"
+ },
+ "backnumber|青イ春": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/8c/04/eb8c04a6-d0b7-bae2-5bcb-200e198633f1/mzaf_16887022926853784464.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f6/4c/e7/f64ce745-cb2a-c64c-2a18-6089665897ac/00602577303777.rgb.jpg/300x300bb.jpg",
+  "itTitle": "青い春",
+  "itArtist": "back number"
+ },
+ "星野源|crazycrazy": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/1f/f1/431ff10e-c956-e5d8-7017-c1814936ab71/mzaf_2706756502566565843.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a7/09/a5/a709a51b-ae67-a8ca-6890-2a7e6f23c4ad/VEATP-32405.jpg/300x300bb.jpg",
+  "itTitle": "Crazy Crazy",
+  "itArtist": "星野源"
+ },
+ "星野源|地獄デナゼ悪イ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/c1/1b/4bc11b36-3819-0af9-2a5c-9c5647105d80/mzaf_17568859337578231884.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ec/89/78/ec8978f9-a5d3-4a7e-ea68-e2a83e2be686/VEATP-33098.jpg/300x300bb.jpg",
+  "itTitle": "地獄でなぜ悪い",
+  "itArtist": "星野源"
+ },
+ "星野源|不思議": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/0a/cb/a50acb93-973a-d2d2-18d5-e5afe8841056/mzaf_3009905941907318194.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/39/64/71/39647191-ee31-56bc-59c2-8ac0bf3b5360/VICL-37610.jpg/300x300bb.jpg",
+  "itTitle": "不思議",
+  "itArtist": "星野源"
+ },
+ "米津玄師|loser": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/2e/fd/bc2efd5c-663e-c5eb-fa74-764cc67e647b/mzaf_7116989628534144510.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/aa/bc/03/aabc0399-bc01-16b5-05cf-199921c04079/jacket_SEXX01946B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "LOSER",
+  "itArtist": "米津玄師"
+ },
+ "米津玄師|flamingo": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/e3/de/a2e3de5f-c2ee-e9f9-1960-b049656e7c6d/mzaf_4971069505399201093.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bd/4c/05/bd4c0558-11fa-eeab-7882-d5485020015e/jacket_SRXX02886B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "Flamingo",
+  "itArtist": "米津玄師"
+ },
+ "米津玄師|m八七": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/f3/48/bcf348b0-7bdb-9f03-688e-211a4ee23eb9/mzaf_1008786234615776517.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/dc/13/5d/dc135dc3-b52d-0dd5-5f14-01be88758245/4547366564693.jpg/300x300bb.jpg",
+  "itTitle": "M八七",
+  "itArtist": "米津玄師"
+ },
+ "アイミヨン|今夜コノママ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/09/5d/78095dff-78a1-f47c-63b0-9c7dc982273d/mzaf_4672574198929601638.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/77/8e/e9/778ee9af-fcbb-091c-e135-24c4bda18e1b/190295528652.jpg/300x300bb.jpg",
+  "itTitle": "今夜このまま",
+  "itArtist": "あいみょん"
+ },
+ "アイミヨン|空ノ青サオ知ル人ヨ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/fc/5e/75fc5ef5-167b-489a-5b3d-3784e141aa32/mzaf_3230765946630777126.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/94/65/50/94655099-7651-8772-6cf7-46a5b9eaf6cb/190295171094.jpg/300x300bb.jpg",
+  "itTitle": "空の青さを知る人よ",
+  "itArtist": "あいみょん"
+ },
+ "アイミヨン|桜ガ降ル夜ハ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/dd/f9/9eddf9a4-77a6-c32a-f970-65ef944d54bc/mzaf_13951468297100758853.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/cb/f9/e6/cbf9e61a-be64-23af-1825-f5492a67e976/190296705816.jpg/300x300bb.jpg",
+  "itTitle": "桜が降る夜は",
+  "itArtist": "あいみょん"
+ },
+ "official髭男dism|ノダウト": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/2a/40/922a40b6-5df2-656b-6e3e-e79ce1722d85/mzaf_1715299471463880880.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/40/e8/2d/40e82dfb-55b4-7016-1127-357ab78d3f7f/jk.jpg/300x300bb.jpg",
+  "itTitle": "ノーダウト",
+  "itArtist": "Official髭男dism"
+ },
+ "official髭男dism|115万キロノフイルム": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/a0/90/17a09037-3a3b-9f27-6771-f56b07263cb3/mzaf_2304325487670743809.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/40/e8/2d/40e82dfb-55b4-7016-1127-357ab78d3f7f/jk.jpg/300x300bb.jpg",
+  "itTitle": "115万キロのフィルム",
+  "itArtist": "Official髭男dism"
+ },
+ "official髭男dism|crybaby": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/fb/b9/3bfbb919-71d2-7358-a0c8-f39b6381a442/mzaf_8987359075267074414.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/06/f2/e506f2a5-ebde-dd12-b347-7cf322d40644/PCSP_03508_A.jpg/300x300bb.jpg",
+  "itTitle": "Cry Baby",
+  "itArtist": "Official髭男dism"
+ },
+ "乃木坂46|裸足デsummer": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/fb/f3/94fbf335-c687-b6ff-a4a5-4e4e786f79aa/mzaf_10746263917975163001.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/20/b4/77/20b47739-f804-61f2-b80e-03e7f7643145/jacket_SRXX01989B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "裸足でSummer",
+  "itArtist": "乃木坂46"
+ },
+ "乃木坂46|ジコチユデ行コウ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/83/56/688356f3-c354-31b6-79cb-46b5fb0b340a/mzaf_2389119926063215481.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/94/1a/fc/941afc60-3969-ce2d-461b-5304d9d6fa85/jacket_SRXX02837B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "ジコチューで行こう!",
+  "itArtist": "乃木坂46"
+ },
+ "乃木坂46|グルグルカテン": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/95/a5/6695a5a5-99b0-3a61-3367-12397dc9415d/mzaf_8745082436108251162.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/54/18/0f/54180ff1-441c-3069-b642-cd709d5d897d/jacket_SRXX00640B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "ぐるぐるカーテン",
+  "itArtist": "乃木坂46"
+ },
+ "sekainoowari|サザンカ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8f/91/f6/8f91f667-5f8f-fa94-19b1-ec14e8f35ffa/mzaf_17379034207139678465.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d9/84/41/d9844177-0101-4300-7bd7-a73b54692231/TFCC-86663WW.jpg/300x300bb.jpg",
+  "itTitle": "サザンカ",
+  "itArtist": "SEKAI NO OWARI"
+ },
+ "kinggnu|teenagerforever": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/5e/f2/935ef2ed-102b-4bd3-0d95-dc4b1efba41d/mzaf_11439215559875992758.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c6/09/71/c609710d-85fc-8ed3-8457-ac2377a5eab0/jacket_BVCL01048B00Y_550.jpg/300x300bb.jpg",
+  "itTitle": "Teenager Forever",
+  "itArtist": "King Gnu"
+ },
+ "kinggnu|飛行艇": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/d2/bf/cfd2bf87-23d2-ae97-d14e-8c38e42d99e8/mzaf_3620163989157483770.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c6/09/71/c609710d-85fc-8ed3-8457-ac2377a5eab0/jacket_BVCL01048B00Y_550.jpg/300x300bb.jpg",
+  "itTitle": "飛行艇",
+  "itArtist": "King Gnu"
+ },
+ "kinggnu|雨燦々": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/a4/ce/cea4ce5b-3d19-4fd2-165c-028a5558388d/mzaf_3621501486572675919.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b1/26/69/b1266981-eabb-65ef-9180-18960e2e7dee/4547366657081.jpg/300x300bb.jpg",
+  "itTitle": "雨燦々",
+  "itArtist": "King Gnu"
+ },
+ "lisa|catchthemoment": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/bf/3b/a1bf3b47-d5bd-aacb-08a1-25a9832ce7fe/mzaf_559847146898180389.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ed/96/cc/ed96ccfd-a23e-9933-6629-883bdc7c34ef/jacket_VVCL01227B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "Catch the Moment",
+  "itArtist": "LiSA"
+ },
+ "lisa|oathsign": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e9/ef/00e9ef1a-e552-c7de-69c5-794a32bdd0eb/mzaf_18207629086908825135.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b6/e8/75/b6e87557-292a-463e-2fd7-daadff97ba51/jacket_SVWC07804B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "oath sign",
+  "itArtist": "LiSA"
+ },
+ "yoasobi|ハルジオン": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/6b/b2/966bb2e4-c6f6-7a55-f674-64f659305481/mzaf_728390891790536279.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d3/23/ac/d323ac61-2d0b-2d15-6907-fdf994be8ba1/195081470399.jpg/300x300bb.jpg",
+  "itTitle": "ハルジオン",
+  "itArtist": "YOASOBI"
+ },
+ "yoasobi|三原色": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/84/c2/6c/84c26c6e-e67b-71dd-a2cf-b4e821f5293e/mzaf_8955518623151806058.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/88/cb/41/88cb41ab-cc3c-831b-84be-7b66436a23b8/196006849979.jpg/300x300bb.jpg",
+  "itTitle": "三原色",
+  "itArtist": "YOASOBI"
+ },
+ "yoasobi|勇者": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/86/50/618650a6-af0f-600a-95ef-e1dcfbf00408/mzaf_8571805456869798591.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d5/fb/70/d5fb7086-9fbe-feca-215e-da448bcf4596/197189862939.jpg/300x300bb.jpg",
+  "itTitle": "勇者",
+  "itArtist": "YOASOBI"
+ },
+ "ado|私ハ最強": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/c6/af/7cc6af79-91a0-477c-e2fd-357d590d66b3/mzaf_4446807511761732671.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/42/a3/cc/42a3cc35-fdb7-2ae7-02f3-e5a90f32eb8e/22UMGIM74128.rgb.jpg/300x300bb.jpg",
+  "itTitle": "私は最強",
+  "itArtist": "Ado"
+ },
+ "ado|ギラギラ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/11/d7/0f11d793-a669-d5eb-7afb-2fcf54ec5239/mzaf_10784059055061717466.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2b/fc/69/2bfc69c8-1c1b-2b1c-6a52-2d5d610a9ce8/21UMGIM02074.rgb.jpg/300x300bb.jpg",
+  "itTitle": "ギラギラ",
+  "itArtist": "Ado"
+ },
+ "ado|逆光": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/23/0d/81230da3-c765-7294-010d-933bcf84f951/mzaf_9632608710399869009.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/42/a3/cc/42a3cc35-fdb7-2ae7-02f3-e5a90f32eb8e/22UMGIM74128.rgb.jpg/300x300bb.jpg",
+  "itTitle": "逆光",
+  "itArtist": "Ado"
+ },
+ "mrsgreenapple|点描ノ唄": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/58/7d/05587d23-fe03-a997-307a-3586afb5fa74/mzaf_14088434516761855364.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/34/27/08/3427087f-2d39-4847-9b19-052dd3589014/18UMGIM36633.rgb.jpg/300x300bb.jpg",
+  "itTitle": "点描の唄 (feat. 井上苑子)",
+  "itArtist": "Mrs. GREEN APPLE"
+ },
+ "mrsgreenapple|僕ノコト": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a7/70/9f/a7709ffe-6e47-9829-5029-c69b64b99dfa/mzaf_18302416809280762383.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/37/30/a9/3730a9f0-50d3-e4e1-9f4d-620b30380414/18UMGIM80785.rgb.jpg/300x300bb.jpg",
+  "itTitle": "僕のこと",
+  "itArtist": "Mrs. GREEN APPLE"
+ },
+ "mrsgreenapple|start": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/2b/64/402b64e7-d132-cb32-2dea-190b2b87d0d4/mzaf_11345399152619034283.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/0b/35/3a/0b353aeb-db33-a263-889d-1a8a7bfdbcec/00600406599247.rgb.jpg/300x300bb.jpg",
+  "itTitle": "StaRt",
+  "itArtist": "Mrs. GREEN APPLE"
+ },
+ "vaundy|恋風邪ニノセテ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/ed/e0/05ede0dc-bec3-b0a5-40d9-b74c0244227d/mzaf_14771492731374789516.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/dc/55/58/dc5558a6-9bba-f423-c4ce-b6001b3f3bcd/197189867941.jpg/300x300bb.jpg",
+  "itTitle": "恋風邪にのせて",
+  "itArtist": "Vaundy"
+ },
+ "vaundy|裸ノ勇者": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/7b/19/d67b1925-8936-d652-085d-31bd38b46087/mzaf_15125331200186203967.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/79/8b/c9/798bc942-3a35-7796-b16a-b6bccc85757f/4547366545098.jpg/300x300bb.jpg",
+  "itTitle": "裸の勇者",
+  "itArtist": "Vaundy"
+ },
+ "vaundy|タイムパラドツクス": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/36/a4/6f36a4b7-ea9b-e37a-99da-8c04aefb8c22/mzaf_3698037756450034703.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3b/67/cf/3b67cfba-0b55-3bdc-1d5f-e26c9071c2f7/4547366661972.jpg/300x300bb.jpg",
+  "itTitle": "タイムパラドックス",
+  "itArtist": "Vaundy"
+ },
+ "藤井風|旅路": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/c1/d1/afc1d15a-7409-47c3-b936-80b3b6c45b7f/mzaf_697775076803934756.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/08/8f/ad/088fad94-b287-0e46-e4c2-c3c368e6afa0/21UMGIM03402.rgb.jpg/300x300bb.jpg",
+  "itTitle": "旅路",
+  "itArtist": "藤井 風"
+ },
+ "藤井風|青春病": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/bb/48/05bb48b5-e5ad-7831-a56f-2c7c156e1fee/mzaf_10247139434232256893.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/0c/f4/f80cf451-3ac7-9c78-0888-bc68937c0084/20UMGIM80054.rgb.jpg/300x300bb.jpg",
+  "itTitle": "青春病",
+  "itArtist": "藤井 風"
+ },
+ "aimer|braveshine": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/3d/22/233d22af-2b53-2732-e88c-db95ce330988/mzaf_8454975281954723147.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/76/50/78/765078f3-2251-8995-cb59-98ae62de8bad/4560429729846.jpg/300x300bb.jpg",
+  "itTitle": "Brave Shine",
+  "itArtist": "Aimer"
+ },
+ "aimer|refrain": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/8d/ff/4a8dff6f-0cf2-c032-0bbc-1b156c4c2a5e/mzaf_15355622835899511264.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/35/b6/ff/35b6ff2d-d8e4-5739-28d3-9a1191a5a856/4547366350791.jpg/300x300bb.jpg",
+  "itTitle": "Ref:rain",
+  "itArtist": "Aimer"
+ },
+ "hana|tiger": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/63/4d/4f634d53-304b-0951-911f-2302efc52f8f/mzaf_12167404192776979425.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e7/4b/d9/e74bd9b3-9ced-3d88-0870-7d5c655dbfc3/4547366746075.jpg/300x300bb.jpg",
+  "itTitle": "Tiger",
+  "itArtist": "HANA"
+ },
+ "hana|badlove": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/cb/80/3fcb800b-bee3-1d90-45a2-8f8acc8bfa4b/mzaf_4284836705685284047.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/40/56/3c40560d-5b27-2aae-c26c-3fe7496f441e/4547366773194.jpg/300x300bb.jpg",
+  "itTitle": "BAD LOVE",
+  "itArtist": "HANA"
+ },
+ "befirst|byegoodbye": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/4a/c3/ec4ac39c-52f2-f01e-a57c-dc0ada5fd464/mzaf_2903957395717397721.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/20/33/6b/20336b43-67ea-2881-38f2-bdf2872dadd3/ANTCD-A0000007117.jpg/300x300bb.jpg",
+  "itTitle": "Bye-Good-Bye",
+  "itArtist": "BE:FIRST"
+ },
+ "queen|killerqueen": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/ae/a4/94aea43d-ab67-6da2-732f-fa5f6c3bdc67/mzaf_16143608246888713413.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/91/ae/fd91aebb-6bb5-4c76-33b3-8aa65f9a9a9e/602527594415.jpg/300x300bb.jpg",
+  "itTitle": "Killer Queen",
+  "itArtist": "クイーン"
+ },
+ "queen|anotheronebitesthedust": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/ea/28/e5ea2844-5287-bb2b-6584-90517524e92a/mzaf_3277645367450225031.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/2e/97/622e97c4-d620-2ae1-2a47-a32e16a01492/602567988847.jpg/300x300bb.jpg",
+  "itTitle": "Another One Bites The Dust",
+  "itArtist": "クイーン"
+ },
+ "brunomars|diewithasmile": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/6a/99/076a99ed-b946-431b-6f1f-54fa187ca5bd/mzaf_8102882277995122875.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/ae/f2/11aef294-f57c-bab9-c9fc-529162984e62/24UMGIM85348.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Die With A Smile",
+  "itArtist": "レディー・ガガ & ブルーノ・マーズ"
+ },
+ "michaeljackson|blackorwhite": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/e4/5a/7be45aee-69a0-c6d3-102c-6658ab463b22/mzaf_5458873194560250720.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/300x300bb.jpg",
+  "itTitle": "Black or White",
+  "itArtist": "マイケル・ジャクソン"
+ },
+ "bts|boywithluv": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/82/f7/2782f799-92c7-51e1-f063-b1b07711a1ff/mzaf_6472099049143706490.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/ed/0b/02ed0b9c-0a5e-b822-4392-1e9c029225f0/19UMGIM43696.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Boy With Luv (Japanese ver.)",
+  "itArtist": "BTS"
+ },
+ "bts|springday": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/5d/3b/615d3b20-00d9-f781-246f-4bedf40dcdd5/mzaf_12984909619511829709.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/7f/2c/e57f2cc1-c357-01a0-d3a8-fcb6e27217e9/20UMGIM13452.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Spring Day",
+  "itArtist": "BTS"
+ },
+ "twice|likeoohahh": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/cd/d7/accdd785-4e89-8a68-2cf4-96cfa7f09394/mzaf_11896535830889431969.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/67/a9/d4/67a9d45f-5c43-423d-9f20-dd12c949cb3a/190295835934.jpg/300x300bb.jpg",
+  "itTitle": "Like OOH-AHH",
+  "itArtist": "TWICE"
+ },
+ "twice|likey": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/62/bb/9762bb43-c89b-919a-7ca4-d8f87531a08d/mzaf_8816931889958854682.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/cb/60/dd/cb60dd40-6317-0d30-3428-38fa835f9808/190295711955.jpg/300x300bb.jpg",
+  "itTitle": "LIKEY",
+  "itArtist": "TWICE"
+ },
+ "newjeans|attention": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/db/89/29db8927-220c-0370-e35e-dea28f48f1b0/mzaf_12233172992903947548.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/9b/6c/d4/9b6cd44b-1cb4-3b78-4ea8-de4b21b36022/22UMGIM83264.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Attention",
+  "itArtist": "NewJeans"
+ },
+ "newjeans|eta": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/40/b6/7340b616-9308-9c0e-5c7a-c7e493b7dda1/mzaf_5147438579281800662.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2e/c2/98/2ec298e1-83d2-c2df-7f95-b52d1ece0627/23UMGIM76839.rgb.jpg/300x300bb.jpg",
+  "itTitle": "ETA",
+  "itArtist": "NewJeans"
+ },
+ "ユズ|虹": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/04/9b/da049bd4-aa7a-5506-c673-aa886eafee65/mzaf_12896292572788473157.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/8e/c1/36/8ec1367e-4b5e-4fbc-a2c2-cc2ccc277827/SNCC86919.jpg/300x300bb.jpg",
+  "itTitle": "虹",
+  "itArtist": "ゆず"
+ },
+ "ユズ|少年": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/c4/76/e2c476cc-6e1a-f822-ad3b-a7bf0a8f7fed/mzaf_9828311675333367186.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b5/5f/90/b55f90b8-ab04-5706-4351-ff08766c27cc/mzi.lagpuavg.jpg/300x300bb.jpg",
+  "itTitle": "少年",
+  "itArtist": "ゆず"
+ },
+ "everylittlething|timegoesby": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/a2/ec/dfa2eca8-b3d1-2ae0-814a-c8f51bfe56ad/mzaf_8272245944728439148.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/32/a7/8c/32a78c37-ac33-09e2-231a-3fc3b50e83d5/ANTCD-15457.jpg/300x300bb.jpg",
+  "itTitle": "Time goes by",
+  "itArtist": "Every Little Thing"
+ },
+ "everylittlething|dearmyfriend": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/33/45/ea334566-3089-3736-bf92-603ccbfdcea1/mzaf_9508192018290292496.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/60/b3/2d/60b32ded-4b88-6810-09d3-dc86928085a4/ANTCD-18949.jpg/300x300bb.jpg",
+  "itTitle": "Dear My Friend",
+  "itArtist": "Every Little Thing"
+ },
+ "globe|face": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/f6/70/57f67055-7222-6488-9a9d-d29e58ecd6b5/mzaf_9742472543031933688.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/8a/a8/2a/8aa82a37-992e-b2ae-2a2f-8493877359f6/dj.pqaddpob.jpg/300x300bb.jpg",
+  "itTitle": "FACE",
+  "itArtist": "globe"
+ },
+ "globe|cantstopfallininlove": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/04/7a/73047aa3-911c-1441-a107-586af5fe9e9a/mzaf_7995869486942934058.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/65/d2/a6/65d2a670-5797-2af6-7df6-a512feee5e6b/dj.xvamekus.jpg/300x300bb.jpg",
+  "itTitle": "Can't Stop Fallin' in Love",
+  "itArtist": "globe"
+ },
+ "speed|whitelove": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/85/c4/1885c498-a64d-d9b8-4c4e-9e88241e4c3d/mzaf_16203252506997825051.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/75/d1/d2/75d1d207-3630-5542-c4a5-cb7d1ed37334/mzi.espabyyv.jpg/300x300bb.jpg",
+  "itTitle": "White Love",
+  "itArtist": "SPEED"
+ },
+ "speed|mygraduation": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/08/47/280847dd-628a-aa28-a155-5c7871ba6b11/mzaf_13588472424573218330.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e5/6b/c3/e56bc351-8996-bb1f-057e-cd39eb64e360/TFDC-28078WWW.jpg/300x300bb.jpg",
+  "itTitle": "my graduation",
+  "itArtist": "SPEED"
+ },
+ "speed|steady": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/ce/ff/7eceff39-cf33-9976-bf07-27366b6bf185/mzaf_7099621999736339694.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/79/e2/0d/79e20d1b-d075-8891-0cef-06b41b5ffd78/mzi.pohobzdm.jpg/300x300bb.jpg",
+  "itTitle": "STEADY",
+  "itArtist": "SPEED"
+ },
+ "モニング娘|恋愛レボリユシヨン21": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/39/8b/0a398b6c-7bf4-8603-59aa-8d38e7a1b01e/mzaf_2819915408179365076.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/d9/13/5d/mzi.smomeypz.jpg/300x300bb.jpg",
+  "itTitle": "恋愛レボリューション21",
+  "itArtist": "モーニング娘。"
+ },
+ "モニング娘|ザピス": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/e3/96/71e39648-bd1e-98fa-2996-ea09b08fd222/mzaf_5711712727812156218.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9c/1a/9c/9c1a9cb9-bc3d-529c-4e61-fcdbd56ddbd4/ticket.xclufafz.jpg/300x300bb.jpg",
+  "itTitle": "ザ☆ピ〜ス!",
+  "itArtist": "モーニング娘。"
+ },
+ "モニング娘|ハツピサマウエデイング": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/6e/a0/b96ea065-362b-b246-5a7a-56e9883758c4/mzaf_202886241931799563.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/8b/7e/3e/mzi.tjbztrzm.jpg/300x300bb.jpg",
+  "itTitle": "ハッピーサマーウェディング",
+  "itArtist": "モーニング娘。"
+ },
+ "exile|tiamo": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/72/db/cc/72dbcc57-9fbe-8682-cd8b-7c0a3a7468e5/mzaf_16003853932481705139.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/95/46/54/954654ac-78b5-98c2-217e-37c7a4b794ff/ANTCD-15386.jpg/300x300bb.jpg",
+  "itTitle": "Ti Amo",
+  "itArtist": "EXILE"
+ },
+ "exile|道": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/f4/fa/37f4fa24-aae4-ec63-99b0-fc24c99f2d74/mzaf_12132329522447410888.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/01/ec/2c/01ec2c78-a9cc-e365-6bd1-0e6ad1816110/ANTCD-15250.jpg/300x300bb.jpg",
+  "itTitle": "道",
+  "itArtist": "EXILE"
+ },
+ "exile|フタツノ唇": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/95/17/fd9517e4-3388-85ac-6d1b-cc0b72c75981/mzaf_16538074953151342144.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/01/04/f2/mzi.urlcffdh.jpg/300x300bb.jpg",
+  "itTitle": "ふたつの唇",
+  "itArtist": "EXILE"
+ },
+ "funkymonkeybabys|アトヒトツ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/07/79/6e07793f-ffb0-bc38-1d7f-008f4937505d/mzaf_4567269136633303381.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c9/cd/11/c9cd11be-bfe5-fa91-84d0-8938ba934c23/mzi.qbmcaztn.jpg/300x300bb.jpg",
+  "itTitle": "あとひとつ",
+  "itArtist": "FUNKY MONKEY BABYS"
+ },
+ "funkymonkeybabys|ヒロ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/96/0c/66960cb9-90a8-c05c-778e-165940fb260a/mzaf_5507653033062025051.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/8f/1a/d08f1a07-e5c8-9716-609b-e4340369ce8f/mzi.fgbhszvv.jpg/300x300bb.jpg",
+  "itTitle": "ヒーロー",
+  "itArtist": "FUNKY MONKEY BABYS"
+ },
+ "funkymonkeybabys|チツポケナ勇気": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/b1/5a/18b15a86-9216-315f-f8dd-828116ce58b0/mzaf_13890464221582633639.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c1/92/1a/mzi.uhztxtbv.jpg/300x300bb.jpg",
+  "itTitle": "ちっぽけな勇気",
+  "itArtist": "FUNKY MONKEY BABYS"
+ },
+ "funkymonkeybabys|アリガトウ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/b6/e2/7cb6e232-917b-ace5-948f-93a3aed6776a/mzaf_6354779257801563578.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/2b/29/93/2b299348-0c80-c007-5c74-ffbd66c6802c/mucd5215_0206.jpg/300x300bb.jpg",
+  "itTitle": "ありがとう",
+  "itArtist": "FUNKY MONKEY BABYS"
+ },
+ "aquatimez|決意ノ朝ニ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/22/ec/5b22ecd2-7459-154c-2aff-6924c99fcf54/mzaf_2741332775915545949.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/51/96/b0519679-b50f-8e7d-b43c-5b6a8a857c57/4988010033590.jpg/300x300bb.jpg",
+  "itTitle": "決意の朝に",
+  "itArtist": "Aqua Timez"
+ },
+ "aquatimez|千ノ夜オコエテ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/7c/e6/2f7ce6f8-2d9f-1475-3731-8e6250e1ba73/mzaf_1560225051947267921.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/16/bb/83/16bb83a8-ba12-8b0a-40fd-295efb69fc33/jacket_ESCL03303B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "千の夜をこえて",
+  "itArtist": "Aqua Timez"
+ },
+ "aquatimez|等身大ノラブソング": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/82/78/ec82783c-37c5-da27-c006-09d125eabd83/mzaf_12349596928345339546.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e2/60/cd/e260cd46-1a2d-eb1f-d558-85235a78f259/jacket_ESXX01199B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "等身大のラブソング",
+  "itArtist": "Aqua Timez"
+ },
+ "サカナクシヨン|新宝島": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/91/03/fe910368-717a-3af0-f729-fcdb147f4088/mzaf_14529813096642593575.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/05/c2/69/05c269d6-377b-7a00-965a-215a8e51b831/VEATP-32901.jpg/300x300bb.jpg",
+  "itTitle": "新宝島",
+  "itArtist": "サカナクション"
+ },
+ "サカナクシヨン|多分風": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/34/64/673464a8-792a-7d2f-2c8a-739d6ac25338/mzaf_15519880679928588400.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/95/55/88/95558827-0d72-0af1-7353-987ab822d447/VEATP-33790.jpg/300x300bb.jpg",
+  "itTitle": "多分、風。",
+  "itArtist": "サカナクション"
+ },
+ "サカナクシヨン|ミユジツク": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/9f/c4/489fc4a8-3adb-93e3-15d4-b5f940a731e9/mzaf_2306235286039913794.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/60/9b/bb/609bbb5d-96eb-ae16-f08a-81a3223deb24/VICL-63999.jpg/300x300bb.jpg",
+  "itTitle": "ミュージック",
+  "itArtist": "サカナクション"
+ },
+ "saucydog|イツカ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/df/cc/53dfcc25-9ea0-d47b-6c0e-5eccf3603958/mzaf_194902949809984473.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/ee/77/b4ee7755-2ed2-c0b0-06ed-1ac8c114fb46/25UMGIM93005.rgb.jpg/300x300bb.jpg",
+  "itTitle": "いつか",
+  "itArtist": "Saucy Dog"
+ },
+ "saucydog|優シサニ溢レタ世界デ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/dd/0d/24dd0d8d-8eea-eb33-8ea4-4ac7521320ee/mzaf_11320195047461300754.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/17/a9/b417a9d5-9e19-1c1e-d097-07aa135accee/25UMGIM98673.rgb.jpg/300x300bb.jpg",
+  "itTitle": "優しさに溢れた世界で",
+  "itArtist": "Saucy Dog"
+ },
+ "マカロニエンピツ|恋人ゴツコ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/d3/ea/5dd3ea04-cd6b-9adb-bd7a-4248b422d38a/mzaf_2016889664619445237.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/87/88/05/8788059e-117b-439e-f3f1-e0e2da15db31/bigup13058482.jpg/300x300bb.jpg",
+  "itTitle": "恋人ごっこ",
+  "itArtist": "マカロニえんぴつ"
+ },
+ "マカロニエンピツ|星ガ泳グ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/72/31/5d723116-1134-50f0-8f41-8f707e62994c/mzaf_1266342478417917576.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ad/9b/21/ad9b2186-8feb-dfef-3c95-64782fc2a2b5/4517331074014.jpg/300x300bb.jpg",
+  "itTitle": "星が泳ぐ",
+  "itArtist": "マカロニえんぴつ"
+ },
+ "dish|沈丁花": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/bf/21/7abf2141-7668-df25-a7ad-783ddeaa157c/mzaf_46371358041313955.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/9f/64/e3/9f64e3e8-7c67-56e7-4b5e-5f30ceb59ec4/4547366603613.jpg/300x300bb.jpg",
+  "itTitle": "沈丁花",
+  "itArtist": "DISH//"
+ },
+ "dish|僕タチガヤリマシタ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/cb/61/adcb6115-1897-052b-7221-4043ed300024/mzaf_18399516852544774480.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/aa/09/5a/aa095a7c-419a-0c25-09a3-691fa02c69a8/jacket_SRXX03075B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "僕たちがやりました(album ver.)",
+  "itArtist": "DISH//"
+ },
+ "ズツト真夜中デイイノニ|秒針オ噛ム": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/2a/00/312a00e7-6a50-b17b-c659-845ac4a30e08/mzaf_3335381104930106414.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b7/fe/4c/b7fe4cb4-fb88-578c-d58d-f650043ff298/19UMGIM82675.rgb.jpg/300x300bb.jpg",
+  "itTitle": "秒針を噛む",
+  "itArtist": "ずっと真夜中でいいのに。"
+ },
+ "ズツト真夜中デイイノニ|オ勉強シトイテヨ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/66/ad/fd66ad24-ded3-43c4-30bb-3d209b48d385/mzaf_918364002724039933.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2c/26/0d/2c260db7-824c-af80-d6c1-fb30b3124a14/21UMGIM00896.rgb.jpg/300x300bb.jpg",
+  "itTitle": "お勉強しといてよ",
+  "itArtist": "ずっと真夜中でいいのに。"
+ },
+ "ズツト真夜中デイイノニ|アイツラ全員同窓会": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/ae/ef/fbaeef05-ae48-0bb8-970e-6586d3130629/mzaf_7748390389585003332.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9f/7e/5b/9f7e5b57-dac7-e0a5-14af-2566bf017fc6/22UMGIM03998.rgb.jpg/300x300bb.jpg",
+  "itTitle": "あいつら全員同窓会",
+  "itArtist": "ずっと真夜中でいいのに。"
+ },
+ "緑黄色社会|mela": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/0d/79/9e0d790b-24c4-8549-271b-a37856c9a3fe/mzaf_14693173194022857566.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0c/f9/eb/0cf9eb76-63b7-820d-6756-7e693e114b45/jacket_ESCL05378B00Z_550.jpg/300x300bb.jpg",
+  "itTitle": "Mela!",
+  "itArtist": "緑黄色社会"
+ },
+ "緑黄色社会|キヤラクタ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/ff/90/aeff90ac-b91d-97d6-644e-e87431d6b86d/mzaf_6699587806113071854.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ff/18/62/ff186214-7344-0a65-1d99-0cf8f512a67e/4547366544916.jpg/300x300bb.jpg",
+  "itTitle": "キャラクター",
+  "itArtist": "緑黄色社会"
+ },
+ "緑黄色社会|花ニナツテ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/2d/06/6b2d06e2-36ae-4534-c626-10c37d451617/mzaf_14645407142464550970.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1e/cf/b0/1ecfb064-5b1a-049c-7f68-e2dbf9723e18/4547366652253.jpg/300x300bb.jpg",
+  "itTitle": "花になって - Be a flower",
+  "itArtist": "緑黄色社会"
+ },
+ "snowman|dd": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/b9/78/52b978b1-b7b5-2735-abc3-f15f447069a8/mzaf_18218463761637367371.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/3f/ce/703fce3a-6463-e8f1-8f4f-fcfe627653d0/ANTCD-A0000019871.jpg/300x300bb.jpg",
+  "itTitle": "D.D.",
+  "itArtist": "Snow Man"
+ },
+ "snowman|ブラザビト": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/5e/aa/ce5eaa4e-50aa-afc2-6f2a-6e532dcf1e5f/mzaf_14173250258468779582.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/db/9c/69/db9c697e-52ea-ec6b-63a3-a03fc56a4a94/ANTCD-A0000019949.jpg/300x300bb.jpg",
+  "itTitle": "ブラザービート",
+  "itArtist": "Snow Man"
+ },
+ "eve|廻廻奇譚": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/47/ca/1747ca2b-1ab8-a43f-35d5-e0d01d9be305/mzaf_17560760129565806208.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0b/81/ae/0b81aee7-d566-06c1-bb6c-70a36ffe5e29/TFDS-00621WW.jpg/300x300bb.jpg",
+  "itTitle": "廻廻奇譚",
+  "itArtist": "Eve"
+ },
+ "eve|ドラマツルギ": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/a9/6d/5fa96ddc-feb6-9a06-5ae7-f6ba91d4fb97/mzaf_7282977440251524074.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/95/4f/a7/954fa762-540c-afd0-50b1-2fc52d920cb1/4988004145858_cover.jpg/300x300bb.jpg",
+  "itTitle": "ドラマツルギー",
+  "itArtist": "Eve"
+ },
+ "eve|フアイトソング": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/e6/a8/42e6a8c2-2247-d8f1-3d26-5d28639bbed0/mzaf_11569603815317713490.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/9d/60/3e/9d603ede-dbb0-5403-efeb-415f28dd5e39/TFDS-00847WW.jpg/300x300bb.jpg",
+  "itTitle": "ファイトソング",
+  "itArtist": "Eve"
+ },
+ "abba|dancingqueen": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/b1/63/ecb163bc-aff2-4dd2-d40b-c044f0b9fa4d/mzaf_4358783485405794088.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/60/f8/a6/60f8a6bc-e875-238d-f2f8-f34a6034e6d2/14UMGIM07615.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Dancing Queen",
+  "itArtist": "アバ"
+ },
+ "abba|mammamia": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/c0/7a/59c07a69-4243-af5e-320a-ccb0495b870b/mzaf_8435063535972083873.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/60/f8/a6/60f8a6bc-e875-238d-f2f8-f34a6034e6d2/14UMGIM07615.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Mamma Mia",
+  "itArtist": "アバ"
+ },
+ "abba|gimmegimmegimmeamanaftermidnight": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/15/3d/5a153d97-6516-6002-2b38-4fec70a10c32/mzaf_10077693738786116788.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/60/f8/a6/60f8a6bc-e875-238d-f2f8-f34a6034e6d2/14UMGIM07615.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+  "itArtist": "アバ"
+ },
+ "carpenters|topoftheworld": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/60/69/b7/6069b797-8227-e069-cfe3-0f415f5b0311/mzaf_7186941658933007355.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/5f/c5/a35fc583-b1ff-3788-83ad-4ec0dd822917/10UMGIM11331.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Top Of The World",
+  "itArtist": "カーペンターズ"
+ },
+ "carpenters|yesterdayoncemore": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/94/e9/1394e99f-eaa9-63d3-87b4-c490bed978a4/mzaf_14160301965334733407.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/60/e3/8a60e389-06f5-b075-4ae9-f3e77e583b13/00602567822059.rgb.jpg/300x300bb.jpg",
+  "itTitle": "イエスタデイ・ワンス・モア",
+  "itArtist": "カーペンターズ"
+ },
+ "carpenters|closetoyou": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/67/77/46677727-d8b1-9faf-82cd-5ac12d75e2b8/mzaf_10171205363914780325.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3f/f7/2b/3ff72bdf-782f-02fa-3b7f-af8751228e4c/00602517837409.rgb.jpg/300x300bb.jpg",
+  "itTitle": "遙かなる影",
+  "itArtist": "カーペンターズ"
+ },
+ "thebeatles|letitbe": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/45/92/91459299-72c1-e5e5-5475-b91bf7a64ce7/mzaf_5611304985607822428.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/41/d7/86/41d786b7-8d0a-ce27-a25a-c0ea71e7df80/00602567705468.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Let It Be",
+  "itArtist": "ビートルズ"
+ },
+ "thebeatles|heyjude": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/a9/7a/11a97ad1-5281-41b5-bef5-94c93a0083e4/mzaf_216068609330958223.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f2/98/fb/f298fb48-1e0e-6ad4-4cff-fb824b77f02e/15UMGIM59587.rgb.jpg/300x300bb.jpg",
+  "itTitle": "ヘイ・ジュード",
+  "itArtist": "ビートルズ"
+ },
+ "thebeatles|yesterday": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/59/31/d4/5931d443-c90d-10a3-ba4a-3e4716425b8c/mzaf_15687088333774758378.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3a/27/d6/3a27d6df-906c-2b94-1cc2-fbc849d11676/4571534833229_cover.jpg/300x300bb.jpg",
+  "itTitle": "YESTERDAY",
+  "itArtist": "ビートルズ"
+ },
+ "thebeatles|help": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/94/ba/6894ba64-f12a-005b-3ec9-14075e062d46/mzaf_7119118601925168824.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/ea/bf/5eeabf42-8bfb-633d-fdf2-cf12e25cb9b5/4582239488577_cover.jpg/300x300bb.jpg",
+  "itTitle": "HELP!",
+  "itArtist": "ビートルズ"
+ },
+ "avrillavigne|complicated": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/82/55/d58255cd-4bd1-c339-1584-591e9d1305ee/mzaf_14546367220838781682.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/2c/f3/322cf324-9ea1-3962-865a-f4f9bf83764d/888880191069.jpg/300x300bb.jpg",
+  "itTitle": "Complicated",
+  "itArtist": "アヴリル・ラヴィーン"
+ },
+ "avrillavigne|girlfriend": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/d8/5e/1ad85eda-c47d-993c-33f1-0664a9d0392e/mzaf_15344942824663417415.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/69/fb/ce/69fbcef9-b3d9-4d3f-4e7f-64fabac750ba/mzi.tzienkxa.jpg/300x300bb.jpg",
+  "itTitle": "Girlfriend (Radio Edit)",
+  "itArtist": "アヴリル・ラヴィーン"
+ },
+ "avrillavigne|sk8erboi": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/5d/cf/e55dcfa0-7512-6287-e89d-741fe71080c7/mzaf_7785083572268777793.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/2c/f3/322cf324-9ea1-3962-865a-f4f9bf83764d/888880191069.jpg/300x300bb.jpg",
+  "itTitle": "Sk8er Boi",
+  "itArtist": "アヴリル・ラヴィーン"
+ },
+ "maroon5|sugar": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/3d/1c/7c/3d1c7cb7-a0c9-6d7e-4a1e-97ef85a45f7b/mzaf_6695159864100227930.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/37/6d/71/376d7163-83d8-b3a4-91bc-1f2fa8224133/00602547548771.rgb.jpg/300x300bb.jpg",
+  "itTitle": "シュガー",
+  "itArtist": "マルーン5"
+ },
+ "maroon5|moveslikejagger": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/5c/58/325c58ab-40b0-2240-d6bf-30ae36942167/mzaf_13611002857810198378.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/8a/a6/b0/8aa6b03c-44c9-0b41-b9b2-7e8d5bb32f70/12UMGIM20010.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Moves Like Jagger (feat. クリスティーナ・アギレラ) [スタジオ・レコーディング・フロム・ザ・ボイス・パフォーマンス]",
+  "itArtist": "マルーン5"
+ },
+ "maroon5|memories": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/11/9b/8d119b64-8694-2f2f-33b8-2c6151ea9b10/mzaf_11309688819232409851.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2c/73/c4/2c73c47e-43d4-ac81-a080-513b3f6916a4/19UM1IM06174.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Memories",
+  "itArtist": "マルーン5"
+ },
+ "ladygaga|pokerface": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/9c/27/399c27fd-c9c0-140b-b4b9-d49c84c38dde/mzaf_2602497394807148469.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/99/e6/b1/99e6b1e5-a246-913a-2df6-9f270c2eab10/10UMGIM12390.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Poker Face",
+  "itArtist": "レディー・ガガ"
+ },
+ "ladygaga|badromance": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/2c/cb/d42ccb53-759c-44a7-60ef-c13b1b717ba2/mzaf_10667373924308617693.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/1f/74/411f74ea-5452-c755-dff0-61d2ab53de21/09UMGIM40719.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Bad Romance",
+  "itArtist": "レディー・ガガ"
+ },
+ "ladygaga|bornthisway": {
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/14/26/1c/14261c1c-20d4-9a73-5119-73a0685aa083/mzaf_14569417050572298659.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/47/38/634738f4-cef7-026d-3be5-578ac0bd0d79/11UMGIM12477.rgb.jpg/300x300bb.jpg",
+  "itTitle": "Born This Way",
+  "itArtist": "レディー・ガガ"
  }
 }

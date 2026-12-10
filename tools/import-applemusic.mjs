@@ -1,0 +1,113 @@
+// Apple Music プレイリスト由来の曲（tools/src-applemusic.tsv）を取り込み、
+// iTunes lookup（ID一括）で試聴URL等を取得し、kuromoji で読みを付けて tools/applemusic.json に出力する。
+// 使い方: node tools/import-applemusic.mjs [--review]
+//   --review: 読みの一覧を表示（誤読は tools/yomi-overrides.mjs に追記して再実行）
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import kuromoji from 'kuromoji';
+import { TITLE_FIX, TITLE_YOMI, ARTIST_YOMI, ARTIST_ALIASES, SKIP_IDS } from './yomi-overrides.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = join(ROOT, 'tools', 'src-applemusic.tsv');
+const CACHE = join(ROOT, 'tools', 'applemusic-lookup-cache.json');
+const OUT = join(ROOT, 'tools', 'applemusic.json');
+const REVIEW = process.argv.includes('--review');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// 定番（年代不問）と最新の区分
+export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke'];
+const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010 };
+
+/** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
+export function cleanTitle(t) {
+  const c = t
+    .replace(/\s*[\(（\[<＜][^\)）\]>＞]*(remaster|feat|ver|version|mix|edit|single|bonus|prod\.|vs\.|&|『|主題歌|オリジナル|ヴァージョン|バージョン|日本語歌|リミックス|セルフカバー|独唱|with )[^\)）\]>＞]*[\)）\]>＞]/gi, '')
+    .replace(/\s+(album mix|original duet version)$/i, '')
+    .replace(/\s+-\s*(original version|[A-Za-z][A-Za-z0-9 '’.,!?&-]*)\s*-?$/i, '')
+    .replace(/\s+\d{2}ver\.$/i, '')
+    .replace(/\s+feat\..*$/i, '')
+    .trim();
+  return TITLE_FIX[c] ?? c;
+}
+const cleanArtist = (a) => a.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+
+const tokenizer = await new Promise((res, rej) =>
+  kuromoji.builder({ dicPath: join(ROOT, 'node_modules', 'kuromoji', 'dict') }).build((e, t) => (e ? rej(e) : res(t))));
+
+/** 読み（カタカナ）。英字のみ・読み不要なら '' */
+function yomi(text) {
+  if (!/[぀-ヿ一-鿿]/.test(text)) return '';
+  if (!/[一-鿿]/.test(text) && !/[a-z]/i.test(text)) return ''; // かなだけなら表記で足りる
+  return tokenizer.tokenize(text).map((t) => (t.reading && t.reading !== '*' ? t.reading : t.surface_form)).join('').replace(/\s+/g, '');
+}
+
+function mapGenre(g, src) {
+  if (!g) return 'J-POP';
+  if (/anime|アニメ/i.test(g)) return 'アニソン';
+  if (/rock|alternative|ロック|オルタナ/i.test(g)) return 'ロック';
+  if (/hip-hop|rap|ヒップホップ/i.test(g)) return 'ヒップホップ';
+  if (/r&b|soul/i.test(g)) return 'R&B';
+  if (/dance|electronic|ダンス|エレクトロ/i.test(g)) return 'ダンス';
+  if (/kayokyoku|歌謡/i.test(g)) return '歌謡曲';
+  if (/enka|演歌/i.test(g)) return '演歌';
+  if (/k-pop/i.test(g)) return 'K-POP';
+  if (/idol|アイドル/i.test(g)) return 'アイドル';
+  if (/children|童謡|キッズ/i.test(g)) return 'キッズ';
+  return 'J-POP';
+}
+
+// ---- 読み込み ----
+const rows = (await readFile(SRC, 'utf8')).trim().split(/\r?\n/).map((l) => l.split('\t'));
+const byId = new Map();
+for (const [src, id, title, artist] of rows) {
+  if (SKIP_IDS.includes(id)) continue;
+  if (!byId.has(id)) byId.set(id, { id, rawTitle: title, rawArtist: artist, src: [] });
+  byId.get(id).src.push(src);
+}
+
+// ---- iTunes lookup（150件ずつ） ----
+let cache = {};
+try { cache = JSON.parse(await readFile(CACHE, 'utf8')); } catch {}
+const need = [...byId.keys()].filter((id) => !(id in cache));
+for (let i = 0; i < need.length; i += 150) {
+  const ids = need.slice(i, i + 150);
+  const res = await fetch(`https://itunes.apple.com/lookup?id=${ids.join(',')}&country=JP&entity=song`);
+  if (!res.ok) throw new Error('lookup failed ' + res.status);
+  const json = await res.json();
+  for (const id of ids) cache[id] = null;
+  for (const r of json.results) {
+    if (r.wrapperType !== 'track') continue;
+    cache[String(r.trackId)] = { preview: r.previewUrl || null, artwork: r.artworkUrl100?.replace('100x100', '300x300'), releaseDate: r.releaseDate, genre: r.primaryGenreName, trackName: r.trackName, artistName: r.artistName };
+  }
+  console.log(`lookup ${Math.min(i + 150, need.length)}/${need.length}`);
+  await sleep(3500);
+}
+await writeFile(CACHE, JSON.stringify(cache, null, 1));
+
+// ---- 出力 ----
+const out = [];
+const miss = [];
+for (const s of byId.values()) {
+  const c = cache[s.id];
+  if (!c?.preview) { miss.push(`${s.rawTitle} / ${s.rawArtist}`); continue; }
+  const title = cleanTitle(s.rawTitle);
+  const artist = cleanArtist(s.rawArtist);
+  let year = c.releaseDate ? +c.releaseDate.slice(0, 4) : 0;
+  const dec = s.src.map((x) => DECADE[x]).find(Boolean);
+  let yearApprox = false;
+  if (dec && !(year >= dec && year < dec + 10)) { year = dec + 5; yearApprox = true; } // リマスター等で年がずれている
+  const classic = s.src.some((x) => CLASSIC_SRC.includes(x));
+  out.push({
+    amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
+    artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
+    genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: !classic, src: s.src,
+    preview: c.preview, artwork: c.artwork,
+  });
+}
+await writeFile(OUT, JSON.stringify(out, null, 1));
+console.log(`出力 ${out.length}曲（定番 ${out.filter((s) => s.classic).length} / 最新 ${out.filter((s) => s.latest).length}）`);
+if (miss.length) console.log(`試聴なし ${miss.length}件:\n` + miss.join('\n'));
+if (REVIEW) {
+  for (const s of out) console.log(`${s.title}【${s.titleYomi}】 / ${s.artist}【${s.artistYomi}】 ${s.year}${s.yearApprox ? '?' : ''} ${s.genre}`);
+}

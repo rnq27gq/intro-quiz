@@ -1,0 +1,12 @@
+{
+  "name": "intro-quiz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/game.test.mjs",
+    "build-songs": "node tools/build-songs.mjs"
+  },
+  "devDependencies": {
+    "kuromoji": "^0.1.2"
+  }
+}

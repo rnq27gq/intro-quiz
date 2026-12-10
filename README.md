@@ -47,7 +47,10 @@
 
 ## 開発メモ
 - ビルド不要の静的サイト。`python -m http.server` で動く
-- 曲データ: `tools/src-artists.mjs`（アーティストプール）と `tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋）を編集 → `node tools/build-songs.mjs` で iTunes Search API から試聴URLを取得して `data/songs.json` を生成（iTunes APIは1分に約20回の制限があるため数十分かかる。取得済みは `tools/itunes-cache.json` にキャッシュ）
-- 曲を追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
+- 曲データは2系統を `node tools/build-songs.mjs` で `data/songs.json` に統合する
+  - 手書き: `tools/src-artists.mjs`・`tools/src-artists-extra.mjs`（アーティストプール）、`tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋）。iTunes Search API で試聴URLを検索（約20回/分の制限があり数十分かかる。結果は `tools/itunes-cache.json` にキャッシュ）
+  - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」＝定番、「J-Pop Now」「J-Pop Now：2026年」「邦楽ヒッツ・トゥデイ」＝最新）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
+- 曲を手書きで追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
+- 依存: `npm install`（kuromoji。データ生成時のみ使用、アプリ本体はビルド不要）
 - テスト: `node --test test/game.test.mjs`
 - 音源は iTunes の30秒試聴（多くはサビ付近から始まる）
