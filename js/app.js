@@ -1,8 +1,8 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js';
-import * as G from './game.js';
-import { judge } from './match.js';
-import * as S from './store.js';
+import * as A from './audio.js?v=20261211c';
+import * as G from './game.js?v=20261211c';
+import { judge } from './match.js?v=20261211c';
+import * as S from './store.js?v=20261211c';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -96,6 +96,20 @@ function vSetup() {
     <div class="card"><h2>お手つき減点（−1点）</h2>${segBtns('setPenalty', c.wrongPenalty ? 1 : 0, [[0, 'なし'], [1, 'あり']])}</div>
     <button class="primary big" data-act="start">ゲーム開始</button>
     <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点<br>他人の得意曲を当てたら＋1（横取り）・ラスト${G.DOUBLE_LAST}問は2倍</p>
+    ${vRecords()}
+  </div>`;
+}
+
+/** 出題の記録（次のゲームで除外）とリセット・アプリ更新 */
+function vRecords() {
+  const ids = new Set(db.songs.map((s) => s.id));
+  const n = (kind) => [...S.loadRecord(kind)].filter((id) => ids.has(id)).length;
+  const ex = [...S.loadExclude()].filter((id) => ids.has(id)).length;
+  return `<div class="card"><h2>出題の記録</h2>
+    <p class="sub" style="margin:0 0 8px">出題済み ${n('played')}曲・誰も当てられなかった ${n('unknown')}曲・スキップ ${n('skipped')}曲<br>
+    → 計 <b style="color:var(--text)">${ex}</b> 曲は次のゲームから出ません（足りない時だけ出ます）</p>
+    <div class="row"><button class="small" data-act="resetPlayed" ${ex ? '' : 'disabled'}>出題済みをリセット</button><button class="small ng" data-act="resetAll" ${ex ? '' : 'disabled'}>すべての記録をリセット</button></div>
+    <button class="small" data-act="updateApp" style="margin-top:8px;width:100%">🔄 アプリを最新版に更新（キャッシュを無視して再読み込み）</button>
   </div>`;
 }
 
@@ -259,7 +273,8 @@ function vResult() {
   if (tc) comments.push(`最多正解: ${esc(pname(tc[0]))}（${tc[1]}問）`);
   if (ts) comments.push(`横取り王: ${esc(pname(ts[0]))}（${ts[1]}回）`);
   const none = st.questions.filter((_, i) => !st.events.some((e) => e.q === i && e.reason === 'correct')).length;
-  comments.push(`誰も当てられなかった曲: ${none}問（次回から出にくくなります）`);
+  comments.push(`誰も当てられなかった曲: ${none}問`);
+  comments.push('今回出た曲は次のゲームでは出ません（ホームの「出題の記録」でリセット可）');
   return `<div class="screen">
     <div class="top"><h1>🏆 結果発表</h1></div>
     ${rows}
@@ -276,7 +291,7 @@ function vMenu() {
     <h2>メニュー</h2>
     ${inPlay ? `<h2>スコア修正</h2>${st.config.players.map((p) => `<div class="adj"><span>${esc(p.name)}</span><button class="small" data-act="adj" data-v="${p.id}" data-d="-1">−1</button><b>${t[p.id]}</b><button class="small" data-act="adj" data-v="${p.id}" data-d="1">＋1</button></div>`).join('')}
       <button data-act="skip">この曲をスキップ（再生できない時）</button>` : ''}
-    <button data-act="resetUnknown">「誰も知らなかった曲」の記録をリセット</button>
+    <button data-act="resetAll">出題の記録をすべてリセット</button>
     ${inPlay ? '<button class="ng" data-act="quit">ゲームをやめてトップへ</button>' : ''}
     <button class="primary" data-act="closeMenu">閉じる</button>
   </div></div>`;
@@ -340,7 +355,7 @@ function onAudioEnded() {
 function buildGame() {
   const c = st.config;
   const rng = G.makeRng(st.seed);
-  st.questions = G.buildQuestions(db, { mode: c.mode, count: c.count, players: c.players, picks: st.picks, yearMin: c.yearMin, exclude: S.loadUnknown() }, rng);
+  st.questions = G.buildQuestions(db, { mode: c.mode, count: c.count, players: c.players, picks: st.picks, yearMin: c.yearMin, exclude: S.loadExclude() }, rng);
   if (!st.questions.length) { toast('出題できる曲がありません'); st.screen = 'setup'; render(); return; }
   st.screen = 'play';
   st.q = 0;
@@ -545,6 +560,7 @@ const act = {
     ui.menu = false;
     A.stop();
     st.events = st.events.filter((e) => e.q !== st.q);
+    S.addRecord('skipped', curQ().songId);
     // 出題リストから外して同じ番号で次の曲へ
     st.questions.splice(st.q, 1);
     if (st.q >= st.questions.length) { st.screen = 'result'; S.clearState(); render(); return; }
@@ -580,7 +596,29 @@ const act = {
   menu: () => { ui.menu = true; render(); },
   closeMenu: () => { ui.menu = false; render(); },
   adj: (d) => { addEvent({ playerId: d.v, delta: +d.d, reason: 'manual' }); save(); render(); },
-  resetUnknown: () => { S.clearUnknown(); toast('リセットしました'); },
+  resetPlayed: () => {
+    if (!confirm('出題済みの記録をリセットしますか？（誰も当てられなかった曲・スキップした曲の記録は残ります）')) return;
+    S.clearRecord('played');
+    toast('出題済みをリセットしました');
+    render();
+  },
+  resetAll: () => {
+    if (!confirm('出題済み・誰も当てられなかった曲・スキップした曲の記録をすべてリセットしますか？')) return;
+    S.clearAllRecords();
+    ui.menu = false;
+    toast('すべての記録をリセットしました');
+    render();
+  },
+  updateApp: async () => {
+    toast('最新版を取得中…');
+    const files = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/game.js', 'js/match.js', 'js/audio.js', 'js/store.js', 'data/songs.json', 'manifest.webmanifest'];
+    try {
+      await Promise.all(files.map((f) => fetch(f, { cache: 'reload' })));
+      location.reload();
+    } catch {
+      toast('取得できませんでした。電波の良い所で再試行してください');
+    }
+  },
   quit: () => {
     if (!confirm('ゲームをやめてトップに戻りますか？（途中経過は消えます）')) return;
     A.stop();
@@ -608,7 +646,8 @@ function doReveal() {
   A.pause();
   qs.phase = 'reveal';
   recomputeQ();
-  if (!qs.winners.length) S.addUnknown(curQ().songId);
+  S.addRecord('played', curQ().songId);
+  if (!qs.winners.length) S.addRecord('unknown', curQ().songId);
   save();
   render();
   // 正解発表は曲の続き（終わっていればサビ頭から）を流す
