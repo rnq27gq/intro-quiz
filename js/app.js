@@ -1,8 +1,8 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261211c';
-import * as G from './game.js?v=20261211c';
-import { judge } from './match.js?v=20261211c';
-import * as S from './store.js?v=20261211c';
+import * as A from './audio.js?v=20261211d';
+import * as G from './game.js?v=20261211d';
+import { judge } from './match.js?v=20261211d';
+import * as S from './store.js?v=20261211d';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -18,7 +18,7 @@ const curSong = () => G.byId(db, st.questions[st.q].songId);
 const curQ = () => st.questions[st.q];
 const pname = (id) => st.config.players.find((p) => p.id === id)?.name ?? '?';
 const isBuzz = () => st.config.answerMode === 'buzz';
-const MODES = { artist: '得意アーティスト', hits: '2026・最新ヒット', mix: 'ミックス' };
+const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス' };
 
 function toast(msg) {
   document.querySelector('.toast')?.remove();
@@ -36,7 +36,7 @@ function defaultConfig() {
   const n = names.length >= 2 ? names.length : 5;
   return {
     players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })),
-    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, wrongPenalty: false, togetherSec: 10,
+    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10,
   };
 }
 function freshState(config) {
@@ -72,27 +72,31 @@ function vScores(lockedSet = new Set()) {
   return `<div class="scores">${st.config.players.map((p) => `<div class="s ${lockedSet.has(p.id) ? 'locked' : ''}">${esc(p.name)}<b>${t[p.id]}</b></div>`).join('')}</div>`;
 }
 
+const yearLabel = (c) => (!c.yearMin && !c.yearMax ? '全年代' : `${c.yearMin ? c.yearMin + '年' : ''}〜${c.yearMax ? c.yearMax + '年' : '今'}`);
 function segBtns(act, cur, opts) {
   return `<div class="seg">${opts.map(([v, label]) => `<button data-act="${act}" data-v="${v}" class="${String(cur) === String(v) ? 'sel' : ''}">${label}</button>`).join('')}</div>`;
 }
 
 function vSetup() {
   const c = st.config;
-  const nPool = db.songs.filter((s) => s.pool).length, nHit = db.songs.filter((s) => s.hit2026).length;
+  const nHit = db.songs.filter((s) => s.hit2026).length;
   return `<div class="screen">
     <div class="top"><h1>🎵 ドライブ曲当てクイズ</h1></div>
-    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.length}</b> 曲（アーティスト ${db.artists.length} 組・最新ヒット ${nHit} 曲）</div>
+    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.length}</b> 曲（アーティスト ${db.artists.length} 組・2026年間トップ ${nHit} 曲）</div>
     ${resumeData ? `<button class="mid big" data-act="resume">▶ 中断したゲームを再開（${resumeData.screen === 'play' ? `${resumeData.q + 1}/${resumeData.questions.length}問目` : 'アーティスト選択中'}）</button>` : ''}
     <div class="card"><h2>プレイヤー（${c.players.length}人）</h2>
       <div class="grid2">${c.players.map((p, i) => `<input type="text" data-name="${i}" value="${esc(p.name)}" placeholder="プレイヤー${i + 1}" maxlength="8">`).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 2 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
-      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Billboard JAPAN 2026年間チャート＋Apple Music「J-Pop Now」等の今の曲（${nHit}曲）` : `全年代からバランスよく（${nPool}曲）`}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
     <div class="card"><h2>回答方式</h2>${segBtns('setAns', c.answerMode, [['buzz', '早押し＋入力判定'], ['together', '一斉回答']])}
       <p class="sub" style="margin:6px 0 0">${c.answerMode === 'buzz' ? '「はい！」→ストップ→答えを入力して自動判定。外れたら続きから' : `${c.togetherSec}秒流して「せーの」で全員回答。司会が正解者を選ぶ`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
-    ${c.mode !== 'hits' ? `<div class="card"><h2>年代（世代に合わせて）</h2>${segBtns('setYear', c.yearMin, [[0, 'すべて'], [2000, '2000年〜'], [2010, '2010年〜'], [2020, '2020年〜']])}</div>` : ''}
+    ${c.mode !== 'hits' ? `<div class="card"><h2>年代（世代に合わせて）</h2>
+      <div class="sub" style="margin:0 0 4px">から</div>${segBtns('setYearMin', c.yearMin || 0, [[0, '指定なし'], [1990, '1990'], [2000, '2000'], [2010, '2010'], [2020, '2020']])}
+      <div class="sub" style="margin:8px 0 4px">まで</div>${segBtns('setYearMax', c.yearMax || 0, [[1999, '1999'], [2009, '2009'], [2019, '2019'], [0, '今']])}
+      <p class="sub" style="margin:6px 0 0">${yearLabel(c)}：${db.songs.filter((s) => s.pool && G.yearOk(s, c.yearMin, c.yearMax)).length}曲が対象</p></div>` : ''}
     <div class="card"><h2>お手つき減点（−1点）</h2>${segBtns('setPenalty', c.wrongPenalty ? 1 : 0, [[0, 'なし'], [1, 'あり']])}</div>
     <button class="primary big" data-act="start">ゲーム開始</button>
     <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点<br>他人の得意曲を当てたら＋1（横取り）・ラスト${G.DOUBLE_LAST}問は2倍</p>
@@ -355,7 +359,7 @@ function onAudioEnded() {
 function buildGame() {
   const c = st.config;
   const rng = G.makeRng(st.seed);
-  st.questions = G.buildQuestions(db, { mode: c.mode, count: c.count, players: c.players, picks: st.picks, yearMin: c.yearMin, exclude: S.loadExclude() }, rng);
+  st.questions = G.buildQuestions(db, { mode: c.mode, count: c.count, players: c.players, picks: st.picks, yearMin: c.yearMin, yearMax: c.yearMax, exclude: S.loadExclude() }, rng);
   if (!st.questions.length) { toast('出題できる曲がありません'); st.screen = 'setup'; render(); return; }
   st.screen = 'play';
   st.q = 0;
@@ -435,7 +439,9 @@ const act = {
   setMode: (d) => { syncNames(); st.config.mode = d.v; render(); },
   setAns: (d) => { syncNames(); st.config.answerMode = d.v; render(); },
   setCount: (d) => { syncNames(); st.config.count = +d.v; render(); },
-  setYear: (d) => { syncNames(); st.config.yearMin = +d.v; render(); },
+  // 範囲が逆転したらもう一方を「指定なし」に戻す
+  setYearMin: (d) => { syncNames(); const c = st.config; c.yearMin = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMax = 0; render(); },
+  setYearMax: (d) => { syncNames(); const c = st.config; c.yearMax = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMin = 0; render(); },
   setPenalty: (d) => { syncNames(); st.config.wrongPenalty = d.v === '1'; render(); },
   addPlayer: () => { syncNames(); const ps = st.config.players; ps.push({ id: 'p' + Date.now().toString(36), name: '' }); render(); },
   delPlayer: () => { syncNames(); st.config.players.pop(); render(); },
@@ -462,7 +468,7 @@ const act = {
     st = { ...freshState(st.config), seed: Date.now() };
     if (st.config.mode === 'artist') {
       st.screen = 'pick';
-      st.pick = { idx: 0, options: G.artistChoices(db, G.makeRng(st.seed), 8, st.config.yearMin), chosen: [] };
+      st.pick = { idx: 0, options: G.artistChoices(db, G.makeRng(st.seed), 8, st.config.yearMin, st.config.yearMax), chosen: [] };
       save();
       render();
     } else buildGame();
@@ -477,12 +483,12 @@ const act = {
     else toast('3組までです');
     render();
   },
-  reroll: () => { st.pick.options = G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin); st.pick.chosen = []; render(); },
+  reroll: () => { st.pick.options = G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin, st.config.yearMax); st.pick.chosen = []; render(); },
   pickDone: () => {
     const p = st.config.players[st.pick.idx];
     st.picks[p.id] = [...st.pick.chosen];
     if (st.pick.idx + 1 < st.config.players.length) {
-      st.pick = { idx: st.pick.idx + 1, options: G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin), chosen: [] };
+      st.pick = { idx: st.pick.idx + 1, options: G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin, st.config.yearMax), chosen: [] };
       save();
       render();
     } else buildGame();

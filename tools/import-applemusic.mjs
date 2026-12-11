@@ -15,8 +15,9 @@ const OUT = join(ROOT, 'tools', 'applemusic.json');
 const REVIEW = process.argv.includes('--review');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// 定番（年代不問）と最新の区分
+// 定番（年代不問）と最新（Apple Music「2026年トップソング100：日本」）の区分
 export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke'];
+export const LATEST_SRC = ['top2026'];
 const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010 };
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
@@ -101,7 +102,7 @@ for (const s of byId.values()) {
   out.push({
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
     artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
-    genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: !classic, src: s.src,
+    genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
     preview: c.preview, artwork: c.artwork,
   });
 }

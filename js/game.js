@@ -26,8 +26,8 @@ export function shuffle(arr, rng) {
 }
 
 /** 選択肢として各プレイヤーに提示するアーティスト（ランダムn組） */
-export function artistChoices(db, rng, n = 8, yearMin = 0) {
-  const ok = db.artists.filter((a) => a.songIds.some((id) => yearOk(byId(db, id), yearMin)));
+export function artistChoices(db, rng, n = 8, yearMin = 0, yearMax = 0) {
+  const ok = db.artists.filter((a) => a.songIds.some((id) => yearOk(byId(db, id), yearMin, yearMax)));
   return shuffle(ok, rng).slice(0, n).map((a) => a.name);
 }
 
@@ -37,16 +37,17 @@ export function byId(db, id) {
   if (!m) { m = new Map(db.songs.map((s) => [s.id, s])); idx.set(db, m); }
   return m.get(id);
 }
-const yearOk = (s, yearMin) => !yearMin || (s && s.year >= yearMin);
+/** 年代の範囲（0 は指定なし）に入っているか */
+export const yearOk = (s, yearMin = 0, yearMax = 0) => !!s && (!yearMin || s.year >= yearMin) && (!yearMax || s.year <= yearMax);
 
 /**
  * 出題リスト生成
  * @param db {artists, songs}
- * @param opt {mode:'artist'|'hits'|'mix', count, players:[{id}], picks:{[playerId]:[artistName]}, yearMin, exclude:Set<id>}
+ * @param opt {mode:'artist'|'hits'|'mix', count, players:[{id}], picks:{[playerId]:[artistName]}, yearMin, yearMax, exclude:Set<id>}
  * @returns [{songId, owner: playerId|null}]
  */
 export function buildQuestions(db, opt, rng) {
-  const { mode, count = 30, players = [], picks = {}, yearMin = 0 } = opt;
+  const { mode, count = 30, players = [], picks = {}, yearMin = 0, yearMax = 0 } = opt;
   const exclude = opt.exclude || new Set();
   const used = new Set();
   const avail = (s) => !used.has(s.id) && !exclude.has(s.id);
@@ -63,7 +64,7 @@ export function buildQuestions(db, opt, rng) {
     return takeFrom(db.songs.filter((s) => s.hit2026), count).map((s) => ({ songId: s.id, owner: null }));
   }
 
-  const pool = db.songs.filter((s) => s.pool && yearOk(s, yearMin));
+  const pool = db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
 
   if (mode === 'mix') {
     const byDecade = {};

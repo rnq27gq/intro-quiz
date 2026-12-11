@@ -50,8 +50,8 @@ for (const [name, yomi, aliases, genre, list] of ALL_ARTISTS) {
 for (const [title, titleYomi, artist, artistYomi, artistAliases, year, titleAliases = []] of HITS_2026) {
   const key = keyOf(artist, title);
   const s = songs.get(key);
-  if (s) s.hit2026 = true;
-  else songs.set(key, { id: '', title, titleYomi: titleYomi || '', titleAliases, artist, artistYomi, artistAliases, genre: '2026ヒット', year, pool: false, hit2026: true });
+  // Billboard JAPAN 年間チャート曲は通常の出題対象に（「最新ヒット」は Apple Music 年間トップ100で決める）
+  if (!s) songs.set(key, { id: '', title, titleYomi: titleYomi || '', titleAliases, artist, artistYomi, artistAliases, genre: 'J-POP', year, pool: true, hit2026: false });
 }
 
 // ---- iTunes 解決 ----
@@ -111,7 +111,7 @@ let appleAdded = 0, appleDup = 0;
 for (const ap of apple) {
   const [key, key2] = appleKeys(ap);
   const exist = songs.get(key) || songs.get(key2);
-  if (exist) { // 手書きと重複: 最新リスト入りなら最新扱いに
+  if (exist) { // 手書きと重複: 年間トップ100入りなら最新ヒット扱いに
     if (ap.latest) exist.hit2026 = true;
     appleDup++;
     continue;

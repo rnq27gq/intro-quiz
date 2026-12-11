@@ -83,6 +83,8 @@ test('2026モード・ミックス・年代フィルタ・除外', () => {
   const m = buildQuestions(db, { mode: 'mix', count: 30, yearMin: 2010 }, makeRng(2));
   assert.equal(m.length, 30);
   assert.ok(m.every((x) => db.songs.find((s) => s.id === x.songId).year >= 2010));
+  const r = buildQuestions(db, { mode: 'mix', count: 10, yearMin: 2000, yearMax: 2009 }, makeRng(4));
+  assert.ok(r.length > 0 && r.every((x) => { const y = db.songs.find((s) => s.id === x.songId).year; return y >= 2000 && y <= 2009; }));
   const ex = new Set(db.songs.slice(0, 100).map((s) => s.id));
   const m2 = buildQuestions(db, { mode: 'mix', count: 20, exclude: ex }, makeRng(3));
   assert.ok(m2.every((x) => !ex.has(x.songId)));

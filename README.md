@@ -43,14 +43,14 @@
 | トンネルで止まった | 少し待ってから ▶ 再開。次の曲は裏で先読みしている |
 | 間違えてリロード/閉じた | トップの「中断したゲームを再開」から続きができる |
 | 画面が消える | 画面消灯防止を有効にしているが、効かない端末は自動ロックを一時的にオフに |
-| 知らない曲ばかり | 年代を絞る（2010年〜など）。出た曲・スキップした曲は次のゲームから出ない（ホームの「出題の記録」でリセット） |
+| 知らない曲ばかり | 年代を範囲で絞る（2000〜2009年など）。出た曲・スキップした曲は次のゲームから出ない（ホームの「出題の記録」でリセット） |
 | 表示がおかしい・古い | ホーム下の「アプリを最新版に更新」 |
 
 ## 開発メモ
 - ビルド不要の静的サイト。`python -m http.server` で動く
 - 曲データは2系統を `node tools/build-songs.mjs` で `data/songs.json` に統合する
-  - 手書き: `tools/src-artists.mjs`・`tools/src-artists-extra.mjs`（アーティストプール）、`tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋）。iTunes Search API で試聴URLを検索（約20回/分の制限があり数十分かかる。結果は `tools/itunes-cache.json` にキャッシュ）
-  - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」＝定番、「J-Pop Now」「J-Pop Now：2026年」「邦楽ヒッツ・トゥデイ」＝最新）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
+  - 手書き: `tools/src-artists.mjs`・`tools/src-artists-extra.mjs`（アーティストプール）、`tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋。通常の出題対象）。iTunes Search API で試聴URLを検索（約20回/分の制限があり数十分かかる。結果は `tools/itunes-cache.json` にキャッシュ）
+  - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」＝定番、「2026年トップソング100：日本」＝「2026年間トップ100」モード）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
 - 曲を手書きで追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
 - JS/CSS を変更したら `index.html` と `js/app.js` の `?v=` の値を揃えて更新する（スマホに古いファイルが残らないように）
 - 依存: `npm install`（kuromoji。データ生成時のみ使用、アプリ本体はビルド不要）
