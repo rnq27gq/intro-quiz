@@ -2166,7 +2166,8 @@
   "src": [
    "00s",
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/8a/71/2f8a713f-e142-da02-3865-827dfc26f7dc/mzaf_18283613636898792666.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/79/e7/70/79e7709a-96a4-9029-e22c-f9252575a6ec/VEATP-30872.jpg/300x300bb.jpg"
@@ -2206,7 +2207,8 @@
   "latest": false,
   "src": [
    "00s",
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/a1/bb/33a1bb35-d4ba-86d3-ab78-4a9001ba3395/mzaf_11694531620263974740.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e8/41/98/e8419869-beda-8fa8-35fe-307e184477e1/TFCC-86101WW.jpg/300x300bb.jpg"
@@ -2287,7 +2289,8 @@
   "src": [
    "00s",
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/16/64/c6166411-b6fb-62e7-f892-7ddacd39a543/mzaf_1546885294905486712.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/1b/f2/361bf2e3-ae78-e0d9-5092-d4c428e5a9fa/VEATP-44550.jpg/300x300bb.jpg"
@@ -2369,7 +2372,8 @@
    "00s",
    "heisei",
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/d9/52/03d95292-49f8-3151-c235-c70fd9559022/mzaf_3756480501926857409.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/8e/10/2a/8e102abd-d981-e370-82db-2ae5c98baac3/194491537920.jpg/300x300bb.jpg"
@@ -2388,7 +2392,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/05/ae/1c05aec0-9766-b91d-1de3-83bde076113f/mzaf_2986761716144294641.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0d/f3/cd/0df3cdfc-37cb-0a3a-8eb7-ba645b611247/jacket_SRXX00873B00Z_550.jpg/300x300bb.jpg"
@@ -2427,7 +2432,8 @@
   "latest": false,
   "src": [
    "00s",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/1f/f1/241ff159-e7e9-0fcc-0552-48a0dbee04d9/mzaf_925063358883925428.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ad/49/ef/ad49ef86-2905-a775-c8c2-f495ec5fb7c6/jacket_SRCL06522B00Z_550.jpg/300x300bb.jpg"
@@ -2584,7 +2590,8 @@
   "src": [
    "00s",
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/f1/48/44f14831-f784-5dde-a5ff-c8698d79264c/mzaf_14233881480436452304.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/a8/b4/a0/mzi.snoeojdw.jpg/300x300bb.jpg"
@@ -2739,7 +2746,8 @@
   "latest": false,
   "src": [
    "00s",
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/c3/77/6cc377ed-fa47-5487-deb3-a876964a2e46/mzaf_15509509250514609900.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a4/bd/69/a4bd6910-c18e-f601-e620-336a14348865/mzi.ldzzhvuv.jpg/300x300bb.jpg"
@@ -2758,7 +2766,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/47/dd/7a47ddfc-cd98-338a-2b75-ab5aa51aaf33/mzaf_8413874697143259657.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c2/0b/7b/mzi.nnnmthmk.jpg/300x300bb.jpg"
@@ -2816,7 +2825,8 @@
   "latest": true,
   "src": [
    "00s",
-   "top2026"
+   "top2026",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/fc/a2/1efca277-d6cd-bf27-1b8d-a8d7d3dea95e/mzaf_15451940048927543541.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/d1/82/74/d182744a-16fd-820b-f593-ae86f91eea02/194491538019.jpg/300x300bb.jpg"
@@ -2973,7 +2983,8 @@
   "src": [
    "00s",
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/68/f6/e368f6b5-1a82-a84c-a2ef-430bdb7d03de/mzaf_686254891671893041.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a5/27/b4/a527b445-f99a-b0b8-bb40-9f1b1e2281db/mzi.pqujwxwd.jpg/300x300bb.jpg"
@@ -3031,7 +3042,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/a8/6e/6ca86eaa-1288-d3da-be5a-500f8893b8a1/mzaf_5660354453601708647.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f9/5e/08/f95e0823-e5da-3d9f-2d26-f6588396d7cc/COCP-33522.jpg/300x300bb.jpg"
@@ -3089,7 +3101,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/a2/d7/dea2d71f-b1ab-5cdd-c984-43e65feb550e/mzaf_14721854981460529626.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/15/22/85152246-c335-fba0-f4c8-c264799953a9/00602557537994.rgb.jpg/300x300bb.jpg"
@@ -3129,7 +3142,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/fb/49/39fb4942-18c1-2302-1afe-2770737a2488/mzaf_2258814922997058514.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/3c/fb/28/mzi.psapnmlh.jpg/300x300bb.jpg"
@@ -3284,7 +3298,8 @@
   "latest": false,
   "src": [
    "00s",
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/da/ae/35daae0b-5451-e8d5-9112-2d42ab87d202/mzaf_14702016754104284453.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f1/7f/0f/f17f0fa0-8743-5a97-f495-a5730eca9d91/YCCI10483.jpg/300x300bb.jpg"
@@ -3303,7 +3318,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e2/49/01/e2490134-e379-7683-c3fc-f92b4a73998d/mzaf_2814759898810222798.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/3f/12/b4/mzi.qvcheqlv.tif/300x300bb.jpg"
@@ -3380,7 +3396,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/06/86/df068639-b5ee-8d27-f0b1-c1d3e0207008/mzaf_15489779514155365193.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4b/a2/7a/4ba27a29-a2dc-5b8b-3d7e-8585ccf4359d/dj.urvomnjr.jpg/300x300bb.jpg"
@@ -3744,7 +3761,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/af/a9/c5afa928-543d-2b8d-1e0c-2d40d7e552b1/mzaf_4234167570928649361.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bd/3c/c7/bd3cc70d-a97f-d0a2-b8b1-7be5c2e6068c/mzi.uxcignkk.jpg/300x300bb.jpg"
@@ -3763,7 +3781,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/e9/ca/cae9ca08-1f43-19a3-31a9-005777706aea/mzaf_17929872001563380791.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/76/01/71/mzi.tsqwlnyv.jpg/300x300bb.jpg"
@@ -3880,7 +3899,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/ce/54/6dce542d-4ead-5c15-bc38-cda57e826502/mzaf_5391837131433067922.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/54/8d/cf/mzi.rzbsaczd.jpg/300x300bb.jpg"
@@ -4184,7 +4204,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/9f/17/7d9f1732-64c4-f9cb-f3c4-4ce697a4af96/mzaf_14937809410908933699.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/83/5f/4a/835f4a1f-65b1-bd3a-5a89-ffc013051ac0/jacket_SRCL06253B00Z_550.jpg/300x300bb.jpg"
@@ -4393,7 +4414,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "00s"
+   "00s",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/05/98/cd059804-30e9-274c-69ea-876482c23732/mzaf_8231001942734844688.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/fb/48/f9/fb48f9b8-0261-7687-cefa-67a4e52679d2/jacket_ESCL03170B00Z_550.jpg/300x300bb.jpg"
@@ -4451,7 +4473,8 @@
   "latest": false,
   "src": [
    "00s",
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/b7/8e/34b78e24-8270-bc35-8a6b-0c6227ca7f97/mzaf_8762002362258600670.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b6/12/93/b6129382-d396-3134-158e-d47fb131318c/jacket_BVCS29035B00Z_550.jpg/300x300bb.jpg"
@@ -4530,7 +4553,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/f5/62/98f562f3-6c12-c89b-5e4c-086da9cb0e3b/mzaf_5352645914672162953.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/42/b3/5842b3f6-9fe6-c58d-9d56-86aa8d55a4d3/mzi.ounhtzbo.jpg/300x300bb.jpg"
@@ -4587,7 +4611,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/4a/2e/75/4a2e75af-faa0-7c0c-2fa8-4def50fd4689/mzaf_3705713252736861284.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ea/b7/4f/eab74fda-0b89-5c83-6c47-2e90ba193066/dj.wicbzkun.jpg/300x300bb.jpg"
@@ -4740,7 +4765,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/bd/f5/e4bdf5c5-cfd4-9eb6-7dd8-c798dd9e2618/mzaf_8505480848375736782.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7c/45/eb/7c45ebee-d2bc-c4b9-5c62-44a563722cd8/jacket_SRXX02842B00Z_550.jpg/300x300bb.jpg"
@@ -4999,11 +5025,14 @@
  {
   "amId": "1463351890",
   "title": "ようこそジャパリパークへ",
-  "titleYomi": "",
+  "titleYomi": "ヨウコソジャパリパークヘ",
   "titleAliases": [],
   "artist": "どうぶつビスケッツ×PPP",
   "artistYomi": "ドウブツビスケッツカケルPPP",
-  "artistAliases": [],
+  "artistAliases": [
+   "どうぶつビスケッツ",
+   "けものフレンズ"
+  ],
   "genre": "アニソン",
   "year": 2017,
   "yearApprox": false,
@@ -5105,7 +5134,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/f2/5c/ebf25cac-6ea0-0041-43d3-ef2f3e2eece0/mzaf_10309656418553581896.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/eb/44/e5eb449a-30cb-d533-24ca-a372f8b039e2/825646487486.jpg/300x300bb.jpg"
@@ -5200,7 +5230,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/2e/74/682e74a4-f360-6af6-6379-004c1a311d8f/mzaf_14169453653214016586.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/89/04/d7/8904d7a5-006d-f9e5-aaba-0ca6c43cdddc/KICS-3290-1400.jpg/300x300bb.jpg"
@@ -5240,7 +5271,8 @@
   "latest": false,
   "src": [
    "10s",
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/c5/7a/5dc57ab6-2476-6ea4-e3ba-27893d235b06/mzaf_10772391632946910818.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/88/f1/27/mzi.tnzhutbe.jpg/300x300bb.jpg"
@@ -5393,7 +5425,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/6d/5f/056d5f57-4d3f-5d3c-cc88-03366ef357e6/mzaf_3974165189659707646.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/77/41/21/77412101-a08f-6c15-182d-29cb34fb8a39/00600406667939.rgb.jpg/300x300bb.jpg"
@@ -5781,7 +5814,8 @@
   "latest": false,
   "src": [
    "10s",
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/f9/75/30f9753a-6c7e-4afd-61bc-34001d0c3f5a/mzaf_1300841116227551224.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7f/6c/a8/7f6ca812-c4a3-2cd6-39e4-15ca6df7ab06/4538182661321_cov.jpg/300x300bb.jpg"
@@ -5844,7 +5878,8 @@
   "latest": false,
   "src": [
    "10s",
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/aa/a8/45aaa89f-3548-34fb-3a0e-27fda51c416d/mzaf_758818777832403702.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/03/be/3e/03be3ef1-0f9f-0e79-cf17-9180388101e9/ANTCD-21831.jpg/300x300bb.jpg"
@@ -5864,7 +5899,8 @@
   "latest": false,
   "src": [
    "10s",
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/58/24/1858247d-b2db-51fd-d153-464b43bb9cf5/mzaf_9606921054541155442.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3d/a7/be/3da7be51-6aad-f34b-cc30-41c9a58c3e8c/dj.wbgjeyxk.jpg/300x300bb.jpg"
@@ -6074,7 +6110,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/67/29/1267291e-ef58-a904-72fe-e00703b49af8/mzaf_13199481920112280568.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/a9/18/fd/a918fd7a-1600-f558-6c0b-6947c8d48e05/16UMGIM88105.rgb.jpg/300x300bb.jpg"
@@ -6269,7 +6306,9 @@
   "classic": true,
   "latest": false,
   "src": [
-   "10s"
+   "10s",
+   "pl2010",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/45/22/d7452274-6107-7ace-420b-1b509d55d067/mzaf_15546458713313472040.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b3/ae/3b/b3ae3bd0-47cc-6349-1d0d-a01928796a62/jacket_VVXX00432B00Z_550.jpg/300x300bb.jpg"
@@ -6289,7 +6328,8 @@
   "latest": false,
   "src": [
    "10s",
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/29/17/f8291760-8541-ba79-ab63-368cc9699378/mzaf_2236334770837479513.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3e/b8/ef/3eb8ef78-c575-eb81-f982-aaec74b5fe53/jacket_BVXX01177B00Z_550.jpg/300x300bb.jpg"
@@ -6556,7 +6596,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/6b/0c/fd6b0c15-7081-13aa-820e-e675bbbb9534/mzaf_10743463906749456337.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e8/4c/f8/e84cf883-6ac3-9326-1ff3-57fb5780c541/RZCD-59631.jpg/300x300bb.jpg"
@@ -6575,7 +6616,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/17/9b/27179b15-2153-25e8-d035-35fdb4d059d8/mzaf_757024838235216109.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/86/b0/9d/86b09d63-367a-563a-1e24-d5d62c220ac8/jacket_SRCL09749B00Z_550.jpg/300x300bb.jpg"
@@ -6627,12 +6669,13 @@
   "artistYomi": "",
   "artistAliases": [],
   "genre": "J-POP",
-  "year": 2009,
-  "yearApprox": false,
+  "year": 2015,
+  "yearApprox": true,
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/5f/9a/a45f9ae9-487b-ecca-2f5a-1d5da29e7aae/mzaf_12650285740520462485.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/de/3c/3d/de3c3d65-0a99-84c7-8dd8-977fcd236d08/mzi.eygdplbw.jpg/300x300bb.jpg"
@@ -6652,7 +6695,8 @@
   "latest": false,
   "src": [
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/5f/f0/a05ff0df-cb6f-24ef-9463-0277e67762d8/mzaf_15748417024147230469.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/59/71/a5/5971a58d-9b81-1c64-195e-9e896c804d06/00044002897312.rgb.jpg/300x300bb.jpg"
@@ -6730,7 +6774,8 @@
   "src": [
    "heisei",
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/df/95/fbdf9518-d0fd-04e3-6263-cac1738a9b61/mzaf_10251500014092147468.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ad/35/1f/ad351f01-3b1e-e723-77db-3a7d88221e5e/00602577303753.rgb.jpg/300x300bb.jpg"
@@ -6806,7 +6851,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/74/d4/a074d45c-45ff-c502-41cd-a96ad6335080/mzaf_10520256732750257640.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/61/89/9e/61899ec0-432b-d07f-0f6d-04fb01572ecd/jacket_ESXX01814B00Z_550.jpg/300x300bb.jpg"
@@ -7019,7 +7065,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/06/10/55/061055e9-dab8-afb9-0fda-13ae41e232b5/mzaf_10291559783673345260.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/29/bf/97/29bf97b1-6510-a340-2a60-2d76d921ccc0/jacket_SECL01770B00Z_550.jpg/300x300bb.jpg"
@@ -7076,7 +7123,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/fc/e9/0dfce97a-c412-70da-ac39-9b761fd300f1/mzaf_11470508639718307127.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/20/7f/47/207f4790-1167-3c60-c488-5b63d7f6605a/COCA-15708.jpg/300x300bb.jpg"
@@ -7153,7 +7201,8 @@
   "latest": false,
   "src": [
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/03/f8/3a03f8ba-16f8-d040-51ce-69c1da4e53a6/mzaf_14816580046841478828.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/af/fc/18/affc18c8-1703-abe9-da16-f1cc8d6346c1/jacket_DFCL01170B00Z_550.jpg/300x300bb.jpg"
@@ -7384,7 +7433,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "heisei"
+   "heisei",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/f6/62/aaf6629b-75f7-ee6b-ac78-fa8a261ddb5e/mzaf_11492371584739959972.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c3/03/b0/c303b0be-eed1-7953-ff0d-2cd24142b4b1/mzi.lrthndzd.jpg/300x300bb.jpg"
@@ -7501,7 +7551,8 @@
   "latest": false,
   "src": [
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/b8/bd/55b8bd0e-8c22-3bc0-ac55-07266425f431/mzaf_5605950759803135084.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/84/c7/0b/84c70b45-4db3-72db-4f3c-cbffe6b2cefa/00602557538274.rgb.jpg/300x300bb.jpg"
@@ -7521,7 +7572,9 @@
   "latest": false,
   "src": [
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2000",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1c/99/4a/1c994adb-e037-46a4-90d6-399faf5a1666/mzaf_6429965670000883071.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/15/6c/2e156cbd-c073-e727-08f5-4f003f4b9758/COCA-15622.jpg/300x300bb.jpg"
@@ -7694,7 +7747,8 @@
   "latest": false,
   "src": [
    "heisei",
-   "karaoke"
+   "karaoke",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/05/16/ef05164c-4504-ae77-73f0-cefaac8d6403/mzaf_6709354033076389427.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/97/fe/1c/97fe1c4c-88e3-e739-d70e-d1b7762e55b6/mzi.eenpnigo.jpg/300x300bb.jpg"
@@ -7849,7 +7903,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/9d/69/f09d6967-c8fa-a7a5-3fb2-8331c7aa0dee/mzaf_7054323923297483009.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d4/f9/1b/d4f91bfd-6176-4733-113f-b72f6095d5df/VEATP-44481.jpg/300x300bb.jpg"
@@ -7872,7 +7927,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/e1/78/e1e1784d-ec42-bdc5-b40a-9eedda88668d/mzaf_1015486412126374844.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/53/0c/17/530c1752-6dce-d4bc-98d1-784141b1703e/PCSP_04565_A.jpg/300x300bb.jpg"
@@ -7892,7 +7948,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/c4/5d/0ac45d4d-62ad-9609-4528-78c849392f49/mzaf_15781851599354670952.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/3b/b2/4c3bb247-3be8-0c57-aa9a-7f1775a7b7a8/24UMGIM32931.rgb.jpg/300x300bb.jpg"
@@ -7930,7 +7987,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/fc/b3/9cfcb377-3b90-d2ff-c9c9-7305d9a0090d/mzaf_8407642499488424263.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/67/03/c9/6703c973-c9da-1bd8-cc81-fe315b951231/4582649065306.jpg/300x300bb.jpg"
@@ -7950,7 +8008,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/af/25/46af2506-b3ed-69a7-1edc-56cd710c7939/mzaf_18226298714780731160.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7e/e5/e6/7ee5e6f7-9c93-f121-fca0-e371dbce8f6e/4547366665246.jpg/300x300bb.jpg"
@@ -7970,7 +8029,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/85/cb/9085cb94-33c8-78bc-b8a6-4750232a210d/mzaf_5526054165895597852.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/f9/f1/e0f9f1f3-a088-b28d-6760-a28accabc705/4547366775181.jpg/300x300bb.jpg"
@@ -7989,7 +8049,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/0a/d4/4a0ad4b4-69c3-9dc1-000d-a4ae0ccb42a1/mzaf_17024391247289160606.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/42/8f/dc428f6e-602f-30a3-15d3-bea5318ad82b/859756910671_cover.jpg/300x300bb.jpg"
@@ -8008,7 +8069,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/8c/39/448c394e-6817-994f-4172-09c7036f40f4/mzaf_10550225472224112031.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b4/32/b8/b432b806-4718-07d6-e37f-59ee11893da4/ANTCD-A0000013226.jpg/300x300bb.jpg"
@@ -8028,7 +8090,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/2a/3e/982a3e95-2971-c9d8-71cb-8dc4454a3015/mzaf_2504327796965667515.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d2/23/07/d2230757-3f9c-fccd-3cc8-333f7be09716/4547366478655.jpg/300x300bb.jpg"
@@ -8047,7 +8110,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/54/5e/5c545e9a-c8ca-c673-f85d-a74b14c2c882/mzaf_2313943576213161760.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/12/81/dc/1281dc28-48e6-5ff7-642d-6cf4d487d9e0/4547366660890.jpg/300x300bb.jpg"
@@ -8105,7 +8169,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/6d/74/066d7479-0637-3ca1-5cae-b6c02c05f37c/mzaf_12516734130021276373.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/35/c7/4435c703-3647-654b-16a7-ab74885f71da/VEATP-43484.jpg/300x300bb.jpg"
@@ -8125,7 +8190,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/08/11/280811c3-6db0-bd34-24a1-9b9ce39cf760/mzaf_14527659488847229126.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d6/75/4f/d6754fcb-b2e8-db66-b51f-8b142ac75132/21UMGIM23568.rgb.jpg/300x300bb.jpg"
@@ -8144,7 +8210,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/db/16/f0db16be-457e-f10f-98b6-f30b11de34e4/mzaf_5189430943078523093.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3a/17/eb/3a17eb30-eacb-82eb-51df-d1321dbb55bc/197188492205.jpg/300x300bb.jpg"
@@ -8164,7 +8231,8 @@
   "latest": true,
   "src": [
    "karaoke",
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/25/9c/55259cca-cefc-96d8-a72e-5d9998679324/mzaf_4745698241765053590.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/09/89/00/09890002-b2de-3637-39b2-f6c2d34d0e93/197189854859.jpg/300x300bb.jpg"
@@ -8183,7 +8251,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/65/bc/e765bc4b-7710-5c13-c35d-8cd30d7bcacd/mzaf_5473058310448658183.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c9/40/9e/c9409e84-c0ea-c389-3be3-2343ec3dfb3b/4547366539806.jpg/300x300bb.jpg"
@@ -8241,7 +8310,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/51/7c/f0517c14-def8-4286-3b37-2e12a73fae93/mzaf_4552606834520175968.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/b0/3e/2eb03e07-08bf-df9e-2815-1b88f8146e79/4547366482928.jpg/300x300bb.jpg"
@@ -8260,7 +8330,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/82/df/5b82df3d-819f-96ce-bd43-bfa970965a48/mzaf_17043019847577684934.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bd/a2/fd/bda2fd49-c3cc-af75-d435-9d1e57de5759/VEATP-33775.jpg/300x300bb.jpg"
@@ -8356,7 +8427,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/0b/fc/8c0bfcfb-6826-6b13-3659-b138d034fb49/mzaf_3569587622401082027.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1b/f0/3c/1bf03cf2-9c8a-9055-6272-82c5d8e8bd38/859755578803_cover.jpg/300x300bb.jpg"
@@ -8389,12 +8461,13 @@
   "artistYomi": "モーニングムスメ。",
   "artistAliases": [],
   "genre": "J-POP",
-  "year": 1999,
-  "yearApprox": false,
+  "year": 2005,
+  "yearApprox": true,
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/80/7b/c3/807bc371-bdcc-fe0a-be31-6624667f29c2/mzaf_2069769224430918723.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/f3/6f/66/mzi.yodrcfrr.jpg/300x300bb.jpg"
@@ -8413,7 +8486,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/7d/ca/a77dcac0-a1f3-dbd7-7c0e-ca04a5038b2e/mzaf_10001808890159804919.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/7d/6a/85/7d6a85db-b02b-60b4-cf33-53eb1d702e6b/VEATP-30994.jpg/300x300bb.jpg"
@@ -8432,7 +8506,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/99/f7/b699f76a-81eb-d93b-4a9f-14b402d6e0e0/mzaf_1396513204317123483.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/0c/47/1d0c4791-7f6a-9b41-4acb-ea3e8794324e/0198448350686_cover.png/300x300bb.jpg"
@@ -8484,12 +8559,13 @@
   "artistYomi": "",
   "artistAliases": [],
   "genre": "J-POP",
-  "year": 2017,
-  "yearApprox": false,
+  "year": 2025,
+  "yearApprox": true,
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/05/7e/d1057e92-bf11-019e-e94d-a21dff2f89f0/mzaf_10427740254087204357.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/e0/c3/f8e0c344-3035-ce6c-aaf4-9efd2cfb8a4b/jacket_SRXX02423B00Z_550.jpg/300x300bb.jpg"
@@ -8546,7 +8622,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/23/61/ae2361fe-18ff-5f3a-06f3-c86217f77512/mzaf_9822116209353992670.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/5c/85/d95c85ae-0227-9b9b-0d6d-ae1e45bb1ee5/25UMGIM98719.rgb.jpg/300x300bb.jpg"
@@ -8661,7 +8738,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/1a/e8/661ae826-004d-0d14-680e-a77b7e070d52/mzaf_5606968656271978158.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c4/d5/f7/c4d5f701-243b-7e89-b16d-cac9cbfbfde7/mzi.spprdkdw.jpg/300x300bb.jpg"
@@ -8680,7 +8758,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/55/f9/7c55f9f6-c1df-f10e-9550-8cfae7de3f68/mzaf_9087781729383071248.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a1/77/7e/a1777efe-8d2b-55ee-2d89-64aef6db7f51/TFDS-00567WWS.jpg/300x300bb.jpg"
@@ -8699,7 +8778,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/8f/f1/c68ff190-d376-5f22-aa5c-43b7e578e1f0/mzaf_8639772875551411750.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/6f/a9/306fa96a-e348-0378-e1ab-e4eea8140b0d/ANTCD-18720.jpg/300x300bb.jpg"
@@ -8737,7 +8817,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/8c/19/0a8c196b-5257-d55a-5f69-723ce7fe2355/mzaf_794029774251610782.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/63/fb/14/63fb149b-4b27-ac16-3029-e815083e16e2/196925612890.jpg/300x300bb.jpg"
@@ -8756,7 +8837,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/13/a4/6b13a4e3-3f72-0e36-4ac2-f32f3c203e88/mzaf_15266725567438706438.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/89/71/34/89713499-c35d-3f88-a190-af95a4092a7d/ATRS-00001-T01.jpg/300x300bb.jpg"
@@ -8775,7 +8857,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/4a/47/0b4a47b3-159e-fdb0-c2a2-608a1c3a8bb1/mzaf_4434592051303284611.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/88/ce/67/88ce6774-3358-e238-5244-1b0788adea50/4547366475562.jpg/300x300bb.jpg"
@@ -8794,7 +8877,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/cb/80/c6cb8008-f87b-e359-8f9e-fb6117433136/mzaf_9979159786607019721.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d7/54/f7/d754f7c0-e818-a551-3584-545300336f3c/4517331073000.jpg/300x300bb.jpg"
@@ -8813,7 +8897,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/8d/33/0c8d339b-db50-ce5a-8f20-bdbec6df3f6c/mzaf_10409401370931580642.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cb/82/41/cb8241a3-5324-bbaa-8da2-33c5b29b1c7d/20UMGIM76771.rgb.jpg/300x300bb.jpg"
@@ -8903,12 +8988,14 @@
   "artistYomi": "ナカニシヤスシ",
   "artistAliases": [],
   "genre": "J-POP",
-  "year": 1992,
-  "yearApprox": false,
+  "year": 2005,
+  "yearApprox": true,
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/88/b8/b088b82f-2d2c-52bb-196a-6aa144e08906/mzaf_5843385361021797813.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/ad/7b/bead7b6e-2fb4-fd9c-5980-15122cee5cb3/COKM_31282.jpg/300x300bb.jpg"
@@ -9212,7 +9299,8 @@
   "classic": true,
   "latest": false,
   "src": [
-   "karaoke"
+   "karaoke",
+   "pl2000"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/4b/d1/e84bd171-e1e2-97cb-8b45-32aaef856283/mzaf_2627330847341512308.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/fb/58/e7fb5815-58f0-e696-9233-cd9fe50b8f1e/05099995564951.jpg/300x300bb.jpg"
@@ -9399,10 +9487,11 @@
   "genre": "J-POP",
   "year": 2025,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/35/d3/bd35d304-56b7-9eb5-6495-5ce66b5c986b/mzaf_970320963651132269.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/f9/06/5bf9064c-9e3c-005f-22c8-0ad331a55c84/4547366741339.jpg/300x300bb.jpg"
@@ -9570,10 +9659,11 @@
   "genre": "ロック",
   "year": 2018,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2010"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/3b/d0/f53bd0e2-b10f-c1f6-41c4-743fa1d042de/mzaf_18355465102728204177.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/34/27/08/3427087f-2d39-4847-9b19-052dd3589014/18UMGIM36633.rgb.jpg/300x300bb.jpg"
@@ -9589,10 +9679,11 @@
   "genre": "ロック",
   "year": 2023,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/68/15/17681535-6c5b-481a-06e9-6bd4dbe5cc53/mzaf_15277657640010461244.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/25/22/db/2522db04-1404-086a-c8a2-253484030b36/23UMGIM37150.rgb.jpg/300x300bb.jpg"
@@ -9651,10 +9742,11 @@
   "genre": "J-POP",
   "year": 2025,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/16/74/b216741b-f849-0422-068d-0da28092e35b/mzaf_15399691944161663134.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0d/3a/cf/0d3acf31-2a58-aa41-f3f1-ea26926bbda6/ANTCD-A0000017039.jpg/300x300bb.jpg"
@@ -9708,10 +9800,11 @@
   "genre": "J-POP",
   "year": 2025,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/b4/25/d4b425e7-8cef-04d2-2a63-8531d8101f07/mzaf_13077307163630977600.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/ed/cc/d8edcca9-78f5-92ed-ff2f-145866ad2f51/ANTCD-A0000016484.jpg/300x300bb.jpg"
@@ -9822,10 +9915,11 @@
   "genre": "J-POP",
   "year": 2021,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/08/59/4e0859ce-2631-55a7-4a1e-98eb72374fe2/mzaf_5046916400959707563.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bd/d6/8f/bdd68f1b-8588-3e91-faab-ab9d7ca35c2f/21UMGIM28078.rgb.jpg/300x300bb.jpg"
@@ -9841,10 +9935,11 @@
   "genre": "J-POP",
   "year": 2025,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/25/a1/3a25a18a-a0b0-ed7c-ab6f-41bfade43e59/mzaf_535155992320896176.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/3d/b9/a33db9e9-1d2a-1d9c-38e5-327e6f6b7146/ANTCD-A0000017755.jpg/300x300bb.jpg"
@@ -10094,10 +10189,12 @@
   "genre": "J-POP",
   "year": 2019,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2010",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/8d/6b/958d6b1a-b4f1-0c72-039b-ddb2fbf6489b/mzaf_170812766685279849.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1f/b6/36/1fb6364f-77fc-7653-3750-811631832ee9/PCCA_04785.jpg/300x300bb.jpg"
@@ -10322,10 +10419,11 @@
   "genre": "J-POP",
   "year": 2024,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/3e/32/973e3246-62f8-08ff-4ccb-0852fa1858db/mzaf_11501753756350634732.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d0/f4/ad/d0f4ad92-2a6c-6a02-34c5-d45b93f767d9/24UMGIM15199.rgb.jpg/300x300bb.jpg"
@@ -10434,12 +10532,13 @@
   "artistYomi": "",
   "artistAliases": [],
   "genre": "J-POP",
-  "year": 2019,
-  "yearApprox": false,
-  "classic": false,
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/73/ae/4e73ae7f-96d6-5100-d3d3-3c50c28a1f19/mzaf_6031201848020469124.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/58/79/fe58795c-1628-230a-9ffe-300c04b6627c/194491717186.jpg/300x300bb.jpg"
@@ -10724,10 +10823,11 @@
   "genre": "J-POP",
   "year": 2024,
   "yearApprox": false,
-  "classic": false,
+  "classic": true,
   "latest": true,
   "src": [
-   "top2026"
+   "top2026",
+   "pl2020"
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/81/ea/a481ea84-05e0-b449-69af-f5b54844373f/mzaf_7070987470311931062.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/24/95/ca/2495ca2f-f57e-92b0-14f2-5fae0f1d524e/4547366690026.jpg/300x300bb.jpg"
@@ -10807,5 +10907,4508 @@
   ],
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/d3/ea/5dd3ea04-cd6b-9adb-bd7a-4248b422d38a/mzaf_2016889664619445237.plus.aac.p.m4a",
   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/87/88/05/8788059e-117b-439e-f3f1-e0e2da15db31/bigup13058482.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1444860492",
+  "title": "Can You Keep A Secret?",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "宇多田ヒカル",
+  "artistYomi": "ウタダヒカル",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2001,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/1f/db/4b1fdb26-fb7d-12bf-3382-e9d8f631c3e8/mzaf_12097529867970167752.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/d4/88/48/d4884850-0464-30f9-9a6f-570086f279db/00602567242000.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "212081733",
+  "title": "恋愛レボリューション21",
+  "titleYomi": "レンアイレボリューション21",
+  "titleAliases": [],
+  "artist": "モーニング娘。",
+  "artistYomi": "モーニングムスメ。",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2000,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/39/8b/0a398b6c-7bf4-8603-59aa-8d38e7a1b01e/mzaf_2819915408179365076.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/d9/13/5d/mzi.smomeypz.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1444884462",
+  "title": "桜坂",
+  "titleYomi": "サクラザカ",
+  "titleAliases": [],
+  "artist": "福山 雅治",
+  "artistYomi": "フクヤママサハル",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2000,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/c2/88/cdc288bf-9878-9edb-399d-19816c75dc70/mzaf_13307227334041089402.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/d5/74/74/d574742c-502e-a528-a781-999107ea0598/00600406445780.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "289394993",
+  "title": "SEASONS",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "浜崎あゆみ",
+  "artistYomi": "ハマサキアユミ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2000,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/cb/01/edcb01aa-fe1e-4691-7113-5cd840629f7d/mzaf_8401848350747784549.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/16/28/3b/16283b11-f09b-29e6-7828-7b12366f2781/dj.dfyzybtf.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1805003595",
+  "title": "マツケンサンバⅡ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "松平健",
+  "artistYomi": "マツダイラケン",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2004,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/25/6f/09256f0b-b92a-648e-3ef5-11a5cadcc2b1/mzaf_12328732357939578504.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/79/22/0a/79220a32-369b-50ab-11d6-8e5ae7a9f913/5021732647603.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537375188",
+  "title": "アゲハ蝶",
+  "titleYomi": "アゲハチョウ",
+  "titleAliases": [],
+  "artist": "ポルノグラフィティ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2001,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/b4/33/0bb43387-46e0-b386-1fb2-a9775d23620a/mzaf_14465489185317636519.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/98/d9/17/98d917e1-39e5-aabf-360e-8beb0f9dbc62/jacket_SRCL05104B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1880605207",
+  "title": "Real Face",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KAT-TUN",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/d2/a8/ded2a84e-8e84-26ca-f17e-8b2a82ba5a43/mzaf_17405532617487559677.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b2/e4/92/b2e49204-2d6a-25fa-ecc5-7e84abf85ec2/4517331099192.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "263228106",
+  "title": "NO MORE CRY",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "D-51",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/cd/db/a3cddba1-7279-37b8-f85d-48f121dd5724/mzaf_7709192308962341773.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/19/e6/51/19e651d7-7bc9-5cd4-a5b6-ea3a9b651b24/mzi.vbcfkbaf.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537397533",
+  "title": "イケナイ太陽",
+  "titleYomi": "イケナイタイヨウ",
+  "titleAliases": [],
+  "artist": "ORANGE RANGE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/48/48/b5484885-047f-a9ac-dc17-8e5360476508/mzaf_10897952445803336050.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a9/9d/09/a99d0919-788a-4f0f-0c7b-045adeccbb45/jacket_SRCL06825B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "465614365",
+  "title": "Ring a Ding Dong",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "木村カエラ",
+  "artistYomi": "キムラカエラ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/4b/44/2b4b44dd-64f8-f410-f816-05c3bba3a9e6/mzaf_2899163278010636236.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8e/ab/c1/8eabc1a3-5ae3-3168-9064-73b7748e7ec3/COCP-36925.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1152194221",
+  "title": "ただ・・・逢いたくて",
+  "titleYomi": "タダ・・・アイタクテ",
+  "titleAliases": [],
+  "artist": "EXILE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2008,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/47/e8/5c47e84a-67e0-1860-4af2-ca0439478da0/mzaf_1601792713382771384.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/09/cb/80/09cb80f9-8584-b1d6-eede-158434fef781/RZCD-86179.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "157112134",
+  "title": "もらい泣き",
+  "titleYomi": "モライナキ",
+  "titleAliases": [],
+  "artist": "一青窈",
+  "artistYomi": "ヒトトヨウ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2002,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/86/f0/0186f098-454b-8641-c574-d3cffd4b662f/mzaf_2463351368474176184.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/86/c8/e3/86c8e367-eb7b-880d-5ae9-d9ef2cfd3651/COCA-15446.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536221578",
+  "title": "ワダツミの木",
+  "titleYomi": "ワダツミノキ",
+  "titleAliases": [],
+  "artist": "元ちとせ",
+  "artistYomi": "ハジメチトセ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2002,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/5c/78/9a5c7811-6514-5a0e-d350-0a5bfe226a1d/mzaf_17367864875706294377.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/76/38/bc/7638bc9c-c212-e976-46ea-22cd7904043c/jacket_ESCL02289B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536364496",
+  "title": "永遠に",
+  "titleYomi": "トワニ",
+  "titleAliases": [],
+  "artist": "ゴスペラーズ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2000,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/04/f2/ce04f255-23c5-48d8-3cb4-c7419493880a/mzaf_13878021988061132979.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d2/2d/b0/d22db06d-d568-7256-85a4-2fa211a37e50/jacket_KSCL00755B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1708559918",
+  "title": "波よせて",
+  "titleYomi": "ナミヨセテ",
+  "titleAliases": [],
+  "artist": "クラムボン",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b0/c0/c4/b0c0c4d4-f55a-b5d7-fac0-79396ad8d42e/mzaf_10407605310129834432.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/af/71/dc/af71dc33-dfcd-fa3a-ba94-17caa838d5a2/COCP-36678.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537232764",
+  "title": "明日への扉",
+  "titleYomi": "アシタヘノトビラ",
+  "titleAliases": [],
+  "artist": "I WiSH",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2003,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/1c/53/131c5333-e4b2-20b3-9098-4132cb61df35/mzaf_17317105672179433794.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0b/d9/b6/0bd9b67a-9be6-68be-65f2-31773d2bf8c1/4560427401287.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "111308297",
+  "title": "涙そうそう",
+  "titleYomi": "ナミダソウソウ",
+  "titleAliases": [],
+  "artist": "夏川りみ",
+  "artistYomi": "ナツカワリミ",
+  "artistAliases": [],
+  "genre": "歌謡曲",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/f9/54/dbf95426-db4f-7a66-fb66-43022159de3a/mzaf_6365974629828845276.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/b1/46/66/mzi.ubmfnyql.tif/300x300bb.jpg"
+ },
+ {
+  "amId": "1537380951",
+  "title": "花",
+  "titleYomi": "ハナ",
+  "titleAliases": [],
+  "artist": "ORANGE RANGE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2004,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/6e/82/c06e8284-daf8-1dce-ea52-3f52f9cb593e/mzaf_1960891398829656539.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/98/f3/dd/98f3dd08-5812-af65-95cd-b14bb09d337e/jacket_SRCL05837B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1445119455",
+  "title": "かたちあるもの",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "柴咲コウ",
+  "artistYomi": "シバサキコウ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/21/27/d8212704-1220-f80c-6ba7-0a44b7b0e086/mzaf_564852419028358269.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/66/91/6e/66916e1b-6f41-1691-2134-d534111c0022/00602498906941.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1440766884",
+  "title": "やさしいキスをして",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "DREAMS COME TRUE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2004,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/b9/5a/f6b95a52-cd85-62cf-e66c-7a75b6e36ce5/mzaf_14614135797460666047.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/39/35/23/39352367-c320-e3b4-8472-ca900fe86eb7/00044002558091.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1446739203",
+  "title": "Story",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "AI",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "R&B",
+  "year": 2005,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/96/aa/d296aab1-8af6-e416-c0e6-8b13507bcf92/mzaf_13439780250374362334.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/14/34/9b/14349b26-a2d4-8401-2388-a49be71a2422/09UMGIM33578.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536266697",
+  "title": "JOY",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "YUKI",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/51/90/5851900d-f966-fd3c-6378-bef5d7325e66/mzaf_8907232561333507666.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c8/01/03/c80103f0-edc7-1070-0cd2-d0ffadc829fd/jacket_ESCL03837B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "306472576",
+  "title": "指輪",
+  "titleYomi": "ユビワ",
+  "titleAliases": [],
+  "artist": "navy & ivory",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2009,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/f7/40/29f74039-ba88-daff-f73d-4b7a3fa7e655/mzaf_9749996651831560974.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3a/88/43/3a884337-4fcd-9524-bdf2-5c51309e48db/mzi.sdewomzr.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1375049972",
+  "title": "しるし",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Mr.Children",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/3d/fd/dc/3dfddc4a-9808-4097-4f95-6e44ec2e1055/mzaf_9056979301974915025.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/ab/d9/08abd971-b947-b49f-8697-1102548d8efb/dj.xowtuvys.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536263240",
+  "title": "SAKURA",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "いきものがかり",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/75/95/2275950f-bdae-2090-3e60-95e1fa8aa5cb/mzaf_17636501854880830544.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/e1/47/26e147d9-3f35-203f-ef83-9d8cf0a62b8b/jacket_ESCL03528B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1053333197",
+  "title": "愛のうた",
+  "titleYomi": "アイノウタ",
+  "titleAliases": [],
+  "artist": "倖田來未",
+  "artistYomi": "コウダクミ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/5e/d9/785ed9a5-9414-12b5-c690-206255c8b72d/mzaf_3946135746292474689.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/37/9b/14/379b14f4-bd5b-35cf-95e4-a83feccc3cfa/mzm.vsokwoas.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "210621961",
+  "title": "Lovers Again",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "EXILE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/ac/05/89ac050d-502f-af1f-f789-9fd4f1855843/mzaf_11480611415734625324.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1f/1f/ca/1f1fca27-0fa7-1c3a-fcc1-366c040e5ca0/mzi.fsjbavke.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1529578299",
+  "title": "ミニモニ。ジャンケンぴょん!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ミニモニ。",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2001,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/3f/a9/d53fa935-cf96-c59d-3998-56a8cfea9fd7/mzaf_15539526556702201770.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/5f/4b/355f4b0a-3903-1811-1663-cf7ae3760d21/dj.azzdweln.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1794510681",
+  "title": "ロマンティック 浮かれモード",
+  "titleYomi": "ロマンティックウカレモード",
+  "titleAliases": [],
+  "artist": "藤本美貴",
+  "artistYomi": "フジモトミキ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2002,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/02/c9/de02c90b-5533-32a7-b71b-b3c364da4de9/mzaf_6283563012223853344.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/44/ee/49/44ee49f9-07ca-cab4-eeb4-056e9d67f9ba/dj.qwnmgmwq.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536138676",
+  "title": "会いたかった",
+  "titleYomi": "アイタカッタ",
+  "titleAliases": [],
+  "artist": "AKB48",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/51/b0/da51b05f-38a6-9a4d-9bf3-411a4097dae2/mzaf_13450046945007292837.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/89/82/8f/89828f0b-b19e-98ff-428d-9037acaaf57c/jacket_DFXX00331B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "292706926",
+  "title": "大声ダイヤモンド",
+  "titleYomi": "オオゴエダイヤモンド",
+  "titleAliases": [],
+  "artist": "AKB48",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2008,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/32/17/f332175c-c282-cb64-ca77-fdb055623c8e/mzaf_824467696130402118.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1e/09/80/1e09803b-f854-993b-400a-a141175d8532/mzi.nmisqbki.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "262643515",
+  "title": "ちっぽけな勇気",
+  "titleYomi": "チッポケナユウキ",
+  "titleAliases": [],
+  "artist": "FUNKY MONKEY BABYS",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/b1/5a/18b15a86-9216-315f-f8dd-828116ce58b0/mzaf_13890464221582633639.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c1/92/1a/mzi.uhztxtbv.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536259364",
+  "title": "虹",
+  "titleYomi": "ニジ",
+  "titleAliases": [],
+  "artist": "Aqua Timez",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/74/96/02749625-595e-141d-f1f4-cfbb25ef6968/mzaf_13293513594312515525.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/16/bb/83/16bb83a8-ba12-8b0a-40fd-295efb69fc33/jacket_ESCL03303B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1445030171",
+  "title": "愛唄",
+  "titleYomi": "アイウタ",
+  "titleAliases": [],
+  "artist": "GReeeeN",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/28/fc/ce28fc40-e3a5-af93-26f9-4336ec6e5fbd/mzaf_6131133988141786610.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d5/d2/6d/d5d26d86-26db-367e-5f6a-ace2e0a9e9ff/00028945075099.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "317854200",
+  "title": "Butterfly",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "木村カエラ",
+  "artistYomi": "キムラカエラ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2009,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/4c/c0/79/4cc07959-af6a-78d7-604b-0c35d6e24949/mzaf_9281018308726430881.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/03/3e/7c/mzi.aqbmqelm.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "657671900",
+  "title": "ワンルーム・ディスコ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Perfume",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ダンス",
+  "year": 2009,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/1f/2f/931f2fa1-9e5c-731f-9fb3-3feb8f7c4d07/mzaf_12029794533897072762.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/b6/e9/ec/b6e9ecc8-cf10-88f8-b447-c2a8df5f96e4/TKCA-73445.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1109968361",
+  "title": "キラキラ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "aiko",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/6c/f3/6d6cf370-0bc9-545d-0651-3773a2f2737a/mzaf_12254469664215964138.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1e/43/da/1e43da93-85b9-8e34-e97b-949cb67633ed/dj.cckdrajl.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1652636891",
+  "title": "箱根八里の半次郎",
+  "titleYomi": "ハコネハチリノハンジロウ",
+  "titleAliases": [],
+  "artist": "氷川きよし",
+  "artistYomi": "ヒカワキヨシ",
+  "artistAliases": [],
+  "genre": "演歌",
+  "year": 2000,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7f/bb/74/7fbb7465-d21f-88b8-7c2d-4b53b4f50e5a/mzaf_9409842798539752251.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/63/81/57/63815781-7e1a-7a20-57d6-106735036a03/COCA-15706.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "272689580",
+  "title": "海雪",
+  "titleYomi": "ミユキ",
+  "titleAliases": [],
+  "artist": "ジェロ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "歌謡曲",
+  "year": 2008,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/82/2b/23/822b234a-ad0a-6226-3487-1c06e7a7cdf3/mzaf_12535136699686811979.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/d3/a6/05/mzi.zomlyeqx.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1862901418",
+  "title": "千の風になって",
+  "titleYomi": "センノカゼニナッテ",
+  "titleAliases": [],
+  "artist": "秋川雅史",
+  "artistYomi": "アキカワマサシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/5f/27/8b5f2771-244b-8352-19ea-9b67d2606ee1/mzaf_4309710359166453897.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/33/06/f2330696-41e2-456f-7ff0-362f127481cc/cover.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537402266",
+  "title": "ひまわり",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "遊助",
+  "artistYomi": "ユウスケ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2009,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/a2/ab/81a2ab76-9e4d-52c7-3baa-2c58cdecb8f1/mzaf_13215971732914538044.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/a6/56/26a6568a-9508-e3bf-ea6b-6aec9b2087c5/jacket_SRCL06982B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1441818367",
+  "title": "WINDING ROAD",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "絢香×コブクロ",
+  "artistYomi": "アヤカカケルコブクロ",
+  "artistAliases": [
+   "絢香",
+   "コブクロ"
+  ],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/30/8e/04308e03-d48b-1227-daba-4826e6157980/mzaf_2444185932617765311.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6e/76/86/6e768676-23e9-443e-d3a5-bc1b4687cf94/190295515805.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536259381",
+  "title": "決意の朝に",
+  "titleYomi": "ケツイノアサニ",
+  "titleAliases": [],
+  "artist": "Aqua Timez",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/f8/ff/82f8ff65-db80-d930-070e-d9c7b09321b1/mzaf_4978124045515307863.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/16/bb/83/16bb83a8-ba12-8b0a-40fd-295efb69fc33/jacket_ESCL03303B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1508429289",
+  "title": "睡蓮花",
+  "titleYomi": "スイレンハナ",
+  "titleAliases": [],
+  "artist": "湘南乃風",
+  "artistYomi": "ショウナンノカゼ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2005,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/ac/b8/65acb8c9-6618-ca6f-5843-597ca4ccbf6a/mzaf_2173802690984927461.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f0/51/bd/f051bdf9-0cbd-9b5b-88b6-322cad0c3da6/20UMGIM21307.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1445118709",
+  "title": "気分上々↑↑",
+  "titleYomi": "キブンジョウジョウ↑↑",
+  "titleAliases": [],
+  "artist": "mihimaru GT",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/b1/6f/64b16f79-d5b8-502e-c158-1787f46a7d8f/mzaf_12628010167654132778.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e8/e3/7d/e8e37d50-0402-131d-4703-eaaeb0c5259b/00028945028040.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "266633603",
+  "title": "PEACH",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "大塚 愛",
+  "artistYomi": "オオツカアイ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2007,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/a4/eb/8da4eb82-0e79-4ffb-395e-37531af0a422/mzaf_2086431238671382105.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/30/2f/b8/mzi.ykikvcwz.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "938553963",
+  "title": "夢をかなえてドラえもん",
+  "titleYomi": "ユメヲカナエテドラエモン",
+  "titleAliases": [],
+  "artist": "mao",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2005,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/b5/db/22b5db51-c3e4-397f-ae44-bf5a62b0b849/mzaf_3783977807722491404.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/ac/d3/20/acd3206f-2684-b149-8e82-1c6f52054217/COCC-16954.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536366371",
+  "title": "GO!!!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "FLOW",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2004,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/ff/ed/6bffed6e-4e59-99cf-7477-0608792c13c5/mzaf_3429157070418502560.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/92/24/51/922451bf-0857-3fc3-d5fe-ac3107fcc076/jacket_KSCL00918B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1880593419",
+  "title": "ハレ晴レユカイ",
+  "titleYomi": "ハレハレユカイ",
+  "titleAliases": [],
+  "artist": "平野 綾, 茅原実里 & 後藤邑子",
+  "artistYomi": "ヒラノアヤ",
+  "artistAliases": [
+   "平野綾",
+   "茅原実里",
+   "後藤邑子",
+   "SOS団"
+  ],
+  "genre": "アニソン",
+  "year": 2006,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/93/76/dd93769d-1457-ed64-0807-216f69c381a2/mzaf_7269936358323896015.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/a5/6e/19a56e7d-ca94-4b3a-22d8-5244ed7c6946/4540774509423.png/300x300bb.jpg"
+ },
+ {
+  "amId": "408611768",
+  "title": "DANZEN! ふたりはプリキュア",
+  "titleYomi": "DANZEN!フタリハプリキュア",
+  "titleAliases": [],
+  "artist": "五條真由美",
+  "artistYomi": "ゴジョウマユミ",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2004,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/42/0c/9d/420c9d1b-7d90-0eab-93e1-7582632ff8e2/mzaf_7402417771568196745.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/7d/c0/e77dc097-a71a-168a-0c1b-5174c4ca6e8b/mzi.xzggtnzw.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1703937813",
+  "title": "特捜戦隊デカレンジャー",
+  "titleYomi": "トクソウセンタイデカレンジャー",
+  "titleAliases": [],
+  "artist": "サイキックラバー",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2009,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2000"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e7/5f/47/e75f4791-9128-4058-8ad1-1e4303206ad7/mzaf_14241203678871667045.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/25/58/bd/2558bd0f-4ae7-a605-908e-1591ea31642d/COKM-45082.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1485867808",
+  "title": "Monster",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "嵐",
+  "artistYomi": "アラシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/83/f4/6883f405-e942-e32b-ee72-56f5f7e70993/mzaf_16662936612229345400.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/4d/63/a4/4d63a421-3c4b-5fb2-d5e8-f8fa0bee1b5f/194491538262.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1838916920",
+  "title": "君に届け",
+  "titleYomi": "キミニトドケ",
+  "titleAliases": [],
+  "artist": "flumpool",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/fb/c3/effbc399-2600-09e7-a2b6-d377f885ee6c/mzaf_16950541092054961921.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/16/a9/22/16a9226f-1f64-8511-e56e-99571a0db86d/25UMGIM94044.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1442865914",
+  "title": "GO GO サマー!",
+  "titleYomi": "GOGOサマー!",
+  "titleAliases": [],
+  "artist": "KARA",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/5e/4b/da5e4b82-d5ad-0ed0-22d6-3da97eb3fea5/mzaf_4612458595322380699.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/d7/65/40/d76540ba-d2a0-b340-fd6d-0cf885792a13/00600406148544.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "489616945",
+  "title": "つけまつける",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "きゃりーぱみゅぱみゅ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ダンス",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/1a/6b/771a6b72-a790-f000-17a2-ef1c015cf08e/mzaf_16727582510275202718.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/1a/0d/68/mzi.qnikxicq.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "826329005",
+  "title": "ごめんなさいのKissing You",
+  "titleYomi": "ゴメンナサイノKissingYou",
+  "titleAliases": [],
+  "artist": "E-girls",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/9c/47/009c4738-e0b1-5ca6-1985-987c70f626b7/mzaf_12387736101906246407.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2c/55/0c/2c550cba-dcfc-7bbb-f8a9-301dfa3c98f8/RZCD-59607.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "542666327",
+  "title": "What Makes You Beautiful",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ワン・ダイレクション",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/95/59/83955913-7225-c02e-9c44-2cefdf90e359/mzaf_10376334696782388789.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/03/84/87/038487ca-04a4-79af-53ea-2af3a18be5f9/886443563223.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1296690341",
+  "title": "限界突破×サバイバー",
+  "titleYomi": "ゲンカイトッパサバイバー",
+  "titleAliases": [],
+  "artist": "氷川きよし",
+  "artistYomi": "ヒカワキヨシ",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/42/35/d9423503-1058-387d-dc68-8d615b2b09b7/mzaf_14417364286331307713.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/04/2b/3c042b38-0516-8397-213f-1d9e796dacb0/COZC-1387.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1063702346",
+  "title": "あたしを彼女にしたいなら",
+  "titleYomi": "アタシヲカノジョニシタイナラ",
+  "titleAliases": [],
+  "artist": "コレサワ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/ce/e4/87cee403-7a8c-9aec-c7e2-30fc6c1990a0/mzaf_18234571561379492243.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/e0/46/b9/e046b960-c176-4137-b245-0217b02a0792/RECO-3.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538148671",
+  "title": "好-じょし-",
+  "titleYomi": "ジョシ",
+  "titleAliases": [],
+  "artist": "サカグチアミ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/51/fb/a151fb30-5856-d4f5-fe38-372aa2e84339/mzaf_2087215859302215160.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f0/ec/25/f0ec2533-f6f9-2c20-019b-c0bd69288839/jacket_ESXX01639B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1442576694",
+  "title": "大切な君へ",
+  "titleYomi": "タイセツナキミヘ",
+  "titleAliases": [],
+  "artist": "井上苑子",
+  "artistYomi": "イノウエソノコ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/b5/e3/e5b5e316-cc97-8c58-5a83-3457d565f568/mzaf_4352281146670660062.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0d/b5/9c/0db59c4e-d917-67e6-cabb-51daca4de7c0/00600406609342.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "633973274",
+  "title": "ないものねだり",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KANA-BOON",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/f8/ba/95f8ba35-0719-4dda-ccaf-05a323a421dc/mzaf_16478884303782496246.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/92/a8/3c92a892-db2d-6ae7-7e0e-6aab5cc3682f/kana_j_rgb_ok.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "384856871",
+  "title": "あとひとつ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "FUNKY MONKEY BABYS",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/07/79/6e07793f-ffb0-bc38-1d7f-008f4937505d/mzaf_4567269136633303381.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c9/cd/11/c9cd11be-bfe5-fa91-84d0-8938ba934c23/mzi.qbmcaztn.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1536261286",
+  "title": "ありがとう",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "いきものがかり",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/8e/0d/108e0d4f-86b8-dd03-5df2-3e6a5af3f005/mzaf_4252657884332078034.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c9/a1/9b/c9a19bec-d6cd-21dc-e79a-493b09881ff4/jacket_ESCL03438B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1085891734",
+  "title": "波よせて",
+  "titleYomi": "ナミヨセテ",
+  "titleAliases": [],
+  "artist": "クラムボン",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1b/2c/85/1b2c857f-9e85-6822-5ed1-ec83717bfb79/mzaf_13043370928541766367.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/72/3e/02723e4f-7be5-9254-4e5d-a89480e4e2e5/COCP-39402.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1402042897",
+  "title": "マリーゴールド",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "あいみょん",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/c3/0e/fbc30e54-8e82-8a7d-e3b7-aebefe322b9b/mzaf_1812139024199870103.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/67/34/90/67349087-0609-2be4-4963-fd4682ae8c46/190295600341.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537240509",
+  "title": "会いたくて 会いたくて",
+  "titleYomi": "アイタクテアイタクテ",
+  "titleAliases": [],
+  "artist": "西野カナ",
+  "artistYomi": "ニシノカナ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ec/12/ff/ec12ff46-8b76-5937-f6e2-fd2e74369fae/mzaf_4475448034458293173.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/51/a0/29/51a0292c-9a24-5676-4910-59da7c5d7c6a/jacket_SECL00864B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "365471365",
+  "title": "ずっと好きだった",
+  "titleYomi": "ズットスキダッタ",
+  "titleAliases": [],
+  "artist": "斉藤和義",
+  "artistYomi": "サイトウカズヨシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/9d/5d/389d5d1f-9e82-3eb8-8de4-ea61aa12da05/mzaf_16481126793686644889.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/c4/70/2c/mzi.chqnzyrj.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1444861318",
+  "title": "家族になろうよ",
+  "titleYomi": "カゾクニナロウヨ",
+  "titleAliases": [],
+  "artist": "福山 雅治",
+  "artistYomi": "フクヤママサハル",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3c/1b/14/3c1b146d-0b80-996f-573a-982ea48cc8e5/mzaf_3174729100870664790.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a7/fc/26/a7fc267c-d780-afe8-29a5-9d2bc8adec97/00600406445919.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "277705377",
+  "title": "タンデム・ラナウェイ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KIRINJI",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/99/0a/e4990a33-e5f8-4ba0-bf67-abc273251b12/mzaf_15319508469009689302.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/55/39/66/mzi.jagsdvaf.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1525310841",
+  "title": "葛飾ラプソディー",
+  "titleYomi": "カツシカラプソディー",
+  "titleAliases": [],
+  "artist": "堂島孝平",
+  "artistYomi": "ドウジマコウヘイ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/1b/9e/ec1b9eeb-66d0-6a78-4e39-b13e31a73f38/mzaf_16251956530458755553.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/46/29/27/4629271e-37b9-4aab-8c73-2eca5e0fb52a/COKM-42964.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1443122762",
+  "title": "ミスター",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KARA",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/fa/d9/94fad9f0-c589-b26d-4f1a-b83c95986035/mzaf_547616367313202985.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b8/b2/be/b8b2be53-6e38-b22c-4849-a7ad60c2a843/00044002055774.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1485848641",
+  "title": "ワイルド アット ハート",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "嵐",
+  "artistYomi": "アラシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2012,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/a7/7c/6ea77c42-14b6-86bc-93ff-e5d2c0465461/mzaf_2228877144706165465.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c4/2f/00/c42f004c-b651-1eae-ae68-a083afcaa5d5/194491543723.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "423742133",
+  "title": "週末Not yet",
+  "titleYomi": "シュウマツNotyet",
+  "titleAliases": [],
+  "artist": "Not yet",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/43/f8/9e43f879-b2ac-cf0e-2608-08aad092fd7a/mzaf_4254288161535340516.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/a5/e4/b9a5e4bb-2807-8d38-3ad8-642c6bae941e/COZA-501.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1445015721",
+  "title": "行くぜっ!怪盗少女",
+  "titleYomi": "イクゼッ!カイトウショウジョ",
+  "titleAliases": [],
+  "artist": "ももいろクローバー",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/33/3d/e3333d98-a856-b336-90ac-5ab60a343457/mzaf_14032733388471696255.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/12/f8/0a/12f80a05-c9ba-747f-8c01-75ba7d301d92/00044002551610.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1676897795",
+  "title": "お願い! シンデレラ",
+  "titleYomi": "オネガイ!シンデレラ",
+  "titleAliases": [],
+  "artist": "シンデレラガールズ（島村卯月 ほか）",
+  "artistYomi": "シマムラウヅキ",
+  "artistAliases": [
+   "シンデレラガールズ",
+   "アイドルマスター",
+   "デレマス",
+   "アイマス"
+  ],
+  "genre": "アニソン",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/95/4e/c3/954ec3e0-79fa-166c-bbdc-ac20c3a87b41/mzaf_15868186760974405365.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/4d/d5/d9/4dd5d9e3-c386-2f30-6feb-e436176c2294/COKM-44335.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "887287786",
+  "title": "君と夏フェス",
+  "titleYomi": "キミトナツフェス",
+  "titleAliases": [],
+  "artist": "SHISHAMO",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/2f/2a/532f2a6c-77ca-ef68-8af2-31932172567d/mzaf_14255815916282325542.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/3f/45/a2/3f45a246-cce5-8025-e5cf-80f29fed9528/dj.qllqedvz.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1440769489",
+  "title": "Gee",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "少女時代",
+  "artistYomi": "ショウジョジダイ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/df/14/73df14e9-d0c0-a632-7e0a-a72a8c676e24/mzaf_2794093402631318079.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ed/48/a4/ed48a497-0d72-e32f-72e4-2cee15e1a3a3/00044002178763.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1242967505",
+  "title": "TT",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "TWICE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/09/d2/0409d2e6-7b27-ce75-cdaf-2e46c3f874fc/mzaf_10972839605908613486.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ec/5d/d5/ec5dd57e-5575-0a52-a1ab-23daf2dd67eb/190295788520.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "793576434",
+  "title": "恋するフォーチュンクッキー",
+  "titleYomi": "コイスルフォーチュンクッキー",
+  "titleAliases": [],
+  "artist": "AKB48",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f8/41/66f841b0-baaa-ef33-ccee-b0bc9877aa92/mzaf_1482347459141122668.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/69/9f/f9/699ff9a7-684e-68ae-a4fe-4e671f904a11/AKB48_5thALBUM_gekijo.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1443213909",
+  "title": "スターラブレイション",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ケラケラ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/63/65/126365d9-101e-3a70-97f2-cbee57cbdd28/mzaf_16000019658020025419.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2d/7f/87/2d7f8711-78b2-e7c2-e5cf-0cff81f77148/13UAAIM82132.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "454112478",
+  "title": "フライングゲット",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "AKB48",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/ca/21/12ca210b-8595-4716-9f7f-ba3a92112cc4/mzaf_9371733646339958578.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/10/80/f9/mzi.csedfytc.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1485858777",
+  "title": "GUTS !",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "嵐",
+  "artistYomi": "アラシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/7e/e0/c37ee05b-acc1-e8ff-c339-3b8d2e5d88da/mzaf_12818379041901700157.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b5/b4/43/b5b4438b-e12d-6dae-8418-83c98ce79886/194491544065.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1458844990",
+  "title": "名もなきヒーロー",
+  "titleYomi": "ナモナキヒーロー",
+  "titleAliases": [],
+  "artist": "9mm Parabellum Bullet",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2019,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ff/7b/67/ff7b67cc-e557-1c38-f713-13c3d021c507/mzaf_4038569253350375260.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/20/75/e8/2075e847-bfd7-d54a-a7a8-c008ab6df899/COCA-17578.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "984442915",
+  "title": "RPG",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "SEKAI NO OWARI",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/d2/a2/8ad2a234-f676-acbd-26ae-4451e5213b65/mzaf_399404467235267209.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7a/4a/b5/7a4ab533-77cd-368a-38ae-f5ab77487c13/TFCC-89428.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "576670462",
+  "title": "The Lazy Song",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ブルーノ・マーズ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/83/19/b3831988-b8e7-315b-ad85-7b2d05a7b22b/mzaf_12485043422166387557.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/98/ae/c2/98aec2e1-3be4-0311-1b44-69348fc87abb/075679956484.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538278251",
+  "title": "制服のマネキン",
+  "titleYomi": "セイフクノマネキン",
+  "titleAliases": [],
+  "artist": "乃木坂46",
+  "artistYomi": "ノギザカフォーティーシックス",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/53/79/b753797a-6e6d-a406-e66d-67b53c0bec4c/mzaf_4121515446381120620.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/63/9f/43/639f435c-4e89-9ef2-f712-149debd77ccf/jacket_SRXX01506B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1201175926",
+  "title": "BANG BANG BANG",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "BIGBANG",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "K-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/fb/01/29fb01bf-3264-8f9d-c680-823972fbeb31/mzaf_14013664786520505199.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4b/7b/56/4b7b563c-cf16-446c-b82b-eba14389eead/AVCY-58463.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "977103841",
+  "title": "swim",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "04 Limited Sazabys",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/a8/4d/39a84dd8-4a61-6c8c-533e-a1991d2648ad/mzaf_6905005306447951203.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/65/74/f8657453-bbb0-3981-d338-3512ca87b8b1/COCP-39047.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1444839834",
+  "title": "Walking with you",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Novelbright",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/cc/64/e7cc64b9-f1bd-454f-1632-60014d0c8083/mzaf_14347820585037570997.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3a/0a/ca/3a0aca57-45c1-7aca-1be1-9755d549ffb9/EPM-10001.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1385308361",
+  "title": "NIPPON",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "椎名林檎",
+  "artistYomi": "シイナリンゴ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/58/84/e15884c1-3091-7b4b-20df-28b9701dbb2d/mzaf_7562043008239675293.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6e/07/b4/6e07b46a-8083-f50b-2297-7520db9bc702/00602567661511.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1129628358",
+  "title": "にじいろ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "絢香",
+  "artistYomi": "アヤカ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/40/a8/6040a8d9-f8f7-f74f-5562-020cd65c01e6/mzaf_3121020135255755490.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music30/v4/aa/4f/32/aa4f324c-f82a-7de9-5301-d26f8f17d32c/ANTCD-18519.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1063626220",
+  "title": "365日の紙飛行機",
+  "titleYomi": "365ニチノカミヒコウキ",
+  "titleAliases": [],
+  "artist": "AKB48",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/b5/5d/96b55d85-9d51-cad5-137f-c21f753f6014/mzaf_16868931156032326481.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/0b/ed/e50beddf-9cd2-9d9c-3584-3920c8f894a3/NMAX-1212-1400.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1465208772",
+  "title": "新宝島",
+  "titleYomi": "シンタカラジマ",
+  "titleAliases": [],
+  "artist": "サカナクション",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/6a/6c/436a6c72-0c0e-5ff8-c755-18ec8a5d5361/mzaf_16367757153148963076.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/83/ab/69/83ab69ab-265b-d5c5-cca3-3ad62d4e8be2/VICL-65194.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "926636761",
+  "title": "MONSTER DANCE",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KEYTALK",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/8c/1d/4d8c1dc5-d7f5-08ad-4a33-79fa11aa35ee/mzaf_1739167727273051839.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6e/3c/9e/6e3c9ee2-3ee0-0bf7-9e2b-d7b956d907e3/VICL-36972.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "631019725",
+  "title": "未来へのスパイラル",
+  "titleYomi": "ミライヘノスパイラル",
+  "titleAliases": [],
+  "artist": "グッドモーニングアメリカ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/42/ed/8142edc5-5190-d063-c57a-08564c98c32a/mzaf_1104208949592163151.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/fb/e0/a9/fbe0a9f9-fbe3-59da-cb95-84de001fccee/COKM_31983.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1451567627",
+  "title": "クリスマスソング",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "back number",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/e6/c2/b6e6c25b-1fa5-9af6-76a0-84b53b66c5ee/mzaf_8774252840519322338.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/29/ec/e8/29ece87b-ca51-50eb-30a5-6b3efdeb8767/00602577303920.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "366624703",
+  "title": "ボニーとクライドは今夜も夢中",
+  "titleYomi": "ボニートクライドハコンヤモムチュウ",
+  "titleAliases": [],
+  "artist": "毛皮のマリーズ",
+  "artistYomi": "ケガワノマリーズ",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/61/ad/9861ad2f-e0cd-6a23-d8c1-0af96d591ce5/mzaf_11200962119921113483.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/ca/e0/75/mzi.bzydcrhc.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "631019723",
+  "title": "キャッチアンドリリース",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "グッドモーニングアメリカ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/f3/c4/f7f3c471-154e-08f7-c3d0-22ead7499a8e/mzaf_221733613596158789.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/fb/e0/a9/fbe0a9f9-fbe3-59da-cb95-84de001fccee/COKM_31983.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1300010622",
+  "title": "ホワイトアウト",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "reGretGirl",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/25/2a/5d252ad7-cc99-2ad4-dc17-de4551dd0222/mzaf_16828372196088375957.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/20/9c/1b209c07-0fef-5996-5e4b-019359aec7a6/NBPC-47.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538278925",
+  "title": "友達より大事な人",
+  "titleYomi": "トモダチヨリダイジナヒト",
+  "titleAliases": [],
+  "artist": "剛力 彩芽",
+  "artistYomi": "ゴウリキアヤメ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/a4/19/9aa41955-1be6-b5e2-4484-d05620fce643/mzaf_10769976356720793679.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/95/d7/86/95d7864f-3c00-074c-5965-9970782ba75f/jacket_SRXX01569B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1447933253",
+  "title": "一新",
+  "titleYomi": "イッシン",
+  "titleAliases": [],
+  "artist": "Kitri",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2019,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/70/14/ee70144f-94e5-7ecc-b8a6-3db00ee1b25b/mzaf_10966232433178218415.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/52/ec/23/52ec2386-92a4-829e-bd5f-af4c944ac7d3/dj.pawlmnuw.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1518516786",
+  "title": "前前前世",
+  "titleYomi": "ゼンゼンゼンセ",
+  "titleAliases": [],
+  "artist": "RADWIMPS",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/2a/0f/6d2a0ff2-eac8-9b00-608c-84277cafc6e0/mzaf_15420316386948041063.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/fa/dc/81/fadc81d8-c4d4-0631-c52c-c9e7e7a74d1f/16UMGIM58500.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "156934664",
+  "title": "愛ある世界",
+  "titleYomi": "アイアルセカイ",
+  "titleAliases": [],
+  "artist": "ザ・コレクターズ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d4/c6/3e/d4c63e1f-8c08-5cad-5f26-310a1bc1ecb9/mzaf_4633136014234566235.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/36/24/24/mzi.hqabddzj.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1471260688",
+  "title": "優しいあの子",
+  "titleYomi": "ヤサシイアノコ",
+  "titleAliases": [],
+  "artist": "スピッツ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2019,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/08/ae/9f08aee0-8a1d-268c-6c85-ffcc77fb1bad/mzaf_9009664812755135905.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/3f/61/d3/3f61d3cb-db39-5689-4825-e29550c9f1da/19UMGIM30522.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538258769",
+  "title": "蝶々結び",
+  "titleYomi": "チョウチョウムスビ",
+  "titleAliases": [],
+  "artist": "Aimer",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/bb/c9/75bbc9c1-0fab-5852-fe76-dc5b44a88d31/mzaf_15578945056389084880.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/62/8e/a7/628ea70a-4680-2579-b0a9-d6fd3c73a5e9/jacket_SECL01969B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1807714114",
+  "title": "Wake Me Up",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "アヴィーチー",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ダンス",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/b9/b0/65b9b0a0-530c-0137-9462-b6672e944b53/mzaf_1369429484595404848.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/50/b8/4d50b864-b336-7616-a422-50e18f04022c/25UMGIM53730.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1112892574",
+  "title": "PERFECT HUMAN",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "RADIO FISH",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/be/63/18be6385-b78f-2529-9571-f6d72e098759/mzaf_15485091251561406824.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/05/eb/f8/05ebf8e7-5079-a725-db6c-182e117cc8e4/PH_tsujyo_1400.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1442439979",
+  "title": "オシャレ大作戦",
+  "titleYomi": "オシャレダイサクセン",
+  "titleAliases": [],
+  "artist": "ネクライトーキー",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/d0/00/1dd0000f-19dd-5abd-bd36-5e0c24ac9450/mzaf_11754627358842093141.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/55/f5/c6/55f5c65d-767f-d3a3-e9ce-fd0903c8e5d0/NCJD-10002.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1445309670",
+  "title": "シュガー",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "マルーン5",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/2a/e3/bb2ae38f-bd6f-d5e6-cd47-cddf42a0ae76/mzaf_12993495885409953730.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/48/35/07/48350735-a0ed-dfb4-3fec-7d3b3eef7767/15UMGIM43900.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1509395220",
+  "title": "John and Yoko",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KOHH",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2015,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/1c/fb/421cfb28-843f-0e87-eaf1-044055bfbb5f/mzaf_4432400237856476358.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/15/f0/29/15f02920-da8e-122b-06c5-d26c8050ee17/COKM-42761.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1452863522",
+  "title": "Call Me Maybe",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "カーリー・レイ・ジェプセン",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/6a/8d/eb6a8d22-2411-91a2-c23a-b8c8c728bfcd/mzaf_9145098566034627311.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/61/30/37/61303745-8b70-8a72-3f53-6e7405f7674e/12UMGIM66602.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1114675537",
+  "title": "Soup",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "藤原さくら",
+  "artistYomi": "フジワラサクラ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/88/aa/b588aa24-5df4-c6bb-0054-c216a337480e/mzaf_13877496653449304708.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3a/00/b8/3a00b822-59d1-cc08-92e0-b44305eb0496/VEATP-33502.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1064840927",
+  "title": "YAMABIKO",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "NakamuraEmi",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/64/8f/0a648fbb-f6fd-17ee-f7eb-ea102be4ce26/mzaf_8277703453138392097.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/97/38/2c/97382c84-4faf-59c4-5d00-aeb21da23131/dj.ttwlvncc.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1263790415",
+  "title": "打上花火",
+  "titleYomi": "ウチアゲハナビ",
+  "titleAliases": [],
+  "artist": "DAOKO×米津玄師",
+  "artistYomi": "ダオコヨネヅケンシ",
+  "artistAliases": [
+   "DAOKO",
+   "米津玄師",
+   "米津"
+  ],
+  "genre": "J-POP",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/f3/40/30f3401c-b70e-b4a2-cf6f-5fd38d77e331/mzaf_2519243056549729566.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a8/cf/1f/a8cf1f9a-d988-7c3d-b618-6ab53d12bc0d/TFCC-89632WW.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538120472",
+  "title": "ノンフィクション",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "平井 堅",
+  "artistYomi": "ヒライケン",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/21/ec/9b21ec51-1368-7b9b-4812-d77ef941dcdd/mzaf_5458000965664955999.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/50/64/a0/5064a09b-3c1e-c1c4-0cf0-6a24389a2382/jacket_BVXX00994B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1569768110",
+  "title": "ヨルノカタスミ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "kobore",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010",
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/a0/30/5aa030bc-94ea-6672-4494-69792b58cffe/mzaf_4850095286478336450.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/52/7f/d2/527fd22e-e5a6-baf6-7810-89c48f048653/PADF-3.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538262378",
+  "title": "Believe",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "西野カナ",
+  "artistYomi": "ニシノカナ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/c1/ba/05c1ba17-7709-f814-0a9d-07159c5dbfb4/mzaf_18134765630957416434.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/89/03/66/890366f0-4a27-07c1-eb7c-6add36ac04de/jacket_SEXX00618B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1533414471",
+  "title": "不協和音",
+  "titleYomi": "フキョウワオン",
+  "titleAliases": [],
+  "artist": "欅坂46",
+  "artistYomi": "ケヤキザカフォーティーシックス",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/6f/22/8c6f22ab-5fcd-f461-d219-437a0dea0ce3/mzaf_7637431092997758722.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/00/9b/cf009b9f-55a8-1064-3495-9156ad2d4432/4547366477085.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1459634473",
+  "title": "RISE",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "MADKID",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2019,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/7d/65/ce7d65e3-a986-0b41-a555-aab5dc480515/mzaf_5959410287746762291.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/c6/f9/02/c6f902f4-cef4-636a-2bab-21f370e3289a/COZP-1539.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1424156391",
+  "title": "彗星ハネムーン",
+  "titleYomi": "スイセイハネムーン",
+  "titleAliases": [],
+  "artist": "ナユタン星人",
+  "artistYomi": "ナユタンセイジン",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/8f/f9/878ff9fd-f92a-6533-4f7e-e2ed71e3bd41/mzaf_8214604896824309233.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/d5/fd/2f/d5fd2fa5-94bb-3aa7-2f2e-8ad5e502b061/NYT-303.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1659358253",
+  "title": "READY!!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "765PRO ALLSTARS",
+  "artistYomi": "",
+  "artistAliases": [
+   "アイドルマスター",
+   "アイマス"
+  ],
+  "genre": "アニソン",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/b9/07/adb907f6-54f1-2dc4-c02d-55c476780704/mzaf_11898170066267391353.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/9e/37/0b/9e370bf4-b073-c6f9-18b1-dc4c6a4160e6/COCX-38070.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1891050046",
+  "title": "Snow halation",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "μ's",
+  "artistYomi": "",
+  "artistAliases": [
+   "ミューズ",
+   "ラブライブ"
+  ],
+  "genre": "アニソン",
+  "year": 2010,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/39/46/273946b9-a1c2-ed47-261a-9526ccddcfd0/mzaf_17393330119886053432.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/0e/24/530e24f8-cd49-fd12-80ed-49a00b826837/4540774407743.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1077263357",
+  "title": "fantastic dreamer",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Machico",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/8b/83/5d8b8306-8637-7ce8-a145-e7e8552da514/mzaf_13971659157752381223.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/07/ed/67/07ed67a5-10f8-2879-0711-fb0b69426600/COCC-17102.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1198924324",
+  "title": "ようこそジャパリパークへ",
+  "titleYomi": "ヨウコソジャパリパークヘ",
+  "titleAliases": [],
+  "artist": "どうぶつビスケッツ×PPP",
+  "artistYomi": "ドウブツビスケッツカケルPPP",
+  "artistAliases": [
+   "どうぶつビスケッツ",
+   "けものフレンズ"
+  ],
+  "genre": "アニソン",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/34/c1/0734c1b8-e016-ebc8-b89b-afe3249df8df/mzaf_11300346947653062935.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/23/83/e7/2383e7a7-9701-2f88-3a5c-9fb1465994c9/VEATP-34001.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1440626963",
+  "title": "あつまれ!パーティーピーポー",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ヤバイTシャツ屋さん",
+  "artistYomi": "ヤバイティーシャツヤサン",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/b2/0c/f4b20c3a-ae03-1676-092e-87903aa594f0/mzaf_1283191699137609255.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/67/17/bb/6717bb3e-a1f3-d34f-84d3-05842ec893c3/16UMGIM68374.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1718753274",
+  "title": "やってみよう",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "WANIMA",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/39/34/0139344d-8151-6a20-adbb-be1459495105/mzaf_1828460038819739324.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fe/50/97/fe5097ee-0e04-e6fb-88ef-4db5c644c5f8/23UM1IM58365.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "960138178",
+  "title": "あなたに恋をしてみました",
+  "titleYomi": "アナタニコイヲシテミマシタ",
+  "titleAliases": [],
+  "artist": "chay",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2015,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/d9/4a/4ad94ab1-6f3d-b6ac-a488-9d050626b1a7/mzaf_14222289958318090397.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/85/44/1b854425-3157-1d11-8032-ddbaff95420a/825646144877.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538281374",
+  "title": "My Boo",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "清水 翔太",
+  "artistYomi": "シミズショウタ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2016,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/11/e3/7111e30f-4d12-cbe5-2174-84e901ff3e31/mzaf_18200919396224873453.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/29/49/a4/2949a436-7da6-8171-7cd3-500b7f2fb1fa/jacket_SRXX02354B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1537442242",
+  "title": "ヒカリヘ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "miwa",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2012,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/d0/54/fcd054e2-9434-6e55-ad93-185c8f54c883/mzaf_4454538058396292415.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e4/d3/09/e4d309cd-e0ad-dcd2-6d91-16a9358c9ea1/jacket_SRCL08076B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1666450848",
+  "title": "恋音と雨空",
+  "titleYomi": "コイオントアマゾラ",
+  "titleAliases": [],
+  "artist": "AAA",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/b7/dc/eeb7dc9b-f263-64d9-9d1c-8b8eaf285271/mzaf_6880652381572959875.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/cf/69/06/cf690657-aa06-89c3-920f-70f8ee6c59d3/ANTCD-A0000009295.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1367099576",
+  "title": "きみわずらい",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "まねきケチャ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2018,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/5d/b1/855db156-77d9-577b-accf-3e9c0d34b2cd/mzaf_16906215189088283187.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/7e/71/80/7e7180fb-e328-39b7-6ebf-fe5cd4d6d8b0/COCP-40307.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1183704290",
+  "title": "でんでんぱっしょん",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "でんぱ組.inc",
+  "artistYomi": "デンパグミインク",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2013,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/67/e8/3167e83a-0810-d006-2821-80bd1d381259/mzaf_10984039002420750481.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ae/93/2f/ae932f15-01f7-15a3-39db-46037b57cf3a/TFCC-86580WW.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "495883078",
+  "title": "MAX!乙女心",
+  "titleYomi": "マックスオトメゴコロ",
+  "titleAliases": [],
+  "artist": "SUPER☆GiRLS",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/dd/34/e0/dd34e04a-a74f-413c-d3b7-9f28ea0ab1a6/mzaf_685198523488283750.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/56/c8/f6/mzi.rfcrbzxa.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1529206513",
+  "title": "Over The Limit",
+  "titleYomi": "オーバーザリミット",
+  "titleAliases": [],
+  "artist": "斎藤工",
+  "artistYomi": "サイトウタクミ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2011,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/88/0f/a3/880fa3ba-119d-cfe9-8a25-7ed888a2e150/mzaf_3857697143156476917.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/55/18/be5518cf-2677-782b-4feb-80c537b0818e/088884_J.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "539953572",
+  "title": "Trash",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ドレスコーズ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2012,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/63/cd/b1/63cdb1c0-f050-b797-3263-712601c3eee1/mzaf_13171592413930039035.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/8c/5b/b3/8c5bb3e1-24c7-3a06-f06f-dce53476f1ef/COCA_16606.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538157315",
+  "title": "シルエット",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KANA-BOON",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2014,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/f6/8b/46f68b4a-fb0f-b118-4f1f-6b464e5e6579/mzaf_11941046521694916490.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/32/6b/cc/326bcc4d-5c22-1451-4935-4d693cde2ad1/jacket_KSCL02535B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1838916865",
+  "title": "いつか",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Saucy Dog",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2017,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2010"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/df/cc/53dfcc25-9ea0-d47b-6c0e-5eccf3603958/mzaf_194902949809984473.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/ee/77/b4ee7755-2ed2-c0b0-06ed-1ac8c114fb46/25UMGIM93005.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1763577076",
+  "title": "元彼女のみなさまへ",
+  "titleYomi": "モトカノジョノミナサマヘ",
+  "titleAliases": [],
+  "artist": "コレサワ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/8a/9d/7d8a9d86-590d-a997-93ad-d3b72995a0ce/mzaf_5300502021420552234.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/9b/50/6e9b5097-cfc1-ede5-396f-b2f4b270716b/COKM-45248.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1626392364",
+  "title": "新時代",
+  "titleYomi": "シンジダイ",
+  "titleAliases": [],
+  "artist": "Ado",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/f3/59/6bf35909-9a90-8642-b4fc-0932fcd4f862/mzaf_9878820709909147000.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/22/1c/ec/221cec90-5ec0-422a-3ddd-1aeeac06bb59/22UMGIM51053.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1540719029",
+  "title": "Dynamite",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "BTS",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "K-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/ea/5c/2eea5c7b-a98c-de34-cce4-467fc35e9b94/mzaf_9609369548607543473.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/15/0a/b5/150ab5dd-0b1e-c80f-f355-fb889e9a895e/20UM1IM04645.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1847812499",
+  "title": "Sticky",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KISS OF LIFE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "K-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/fd/9d/83fd9de8-8494-24e5-af8d-6e987ee6360d/mzaf_6582316111859245249.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/a6/28/5ca628fd-8087-6efd-5522-97a03e0daa1a/COCP-42602.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1639023912",
+  "title": "NIGHT DANCER",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "imase",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/d4/05/b3d40599-79fe-8ae8-030b-c534dcbc2564/mzaf_13850105976352284754.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/c2/49/87/c249873f-fa61-9d61-52aa-a7e1d780c8b3/22UMGIM81500.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1723039193",
+  "title": "全方向美少女",
+  "titleYomi": "ゼンホウコウビショウジョ",
+  "titleAliases": [],
+  "artist": "乃紫",
+  "artistYomi": "ノア",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/5c/2d/b75c2d52-0062-5640-6952-bcdbf4c31f62/mzaf_11522911506530132830.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/26/6b/2a/266b2ab7-b8f9-e9c0-b39f-46ff9d43ad15/3617222358856_cover.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1617768776",
+  "title": "Partner",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "有華",
+  "artistYomi": "ユウカ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/95/f0/4595f0bb-3841-905a-77da-9588db82a8a0/mzaf_5041602222245764078.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cd/43/4b/cd434b0e-d3e0-e00b-a800-79f6fc58970c/COKM-43811.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1582583676",
+  "title": "常緑",
+  "titleYomi": "ジョウリョク",
+  "titleAliases": [],
+  "artist": "大橋ちっぽけ",
+  "artistYomi": "オオハシチッポケ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/f1/29/f1f129ca-e8e3-9953-ce6d-466373e8b365/mzaf_3980590737715148690.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1f/7d/2f/1f7d2f3c-bdcd-da4f-2fa3-3fa3d9204ba8/COCP-41565.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538127026",
+  "title": "Make you happy",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "NiziU",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/81/44/11814410-1b27-dd2a-c64b-08b27639e271/mzaf_13339151840277133913.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0a/43/d5/0a43d5e3-43c3-6351-2d28-c2c082333f34/jacket_EJXX00081B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1746279346",
+  "title": "最上級にかわいいの!",
+  "titleYomi": "サイジョウキュウニカワイイノ!",
+  "titleAliases": [],
+  "artist": "超ときめき♡宣伝部",
+  "artistYomi": "チョウトキメキ♡センデンブ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/3f/f9/d03ff9bf-b5d5-f22b-ae4f-e027d3fcf6cb/mzaf_2866547202552946661.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/78/4f/50784f04-0535-4e99-b952-aff815fe7149/ANTCD-A0000013538.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1872008872",
+  "title": "BRAVE GROOVE",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "iLiFE!",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/54/ce/bc54cee3-b492-fd0a-894d-f11d27c6e05a/mzaf_13542478037427894446.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/22/a1/2322a15a-0475-4a83-33ff-0bb69d3d6278/COKM-46178.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1807963404",
+  "title": "わたしの一番かわいいところ",
+  "titleYomi": "ワタシノイチバンカワイイトコロ",
+  "titleAliases": [],
+  "artist": "FRUITS ZIPPER",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/f1/58/a9f158db-2f44-48ce-0fdb-4e42f6b3c057/mzaf_13326764438434621949.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/dd/b2/46ddb249-8569-f92c-38fe-30ca5bb45f58/4580789624261.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1804686358",
+  "title": "かわいいだけじゃだめですか?",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "CUTIE STREET",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/34/25/46342518-97f2-de40-6aa7-aeddaab11c87/mzaf_5811406392003407472.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/a6/91/71a691bc-b5a6-7903-4b13-608611c2f2b3/4580789670411.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6812629589",
+  "title": "すきぴのおかげ!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "のんふぃく!",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/54/4b/df544b0c-68cb-7c6d-a633-377677d10a6a/mzaf_6810302618891580582.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d7/a0/8e/d7a08e67-8ef0-f48e-621e-85bc7772fecf/COKM-46857.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1807722417",
+  "title": "倍倍FIGHT!",
+  "titleYomi": "バイバイFIGHT!",
+  "titleAliases": [],
+  "artist": "CANDY TUNE",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/d0/77/5ad0772d-ee48-c3e9-a222-494c580c12dd/mzaf_4263044071882400770.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/bb/a4/03bba472-8b67-7b36-fb01-e0d74a894ef0/4580789652981.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6793871667",
+  "title": "Yes! 東京",
+  "titleYomi": "イエストウキョウ",
+  "titleAliases": [],
+  "artist": "EBiDAN , 超特急, M!LK & 原因は自分にある。",
+  "artistYomi": "エビダン",
+  "artistAliases": [
+   "EBiDAN",
+   "超特急",
+   "M!LK",
+   "ミルク"
+  ],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/c2/23/8ac223a1-3373-396e-526e-f59a745bcd92/mzaf_6153792944944909296.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/e6/6b/eee66b19-049f-6b6f-770f-18bb71776d8d/4580789778100.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1634407049",
+  "title": "チグハグ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "THE SUPER FRUIT",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/5f/e8/9e5fe8c1-d5d9-262b-bcb5-4d4d73854bec/mzaf_6129647104364196941.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d6/83/e4/d683e4a6-61c6-b001-07ac-f3a439ce32df/4580167466780.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1661234669",
+  "title": "Baby you",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "有華",
+  "artistYomi": "ユウカ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/cc/47/61cc479f-25dd-f2f1-45fa-10304a67c5ec/mzaf_4300680803114221555.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b9/11/75/b9117534-2c7f-ee48-4d7a-ded90a3e5739/COKM-44221.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1638049033",
+  "title": "可愛くてごめん",
+  "titleYomi": "カワイクテゴメン",
+  "titleAliases": [],
+  "artist": "HoneyWorks",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/eb/08/8ceb0813-5191-d7c3-fdfd-b9aecbebbb32/mzaf_10807660906641395251.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/54/d4/97/54d497d1-0fe6-16a7-3f2a-f7deab5b6e3a/4562251595118_cover.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1795396811",
+  "title": "明日の私に幸あれ",
+  "titleYomi": "アシタノワタシニコウアレ",
+  "titleAliases": [],
+  "artist": "ナナヲアカリ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2025,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/69/04/4b69046a-85d7-29a5-0e87-8540b72fead0/mzaf_248802237270115921.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/14/36/e1143634-6568-180e-ca8a-c6081d5b39ba/4547366735222.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1785614776",
+  "title": "愛♡スクリ～ム!",
+  "titleYomi": "アイ♡スクリ～ム!",
+  "titleAliases": [],
+  "artist": "AiScReam",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2025,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/f1/65/c6f16500-4802-dbcf-61fd-3b9938675727/mzaf_11341548950025600050.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/c8/ad/9bc8ad56-a442-9190-0703-95948810e145/4540774246205.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1523255476",
+  "title": "第六感",
+  "titleYomi": "ダイロッカン",
+  "titleAliases": [],
+  "artist": "Reol",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/c3/94/edc394d5-3062-27ca-fe8f-290d2605b0e9/mzaf_16691954659071379467.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/69/56/ca/6956cab7-6c5f-eebf-ac37-01bb3ece25da/VEATP-37536.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1607835071",
+  "title": "エジソン",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "水曜日のカンパネラ",
+  "artistYomi": "スイヨウビノカンパネラ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/09/fb/1109fb8a-0164-501d-178f-6cc8ac22a65f/mzaf_16132407835474864359.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8e/06/fa/8e06faa8-c6ea-b2da-845e-48e3792d1d26/190296248993.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1887778755",
+  "title": "ちゅ、多様性。",
+  "titleYomi": "チュタヨウセイ",
+  "titleAliases": [],
+  "artist": "ano",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/bb/56/b8bb56e9-7127-96e3-9ee5-c921d9eaacf7/mzaf_400260571314172262.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/74/57/d9/7457d9b0-5c39-b676-1dd4-11d6a0f7dbd2/TFCC-81059WW.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1704093812",
+  "title": "唱",
+  "titleYomi": "唱",
+  "titleAliases": [],
+  "artist": "Ado",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/3c/81/cb3c81aa-7e19-61a3-5aaa-fc521b81d27a/mzaf_11772413152923766264.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/80/e8/82/80e8826c-f877-9a74-0e7b-a142108feda0/23UMGIM92958.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1620856396",
+  "title": "ROCKY",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ATEEZ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "K-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/db/d0/4cdbd003-0cb2-8081-19e3-6eed773cc886/mzaf_12396914732763419308.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/71/e5/83/71e58340-75ed-2a02-ceda-5402fb3eab7a/COCP-41766.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1773452221",
+  "title": "APT.",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ROSÉ & ブルーノ・マーズ",
+  "artistYomi": "ROSÉ&ブルーノ・マーズ",
+  "artistAliases": [
+   "ROSÉ",
+   "ロゼ",
+   "ブルーノマーズ",
+   "Bruno Mars"
+  ],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/15/38/7a1538f3-f41a-a2eb-0f24-8eb6712ee043/mzaf_7740628412097685267.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/1a/7d/2d1a7d91-587e-0ceb-d434-327bd66d9e86/075679628312.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1758963708",
+  "title": "NG",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ちゃんみな",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/bf/33/f5bf33cc-2dea-5ba3-851a-d667e9bd3a26/mzaf_17988161364286534078.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/95/27/4b/95274bb8-ed43-dd06-8bab-1b23e7ace724/5021732444578.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1728164310",
+  "title": "チーム友達",
+  "titleYomi": "チームトモダチ",
+  "titleAliases": [],
+  "artist": "千葉雄喜",
+  "artistYomi": "チバユウキ",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/e2/37/4ce237c6-d484-ee29-5c48-2ceb30e2a89d/mzaf_4735305039202828799.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ac/4c/e4/ac4ce411-06ef-de79-2466-ced96db68268/3617222486023_cover.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1559004465",
+  "title": "WAVEBODY",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "JP THE WAVY",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/f2/90/83f29089-6c25-d82f-e8b1-3053d126836d/mzaf_12758404602912288014.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7e/56/3f/7e563f99-ddd5-38fa-07ce-29aa223cd088/WAVY_TAPE_2_FINAL.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1577145572",
+  "title": "GILA GILA",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Awich",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/66/01/7c66018a-d4c3-e859-639c-bdd737150ba5/mzaf_16160974309062084347.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c8/db/60/c8db6073-39c8-c646-6389-13845c885481/21UMGIM66032.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1641204109",
+  "title": "Yume No Naka",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "week dudus",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/b1/90/59b190bc-8b87-eec0-d60a-a0c6550b023f/mzaf_3470711235497172247.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/03/e5/d2/03e5d2a2-6dd2-2c74-1548-7bd9662a6ec8/COKM-44028.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1451170797",
+  "title": "I Want a Billion",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "KOHH",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/b0/95/7cb095cd-48b5-e303-25ea-d9fc6d880c3d/mzaf_7472529808908270048.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/02/e9/f8/02e9f84b-8645-30c6-0da8-1fb7c0e9e4e8/COCP-40688.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6786976400",
+  "title": "ボンバラマン",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "MADKID",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/38/b4/6a38b437-344a-5aa3-e36f-35c3713c939e/mzaf_10321258232573646830.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/4c/21/bc4c210e-7d43-3b4e-85d3-59f61ede4dac/COCA-18337.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6839518957",
+  "title": "Pang Pang Pang",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "きゃりーぱみゅぱみゅ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ダンス",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/d1/ea/add1ea42-c133-7d09-31c5-6c1130c18ec9/mzaf_8727875391093105698.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/e6/51/28e651ca-620c-a391-6f69-925c8e25c369/711641323181.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1815221228",
+  "title": "Party of Monsters",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "氷川きよし",
+  "artistYomi": "ヒカワキヨシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/21/01/93210132-5734-e2d5-b437-ec0a6cc786b1/mzaf_10265864824675999389.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8a/b4/f3/8ab4f326-9d94-2dfa-f52d-9040bbc1a5aa/COZA-2184.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1878551058",
+  "title": "ほんまやで☆なんでやねん☆しらんけど",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "モナキ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/a0/f3/80a0f3e8-18a7-1ebb-43b6-cbdebe81d989/mzaf_15305680269455079184.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/47/70/40/477040c8-00d6-2335-28c2-31797e61335d/CRCN-8829.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1813815074",
+  "title": "うまぴょい伝説",
+  "titleYomi": "ウマピョイデンセツ",
+  "titleAliases": [],
+  "artist": "ウマ娘（スペシャルウィーク ほか）",
+  "artistYomi": "",
+  "artistAliases": [
+   "ウマ娘",
+   "ウマムスメ"
+  ],
+  "genre": "アニソン",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/6f/53/926f538d-9476-28df-b6cd-9587148e2c13/mzaf_4140459914460980503.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/dc/99/e4dc99bf-06be-3fb2-1b86-f925b2c2e61f/4540774158591.png/300x300bb.jpg"
+ },
+ {
+  "amId": "1682153880",
+  "title": "Shine In The Sky☆",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "U149",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "アニソン",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/d7/4c/fbd74c7c-9b17-427a-4d43-e8d7505050ec/mzaf_17794742786467669655.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/90/19/5d/90195d1f-f43e-f869-9421-d1be508c2ece/COCC-18121.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1556015464",
+  "title": "シル・ヴ・プレジデント",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "P丸様。",
+  "artistYomi": "ピーマルサマ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/a0/68/08a06829-2edb-0618-e6e1-171cf982bc38/mzaf_4522827251982430802.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/a9/57/ab/a957abfc-fd6b-c3ec-3db2-15d2c46d2328/21UMGIM13559.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1618345214",
+  "title": "Habit",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "SEKAI NO OWARI",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/28/2b/32282b78-7710-3d73-4eb7-ef9eda0b1c21/mzaf_5179513988618452096.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b9/5c/4b/b95c4bc5-723e-5220-9aea-a32600cebad6/22UMGIM36577.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1714599984",
+  "title": "踊り子",
+  "titleYomi": "オドリコ",
+  "titleAliases": [],
+  "artist": "Vaundy",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/1c/69/ba1c690e-5187-1fbe-829c-cbb36d013d1c/mzaf_16225330016265705451.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8a/eb/75/8aeb7526-6fe4-a81a-5dce-c5d026e7f036/4547366655728.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1675220911",
+  "title": "39 Minutes",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "kiki vivi lily",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/af/2d/f2af2db2-1060-0543-92a7-fc1c35ea7007/mzaf_11861837685518276511.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a0/d4/d1/a0d4d18b-559b-7e08-c078-929237e50639/COKM-44396.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1524424865",
+  "title": "AH!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ラブリーサマーちゃん",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/c8/aa/7ac8aab2-ccb1-42f1-54cf-8da43f52d878/mzaf_12795341679736855446.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f5/6e/85/f56e8506-d385-f7ed-41fb-7ac964bbae17/COCP-41240.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1435032644",
+  "title": "魔法使いのマキちゃん",
+  "titleYomi": "マホウツカイノマキチャン",
+  "titleAliases": [],
+  "artist": "ポップしなないで",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/cd/37/b3cd37b8-a859-e86d-830f-3143dd661640/mzaf_6151155055776180106.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0b/94/52/0b945225-f3a7-c9d8-e4cd-51389faa3571/NCJD-10001.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6796152891",
+  "title": "monster",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "COPES",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/a2/34/9ea234ba-c1e8-3c8b-31c0-5d67809bebd8/mzaf_7989604060434602766.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/43/16/024316c4-9f26-dfd9-6d8c-a963f7320f0f/COKM-46817.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1581367766",
+  "title": "のびしろ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "Creepy Nuts",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ヒップホップ",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/f8/ee/12f8ee48-efad-a4c2-9705-6bdabc8e3e10/mzaf_12334457791647537777.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e5/46/8a/e5468a74-37db-65a2-a8c6-aaf67552fdfd/4547366526615.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1713482627",
+  "title": "ハッピー☆ブギ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "中納良恵, さかいゆう & 趣里",
+  "artistYomi": "ナカノウヨシエ",
+  "artistAliases": [
+   "中納良恵",
+   "さかいゆう",
+   "趣里"
+  ],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/56/4d/0c564d1f-1c61-cd51-3bb2-08639a55085a/mzaf_13812236567153474138.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5f/0a/9f/5f0a9fc1-4181-3a69-93d9-876ccf1afd00/COCA-18160.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1538137547",
+  "title": "Mela!",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "緑黄色社会",
+  "artistYomi": "リョクオウショクシャカイ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/0d/79/9e0d790b-24c4-8549-271b-a37856c9a3fe/mzaf_14693173194022857566.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0c/f9/eb/0cf9eb76-63b7-820d-6756-7e693e114b45/jacket_ESCL05378B00Z_550.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1644049141",
+  "title": "Keep going",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "04 Limited Sazabys",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/0f/b4/940fb48a-10c8-94ef-7c84-3c580423787b/mzaf_6794956911982785141.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/5f/e5/a0/5fe5a092-f772-5193-63bd-df0acb41a8ab/COKM-44074.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1648272180",
+  "title": "KICK BACK",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "米津玄師",
+  "artistYomi": "ヨネヅケンシ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/2d/45/862d4572-805c-3a72-49a4-905a8c327888/mzaf_14805576631717868964.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4e/a8/75/4ea875d1-bdb6-9b83-185a-646391cbffbd/4547366589849.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1652587504",
+  "title": "第ゼロ感",
+  "titleYomi": "ダイゼロカン",
+  "titleAliases": [],
+  "artist": "10-FEET",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/2e/4b/3b2e4b07-23f5-fe1f-1117-678a1e6f689d/mzaf_13515127015760753156.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/27/00/69/27006904-8a8c-7802-65fa-c41ad71bb634/22UM1IM11789.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1614940818",
+  "title": "俺こそオンリーワン",
+  "titleYomi": "オレコソオンリーワン",
+  "titleAliases": [],
+  "artist": "MORISAKI WIN",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/3c/04/343c045f-95ba-01ee-8949-d0cd553d058f/mzaf_16522709490046830483.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/62/c0/dc/62c0dc77-99c2-e30b-f03e-b9af701a1a7f/COCC-17966.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1540686861",
+  "title": "LIFE",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "7ORDER",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/c1/62/b7c16232-546d-8f13-5f89-6ea02f0f4cad/mzaf_5532359290065093910.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/42/d0/8a/42d08a59-1667-bbbf-8fa8-8c9763f9fbef/COCP-41386.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1886349450",
+  "title": "サブマリンユース",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "reGretGirl",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/39/40/653940f2-f098-cc24-2b03-266665eb3f01/mzaf_12589011023222884282.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6e/7a/aa/6e7aaafb-6c67-abeb-a169-793cf8fb8768/COKM-46498.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1049215271",
+  "title": "soup",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "04 Limited Sazabys",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/29/68/12296827-5449-07ef-cafd-c342fb1e60c0/mzaf_8352814218861252774.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/c4/df/8c/c4df8c39-f032-7eed-b4c4-552848aeb65b/COCA-16999.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1521204820",
+  "title": "夜に捕まえて",
+  "titleYomi": "ヨルニツカマエテ",
+  "titleAliases": [],
+  "artist": "kobore",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/64/57/ec6457dc-7d58-084a-e750-d5b0836db9e8/mzaf_6592829905535158612.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/15/21/35/15213556-f25e-a05d-7be2-f55c0b676931/COKM-42907.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1706253735",
+  "title": "ラブソング",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "マルシィ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/0b/35/220b351f-1e54-dfca-7a95-453f13ac9377/mzaf_647577686872212839.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/60/f6/3a/60f63a9c-9f3e-dd92-b9ce-dd5e641319c6/23UMGIM91184.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1599441413",
+  "title": "外灯とアパート",
+  "titleYomi": "ガイトウトアパート",
+  "titleAliases": [],
+  "artist": "鉄風東京",
+  "artistYomi": "テップウトウキョウ",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/51/9a/01519a87-f9ff-2d7f-48ba-548ad6017d87/mzaf_6444909713439563181.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e0/66/d7/e066d7a0-a2f5-0301-f7be-44ae5624dcd3/COKM-43696.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1692289314",
+  "title": "青のすみか",
+  "titleYomi": "アオノスミカ",
+  "titleAliases": [],
+  "artist": "キタニタツヤ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/c9/7a/92c97ab2-5fdd-d00b-34eb-b2b58cd3c610/mzaf_15460441178714099183.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f7/b9/2c/f7b92ccc-53f5-95de-2478-677b5e814b93/4547366628210.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1676894875",
+  "title": "愛の歌",
+  "titleYomi": "アイノウタ",
+  "titleAliases": [],
+  "artist": "藤川千愛",
+  "artistYomi": "フジカワチアキ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/23/5f/1f/235f1fdf-4880-5497-850b-ae5b052507a5/mzaf_15837736012325616686.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8a/7c/cd/8a7ccd86-5383-41e1-1acc-dbdbff1f83d7/COKM-44274.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1524596325",
+  "title": "香水",
+  "titleYomi": "コウスイ",
+  "titleAliases": [],
+  "artist": "瑛人",
+  "artistYomi": "エイト",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/ad/7a/91ad7a0d-82e1-17fc-b747-2be13b870aef/mzaf_1216616032305528029.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/28/44/41/28444162-b661-75d4-da6f-deaf578c8fb6/ANTCD-A0000002161.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1777983639",
+  "title": "浮気したらあかんで",
+  "titleYomi": "ウワキシタラアカンデ",
+  "titleAliases": [],
+  "artist": "コレサワ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cb/00/1a/cb001aa7-8d7c-02f8-338a-8bfb36521526/mzaf_7934137212263723604.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/dd/7c/00dd7c34-048b-4d1f-c3ff-4f1e9206a42c/COKM-45372.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1573810335",
+  "title": "魔法の絨毯",
+  "titleYomi": "マホウノジュウタン",
+  "titleAliases": [],
+  "artist": "川崎鷹也",
+  "artistYomi": "カワサキタカヤ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/14/6e/24146ef7-971e-2cc3-ef28-cf504a42c89f/mzaf_14563779178916968687.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/af/1d/c2/af1dc23c-09fb-3f77-4288-27d15e60bb00/190296596384.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1525481070",
+  "title": "パレード",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "MORISAKI WIN",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/46/a4/1c46a4d2-7c47-e11f-452f-d94891658496/mzaf_17284329611417481760.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/46/f5/c9/46f5c970-c2a3-abc8-2c90-3ebc1827311f/COCB-54305.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1548406507",
+  "title": "勿忘",
+  "titleYomi": "ワスレナ",
+  "titleAliases": [],
+  "artist": "Awesome City Club",
+  "artistYomi": "オーサムシティクラブ",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/b5/a8/4ab5a8d1-563d-d7fc-1688-2a2adc6bbe0d/mzaf_372803897394877976.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c8/dd/4a/c8dd4a65-226d-23ea-f3eb-8d05ba37b4ed/ANTCD-A0000003337.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1709904568",
+  "title": "アイノロイ",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "矢井田瞳",
+  "artistYomi": "ヤイダヒトミ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/d3/9d/9f/d39d9fe3-d84c-3831-7344-29c7379d385d/mzaf_4644347143748987936.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/41/04/ab/4104aba7-10ca-4021-1ae7-8fee756c30db/COKM-44664.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1873229461",
+  "title": "ウインド・ソング",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "ラブリーサマーちゃん",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/1d/df/db1ddf58-7062-6ad2-e36c-712595617e57/mzaf_1173592611525611897.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/0b/a5/1e0ba594-01b5-156f-43f0-858d09d915e9/COKM-46196.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1645486734",
+  "title": "一心同体",
+  "titleYomi": "イッシンドウタイ",
+  "titleAliases": [],
+  "artist": "きゃりーぱみゅぱみゅ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ダンス",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/44/01/314401c7-74c5-8fea-1e58-3e4d8918efe0/mzaf_1726603812193621942.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d5/f0/8b/d5f08b94-7c3c-f235-9713-f653c3f26f0f/COKM-44029.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1580917856",
+  "title": "残暑",
+  "titleYomi": "ザンショ",
+  "titleAliases": [],
+  "artist": "葉野かほ",
+  "artistYomi": "ハノカホ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/8d/7f/fb8d7fd4-8ebe-64a4-6f07-e2d12f9bb3c7/mzaf_11090508715048693345.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/8b/15/b0/8b15b0a4-46df-4982-42a1-150bde45a96a/MKLP-5.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1508133095",
+  "title": "裸の心",
+  "titleYomi": "ハダカノココロ",
+  "titleAliases": [],
+  "artist": "あいみょん",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/02/83/bf02835a-8f27-b7da-8b6d-38ef30e65a7a/mzaf_3887989323330368152.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/0b/1b/850b1b4c-f529-6828-4b2b-a5a187ec61c6/190295235017.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1444839840",
+  "title": "また明日",
+  "titleYomi": "マタアシタ",
+  "titleAliases": [],
+  "artist": "Novelbright",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/9c/59/f29c5975-a260-763a-69c2-b30e1a7d75fa/mzaf_5129197941951646956.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3a/0a/ca/3a0aca57-45c1-7aca-1be1-9755d549ffb9/EPM-10001.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1667690701",
+  "title": "星月夜",
+  "titleYomi": "ホシヅキヨ",
+  "titleAliases": [],
+  "artist": "由薫",
+  "artistYomi": "ユウカ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/3e/bf/eb3ebfad-4599-8f57-9209-bd9331c2646f/mzaf_8194650809687429706.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5f/df/5c/5fdf5c32-2f08-26d6-83c8-bad2f02937ea/23UMGIM02539.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1709904366",
+  "title": "Dear",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "MORISAKI WIN",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/5b/23/825b233f-2f6a-834c-2be5-0defada4bd49/mzaf_10579400577363492725.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8c/db/1d/8cdb1d1f-b986-d77f-2434-5ed2735e77db/COKM-44575.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1726854240",
+  "title": "泥中に咲く",
+  "titleYomi": "デイチュウニサク",
+  "titleAliases": [],
+  "artist": "ウォルピスカーター",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/52/7b/41527beb-da8d-35a5-a8ef-bfaa2615d043/mzaf_10079694829293880621.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/76/54/74/765474ce-8054-694e-a51c-cd3ec08d749d/SCGA-00219.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1730661559",
+  "title": "少しだけ",
+  "titleYomi": "スコシダケ",
+  "titleAliases": [],
+  "artist": "五十嵐ハル",
+  "artistYomi": "イガラシハル",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/f9/b0/18f9b0e1-e51d-9f4e-5425-e53718c761dc/mzaf_16733423369829575340.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b6/f7/da/b6f7da63-2f96-8144-5f4a-71a1cc3a303e/COKM-44829.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1712833390",
+  "title": "ラッパと娘",
+  "titleYomi": "ラッパトムスメ",
+  "titleAliases": [],
+  "artist": "福来スズ子 & 趣里",
+  "artistYomi": "フクライスズコ",
+  "artistAliases": [
+   "福来スズ子",
+   "趣里",
+   "ブギウギ"
+  ],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e8/fd/0f/e8fd0faa-7a0d-8f69-fee5-5dd211bc8711/mzaf_4247635083225823167.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a9/a3/df/a9a3df48-9fc1-1342-9052-97cc829e2564/COKM-44716.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1648820915",
+  "title": "Beautiful World",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "玉置浩二",
+  "artistYomi": "タマキコウジ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/6e/26/0e6e26e0-020f-3241-0ed7-63e758b972b1/mzaf_3279410012522169159.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/10/84/f7/1084f7cc-8be8-189c-801b-b4c23c1542a3/COCA-18057.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1542953977",
+  "title": "One Last Kiss",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "宇多田ヒカル",
+  "artistYomi": "ウタダヒカル",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/f3/c4/51f3c441-2097-eeb6-ea8e-631971f51139/mzaf_10015068279994557495.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e2/2c/0d/e22c0db8-27f6-7dc3-2d49-3a6e95e827fb/4547366488920.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1680093755",
+  "title": "美しい鰭",
+  "titleYomi": "ウツクシイヒレ",
+  "titleAliases": [],
+  "artist": "スピッツ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/47/88/d34788de-8b62-04de-cf72-14870941b4b7/mzaf_4590801595106327231.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/73/b3/87/73b387a0-bfc3-999b-6c80-079a4666be94/23UMGIM27688.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1677500584",
+  "title": "ビリミリオン",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "優里",
+  "artistYomi": "ユウリ",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/7e/20/387e2037-3410-dc1a-8966-33cf664b5703/mzaf_15780102363504859605.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7c/c3/3e/7cc33e9c-39b7-68d3-c16c-ee8f60e54afb/4547366614626.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "977104447",
+  "title": "milk",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "04 Limited Sazabys",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/5d/53/815d5374-e714-a69f-3326-5ef4c5073035/mzaf_7650171382500024404.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f8/65/74/f8657453-bbb0-3981-d338-3512ca87b8b1/COCP-39047.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1725451135",
+  "title": "春のチャンス",
+  "titleYomi": "ハルノチャンス",
+  "titleAliases": [],
+  "artist": "Bye-Bye-Handの方程式",
+  "artistYomi": "バイバイハンドノホウテイシキ",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/e6/63/89e6635b-fbb6-7852-1b09-73f7e824d1ae/mzaf_17329779587386751436.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0d/e4/ee/0de4ee85-4196-bc8b-920d-c369e7df10a4/COKM-44785.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1545098596",
+  "title": "春泥棒",
+  "titleYomi": "ハルドロボウ",
+  "titleAliases": [],
+  "artist": "ヨルシカ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/53/80/a35380f5-6630-a9fb-b914-1f50e17762d0/mzaf_17081601509153327262.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/41/ae/b541aecb-f51b-8760-a739-3b4cbcac18b8/20UM1IM10905.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1475725605",
+  "title": "拝啓、親愛なる君へ",
+  "titleYomi": "ハイケイ、シンアイナルキミヘ",
+  "titleAliases": [],
+  "artist": "Novelbright",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/09/34/9c/09349c9c-059c-406c-21b6-5608a234a833/mzaf_18217740746345638212.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/50/d3/32/50d332f6-b6d2-3b46-26ca-525f5aae2153/EPM-10002.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1588672225",
+  "title": "息を吸う ここで吸う 生きてく",
+  "titleYomi": "イキヲスウココデスウイキテク",
+  "titleAliases": [],
+  "artist": "ゆいにしお",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/86/83/0386835c-6f6d-f3a9-11bc-84c143efc4f8/mzaf_8661996092555608339.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/96/03/72/960372d9-e7ae-fee1-91ad-a84864d05c27/COKM-43495.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1583185257",
+  "title": "Lazy",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "kiki vivi lily",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/03/13/130313d3-dd12-9b80-f8a8-ff9b87eb35cf/mzaf_2675680080037392673.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/07/c2/60/07c2605c-fc0a-10e0-ddea-aee638c3c64d/COKM-43476.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1490118581",
+  "title": "melt bitter",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "さとうもか",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2020,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/c2/0e/9cc20e53-5a8f-6943-8183-60e2621b1abc/mzaf_12346372823454192827.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/87/f5/88/87f5882e-e301-48b4-fb2a-83ebe17ecd7b/4522197134413.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1658702361",
+  "title": "Ditto",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "NewJeans",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "K-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/0f/1e/a10f1eb4-b058-38fa-1dba-4629ae61c0bb/mzaf_15223036301922980012.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1d/9e/1b/1d9e1b5f-f1d5-1110-8871-1620d91e2477/22UM1IM39755.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1643060039",
+  "title": "Bestie",
+  "titleYomi": "",
+  "titleAliases": [],
+  "artist": "有華",
+  "artistYomi": "ユウカ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2022,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/bf/29/97bf299f-a962-82b3-a234-c17db97db109/mzaf_6508183755517657367.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/63/38/d3/6338d3b3-5a58-5e94-b6c3-039d296d4b0b/COKM-44067.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1677730619",
+  "title": "♡人生♡",
+  "titleYomi": "♡ジンセイ♡",
+  "titleAliases": [],
+  "artist": "コレサワ",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/0f/c1/bf0fc121-e79f-49fc-ddc5-ad2bcf310fe6/mzaf_13980530778956545153.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/78/25/ba/7825ba0b-7c55-8a31-5479-9aba03354700/COKM-44355.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1460234913",
+  "title": "あたしが隣にいるうちに",
+  "titleYomi": "アタシガトナリニイルウチニ",
+  "titleAliases": [],
+  "artist": "藤川千愛",
+  "artistYomi": "フジカワチアキ",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2025,
+  "yearApprox": true,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/d2/d3/91d2d3a4-f0ed-d4e3-040e-20378fb44db4/mzaf_18058265169867964327.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/11/9c/00/119c00a3-cea5-4af6-22fd-9b184cf70d4a/COKM-42411.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "6817260751",
+  "title": "結び",
+  "titleYomi": "ムスビ",
+  "titleAliases": [],
+  "artist": "Ayumu Imazu",
+  "artistYomi": "",
+  "artistAliases": [],
+  "genre": "J-POP",
+  "year": 2026,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/a1/7f/4aa17fa5-7dbf-676b-b2ea-3457c5a3572a/mzaf_11724755174598961644.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/54/c5/aa54c5c6-e8e0-a701-6329-2c3a6fa228c2/26UM1IM20018.rgb.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1743932575",
+  "title": "男船",
+  "titleYomi": "オトコブネ",
+  "titleAliases": [],
+  "artist": "細川たかし",
+  "artistYomi": "ホソカワタカシ",
+  "artistAliases": [],
+  "genre": "演歌",
+  "year": 2024,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/50/56/b2505648-b38e-605a-e353-740ae887b645/mzaf_17096596266849461445.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1f/d6/a9/1fd6a9ad-4cb4-befc-3947-9391eb2d8531/COKM-45162.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1718190167",
+  "title": "東京ブギウギ",
+  "titleYomi": "トウキョウブギウギ",
+  "titleAliases": [],
+  "artist": "福来スズ子 & 趣里",
+  "artistYomi": "フクライスズコ",
+  "artistAliases": [
+   "福来スズ子",
+   "趣里",
+   "ブギウギ"
+  ],
+  "genre": "J-POP",
+  "year": 2023,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/d1/77/85d17765-2883-02c7-255f-cdb035685e94/mzaf_17359451500297554136.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/85/c5/b8/85c5b85f-5bd3-e90e-c685-7a4033544fcf/COCP-42192.jpg/300x300bb.jpg"
+ },
+ {
+  "amId": "1571023077",
+  "title": "うちで踊ろう",
+  "titleYomi": "ウチデオドロウ",
+  "titleAliases": [],
+  "artist": "星野源",
+  "artistYomi": "ホシノゲン",
+  "artistAliases": [],
+  "genre": "ロック",
+  "year": 2021,
+  "yearApprox": false,
+  "classic": true,
+  "latest": false,
+  "src": [
+   "pl2020"
+  ],
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/bc/07/abbc0735-bb7e-a8c2-5ab5-750d898b64f2/mzaf_8429892309100029026.plus.aac.p.m4a",
+  "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/39/64/71/39647191-ee31-56bc-59c2-8ac0bf3b5360/VICL-37610.jpg/300x300bb.jpg"
  }
 ]

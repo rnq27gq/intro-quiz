@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import kuromoji from 'kuromoji';
-import { TITLE_FIX, TITLE_YOMI, ARTIST_YOMI, ARTIST_ALIASES, SKIP_IDS } from './yomi-overrides.mjs';
+import { TITLE_FIX, TITLE_YOMI, ARTIST_YOMI, ARTIST_ALIASES, ARTIST_FIX, SKIP_IDS } from './yomi-overrides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'tools', 'src-applemusic.tsv');
@@ -16,9 +16,9 @@ const REVIEW = process.argv.includes('--review');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 定番（年代不問）と最新（Apple Music「2026年トップソング100：日本」）の区分
-export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke'];
+export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke', 'pl2000', 'pl2010', 'pl2020'];
 export const LATEST_SRC = ['top2026'];
-const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010 };
+const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020 };
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
 export function cleanTitle(t) {
@@ -101,7 +101,7 @@ for (const s of byId.values()) {
   const classic = s.src.some((x) => CLASSIC_SRC.includes(x));
   out.push({
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
-    artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
+    artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
     genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
     preview: c.preview, artwork: c.artwork,
   });

@@ -50,7 +50,7 @@
 - ビルド不要の静的サイト。`python -m http.server` で動く
 - 曲データは2系統を `node tools/build-songs.mjs` で `data/songs.json` に統合する
   - 手書き: `tools/src-artists.mjs`・`tools/src-artists-extra.mjs`（アーティストプール）、`tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋。通常の出題対象）。iTunes Search API で試聴URLを検索（約20回/分の制限があり数十分かかる。結果は `tools/itunes-cache.json` にキャッシュ）
-  - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」＝定番、「2026年トップソング100：日本」＝「2026年間トップ100」モード）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
+  - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」「2000/2010/2020年代 ベストヒットソング（Nipponophone）」＝定番、「2026年トップソング100：日本」＝「2026年間トップ100」モード）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
 - 曲を手書きで追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
 - JS/CSS を変更したら `index.html` と `js/app.js` の `?v=` の値を揃えて更新する（スマホに古いファイルが残らないように）
 - 依存: `npm install`（kuromoji。データ生成時のみ使用、アプリ本体はビルド不要）
