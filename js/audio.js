@@ -116,6 +116,12 @@ export function beep(freq = 880, ms = 120) {
   } catch {}
 }
 
+/** マイクがオンになった合図（上がる2音「ピロン」） */
+export function micOn() {
+  beep(988, 90);
+  setTimeout(() => beep(1480, 160), 90);
+}
+
 export function chime(ok) {
   if (ok) { beep(1046, 150); setTimeout(() => beep(1318, 250), 150); }
   else { beep(220, 400); }

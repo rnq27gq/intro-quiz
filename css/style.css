@@ -123,3 +123,4 @@ button.mic.on { background: var(--ng); border-color: var(--ng); animation: pulse
 button.chip { min-height: 38px; padding: 6px 10px; font-size: 14px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; }
 button.chip small { color: var(--sub); font-size: 12px; }
 button.chip.ex { background: #3a1e22; border-color: var(--ng); color: #ffb3b3; text-decoration: line-through; }
+button.mic.wait { background: var(--panel2); border-color: var(--blue); }

@@ -56,10 +56,11 @@ export const isListening = () => !!rec;
 
 /**
  * 1回分の発話を聞き取る
+ * @param onReady () => void マイクが実際に音を拾い始めた時（1回だけ）
  * @param onInterim (text) => void 途中経過
  * @param onEnd (alts: string[], error: string|null) => void 終了時（中止した時は呼ばない）
  */
-export function listen({ onInterim, onEnd }) {
+export function listen({ onReady, onInterim, onEnd }) {
   cancelListening();
   if (!SR) { onEnd?.([], 'unsupported'); return false; }
   const r = new SR();
@@ -70,6 +71,10 @@ export function listen({ onInterim, onEnd }) {
   r.maxAlternatives = 5;
   let alts = [];
   let err = null;
+  let readyFired = false;
+  const ready = () => { if (!readyFired && rec === r) { readyFired = true; onReady?.(); } };
+  r.onaudiostart = ready; // マイクが音を拾い始めた
+  r.onstart = () => setTimeout(ready, 400); // audiostart が来ない端末の保険
   r.onresult = (e) => {
     const res = e.results[e.results.length - 1];
     const list = Array.from(res, (a) => a.transcript).filter(Boolean);

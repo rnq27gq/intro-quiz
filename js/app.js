@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261212c';
-import * as G from './game.js?v=20261212c';
-import { judge, judgeSpoken } from './match.js?v=20261212c';
-import * as S from './store.js?v=20261212c';
-import * as V from './voice.js?v=20261212c';
+import * as A from './audio.js?v=20261212d';
+import * as G from './game.js?v=20261212d';
+import { judge, judgeSpoken } from './match.js?v=20261212d';
+import * as S from './store.js?v=20261212d';
+import * as V from './voice.js?v=20261212d';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -112,7 +112,7 @@ function vSetup() {
     <div class="card"><h2>ヒント・効果音</h2>
       <div class="sub" style="margin:0 0 4px">ヒント（8秒: 年代・ジャンル / 15秒: 頭文字・文字数 / 22秒: 4択）</div>
       ${segBtns('setHints', c.hints !== false ? 1 : 0, [[1, 'あり'], [0, 'なし（点数は時間で下がる）']])}
-      <div class="sub" style="margin:8px 0 4px">効果音（カウントダウン・正解のピッ音）</div>
+      <div class="sub" style="margin:8px 0 4px">効果音（カウントダウン・正解・マイクがオンになった合図）</div>
       ${segBtns('setSfx', c.sfx !== false ? 1 : 0, [[1, 'あり'], [0, 'なし']])}
       <p class="sub" style="margin:6px 0 0">車で音が途切れる時は「効果音なし」も試してください</p></div>
     <div class="card"><h2>車内モード（画面を見ずに遊ぶ）</h2>
@@ -306,10 +306,13 @@ function vPlay() {
 }
 
 function vMic() {
-  if (ui.voice === 'listening') {
-    return `<button class="mic on" data-act="voiceDone" data-fast>🎤 聞いています…<small id="vtext">「曲名」か「アーティストの曲名」を言ってね（話し終わったらタッチ）</small></button>`;
+  if (ui.voice === 'starting') {
+    return `<button class="mic wait" id="mic" data-act="voiceDone" data-fast>🎤 マイク準備中…<small id="vtext">「ピロン」と鳴ったら話してね</small></button>`;
   }
-  return `<button class="mic" data-act="voiceStart">🎤 タッチして声で答える${ui.voice === 'retry' ? '<small>聞き取れませんでした。もう一度どうぞ</small>' : '<small>キーボードでも入力できます</small>'}</button>`;
+  if (ui.voice === 'listening') {
+    return `<button class="mic on" id="mic" data-act="voiceDone" data-fast>🎤 聞いています…<small id="vtext">「曲名」か「アーティストの曲名」を言ってね（話し終わったらタッチ）</small></button>`;
+  }
+  return `<button class="mic" id="mic" data-act="voiceStart">🎤 タッチして声で答える${ui.voice === 'retry' ? '<small>聞き取れませんでした。もう一度どうぞ</small>' : '<small>キーボードでも入力できます</small>'}</button>`;
 }
 
 function loadText() {
@@ -832,10 +835,19 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
 
 function startVoice() {
   const qs = st.qs;
-  ui.voice = 'listening';
+  ui.voice = 'starting';
   ui.inputDeadline = Math.max(ui.inputDeadline, Date.now() + 12000); // 話す時間を確保
   V.hush();
   const ok = V.listen({
+    onReady: () => {
+      if (st.qs !== qs || qs.phase !== 'input') return;
+      ui.voice = 'listening';
+      A.micOn();
+      try { navigator.vibrate?.(30); } catch {}
+      // 入力欄の内容を消さないよう、ボタンだけ差し替える
+      const el = document.getElementById('mic');
+      if (el) el.outerHTML = vMic();
+    },
     onInterim: (t) => { const el = document.getElementById('vtext'); if (el) el.textContent = `「${t}」`; },
     onEnd: (alts, err) => {
       if (st.qs !== qs || qs.phase !== 'input') return;
