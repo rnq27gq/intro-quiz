@@ -26,8 +26,8 @@ export function shuffle(arr, rng) {
 }
 
 /** 選択肢として各プレイヤーに提示するアーティスト（ランダムn組） */
-export function artistChoices(db, rng, n = 8, yearMin = 0, yearMax = 0) {
-  const ok = db.artists.filter((a) => a.songIds.some((id) => yearOk(byId(db, id), yearMin, yearMax)));
+export function artistChoices(db, rng, n = 8, yearMin = 0, yearMax = 0, excludeArtists = new Set()) {
+  const ok = db.artists.filter((a) => !excludeArtists.has(a.name) && a.songIds.some((id) => yearOk(byId(db, id), yearMin, yearMax)));
   return shuffle(ok, rng).slice(0, n).map((a) => a.name);
 }
 
@@ -40,60 +40,108 @@ export function byId(db, id) {
 /** 年代の範囲（0 は指定なし）に入っているか */
 export const yearOk = (s, yearMin = 0, yearMax = 0) => !!s && (!yearMin || s.year >= yearMin) && (!yearMax || s.year <= yearMax);
 
+/** モードごとの出題候補（除外アーティストは含めない） */
+export function candidates(db, { mode, yearMin = 0, yearMax = 0, excludeArtists } = {}) {
+  const exA = excludeArtists || new Set();
+  const base = mode === 'hits' ? db.songs.filter((s) => s.hit2026) : db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
+  return base.filter((s) => !exA.has(s.artist));
+}
+
+/**
+ * 曲を選ぶ人。同じ曲を2回出さない・同じアーティストは maxPerArtist 曲まで（0 は無制限）。
+ * 足りない時だけ、出題済みの曲 → 上限超え の順に妥協する
+ */
+function picker(rng, { exclude = new Set(), maxPerArtist = 0 } = {}) {
+  const used = new Set();
+  const per = {};
+  const capOk = (s) => !maxPerArtist || (per[s.artist] || 0) < maxPerArtist;
+  const add = (s) => { used.add(s.id); per[s.artist] = (per[s.artist] || 0) + 1; };
+  const take = (cands, n, { cap = true } = {}) => {
+    const got = [];
+    const fill = (pred, useCap) => {
+      for (const s of shuffle(cands.filter((x) => !used.has(x.id) && pred(x)), rng)) {
+        if (got.length >= n) break;
+        if (useCap && !capOk(s)) continue;
+        add(s);
+        got.push(s);
+      }
+    };
+    fill((s) => !exclude.has(s.id), cap);
+    if (got.length < n) fill((s) => exclude.has(s.id), cap);
+    if (cap && got.length < n) { fill((s) => !exclude.has(s.id), false); fill(() => true, false); }
+    return got;
+  };
+  return { used, per, capOk, add, take };
+}
+
 /**
  * 出題リスト生成
  * @param db {artists, songs}
- * @param opt {mode:'artist'|'hits'|'mix', count, players:[{id}], picks:{[playerId]:[artistName]}, yearMin, yearMax, exclude:Set<id>}
+ * @param opt {mode:'artist'|'hits'|'mix', count, players:[{id}], picks:{[playerId]:[artistName]}, yearMin, yearMax,
+ *             exclude:Set<songId>（出題済みなど。足りなければ使う）, excludeArtists:Set<name>（絶対に出さない）, maxPerArtist:number}
  * @returns [{songId, owner: playerId|null}]
  */
 export function buildQuestions(db, opt, rng) {
-  const { mode, count = 30, players = [], picks = {}, yearMin = 0, yearMax = 0 } = opt;
-  const exclude = opt.exclude || new Set();
-  const used = new Set();
-  const avail = (s) => !used.has(s.id) && !exclude.has(s.id);
-  // 除外しすぎて足りない時は除外を無視するためのフォールバック
-  const takeFrom = (cands, n) => {
-    let list = shuffle(cands.filter(avail), rng);
-    if (list.length < n) list = list.concat(shuffle(cands.filter((s) => !used.has(s.id) && exclude.has(s.id)), rng));
-    const got = list.slice(0, n);
-    got.forEach((s) => used.add(s.id));
-    return got;
-  };
+  const { mode, count = 30, players = [], picks = {} } = opt;
+  const pk = picker(rng, opt);
+  const pool = candidates(db, opt);
 
   if (mode === 'hits') {
-    return takeFrom(db.songs.filter((s) => s.hit2026), count).map((s) => ({ songId: s.id, owner: null }));
+    return pk.take(pool, count).map((s) => ({ songId: s.id, owner: null }));
   }
 
-  const pool = db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
-
   if (mode === 'mix') {
+    // 年代ごとに順番に1曲ずつ（上限・出題済みは take 側で考慮）
     const byDecade = {};
-    for (const s of shuffle(pool, rng)) (byDecade[Math.floor(s.year / 10) * 10] ||= []).push(s);
+    for (const s of pool) (byDecade[Math.floor(s.year / 10) * 10] ||= []).push(s);
     const decades = shuffle(Object.keys(byDecade), rng);
     const out = [];
-    while (out.length < count && decades.some((d) => byDecade[d].length)) {
+    for (let progress = true; out.length < count && progress;) {
+      progress = false;
       for (const d of decades) {
-        const s = byDecade[d].find(avail);
-        if (s) { used.add(s.id); out.push(s); byDecade[d] = byDecade[d].filter((x) => x !== s); }
         if (out.length >= count) break;
+        const got = pk.take(byDecade[d].filter((s) => pk.capOk(s) && !(opt.exclude || new Set()).has(s.id)), 1, { cap: true });
+        if (got.length) { out.push(got[0]); progress = true; }
       }
-      if (!decades.some((d) => byDecade[d].some(avail))) break;
     }
+    // 足りなければ妥協して埋める
+    if (out.length < count) out.push(...pk.take(pool, count - out.length));
     return shuffle(out, rng).map((s) => ({ songId: s.id, owner: null }));
   }
 
   // artist（得意アーティスト）モード: 全体の2/3を各プレイヤーの選択から均等に、残りを全体プールから
+  // 本人が選んだアーティストには上限をかけない（上限は「残り」の曲に効く）
   const perPlayer = players.length ? Math.floor((count * 2) / 3 / players.length) : 0;
   const items = [];
   // 候補が少ない人から先に確保（同じアーティストを選んだ人同士の取り合い対策）
   const candsOf = (p) => { const names = new Set(picks[p.id] || []); return pool.filter((s) => names.has(s.artist)); };
   const order = shuffle(players, rng).map((p) => [p, candsOf(p)]).sort((a, b) => a[1].length - b[1].length);
   for (const [p, cands] of order) {
-    const got = takeFrom(cands, perPlayer);
-    got.forEach((s) => items.push({ songId: s.id, owner: p.id }));
+    pk.take(cands, perPlayer, { cap: false }).forEach((s) => items.push({ songId: s.id, owner: p.id }));
   }
-  takeFrom(pool, count - items.length).forEach((s) => items.push({ songId: s.id, owner: null }));
+  pk.take(pool, count - items.length).forEach((s) => items.push({ songId: s.id, owner: null }));
   return spreadOwners(items, rng);
+}
+
+/**
+ * ゲーム途中でアーティストを除外した時、まだ出ていない問題（fromIndex 以降）からそのアーティストの曲を差し替える
+ * @returns {questions, replaced:number}
+ */
+export function replaceArtists(db, questions, fromIndex, opt, rng) {
+  const exA = opt.excludeArtists || new Set();
+  const pk = picker(rng, opt);
+  // すでに出題リストにある曲（差し替え対象以外）を使用済みに
+  questions.forEach((q, i) => { const s = byId(db, q.songId); if (s && !(i >= fromIndex && exA.has(s.artist))) pk.add(s); });
+  const pool = candidates(db, opt);
+  let replaced = 0;
+  const out = questions.map((q, i) => {
+    const s = byId(db, q.songId);
+    if (i < fromIndex || !s || !exA.has(s.artist)) return q;
+    const [n] = pk.take(pool, 1);
+    replaced++;
+    return n ? { songId: n.id, owner: null } : null;
+  }).filter(Boolean);
+  return { questions: out, replaced };
 }
 
 /** 同じ持ち主が連続しないよう並べる（貪欲＋フォールバック） */

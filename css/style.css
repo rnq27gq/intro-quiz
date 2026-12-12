@@ -117,3 +117,9 @@ button.mic { min-height: 110px; font-size: 24px; font-weight: 800; display: flex
 button.mic small { font-size: 14px; font-weight: 600; opacity: 0.9; }
 button.mic.on { background: var(--ng); border-color: var(--ng); animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { filter: brightness(1.35); } }
+
+/* アーティスト除外チップ */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button.chip { min-height: 38px; padding: 6px 10px; font-size: 14px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; }
+button.chip small { color: var(--sub); font-size: 12px; }
+button.chip.ex { background: #3a1e22; border-color: var(--ng); color: #ffb3b3; text-decoration: line-through; }

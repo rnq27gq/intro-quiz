@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, isMatch, judge } from '../js/match.js';
-import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners } from '../js/game.js';
+import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices } from '../js/game.js';
 
 // ---- 判定 ----
 const lemon = { title: 'Lemon', titleYomi: 'レモン', titleAliases: [], artist: '米津玄師', artistYomi: 'ヨネヅケンシ', artistAliases: ['米津'] };
@@ -152,4 +152,49 @@ test('音声回答: アーティスト名や前後の言葉が付いても判定
   assert.equal(judgeSpoken(lemon, ['マリーゴールド']).result, 'wrong');
   assert.equal(judgeSpoken(lemon, []).result, 'wrong');
   assert.equal(judgeSpoken(lemon, ['マリーゴールド']).heard, 'マリーゴールド');
+});
+
+// ---- アーティストの偏り対策 ----
+const realDb = JSON.parse(readFileSync(new URL('../data/songs.json', import.meta.url)));
+const artistOf = (db, q) => db.songs.find((s) => s.id === q.songId).artist;
+const maxCount = (db, qs) => Math.max(...Object.values(qs.reduce((c, q) => ((c[artistOf(db, q)] = (c[artistOf(db, q)] || 0) + 1), c), {})));
+
+test('同じアーティストは上限まで（実データの2026トップ100・ミックス）', () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const h = buildQuestions(realDb, { mode: 'hits', count: 30, maxPerArtist: 2 }, makeRng(seed));
+    assert.equal(h.length, 30);
+    assert.ok(maxCount(realDb, h) <= 2, `hits seed${seed}`);
+    const m = buildQuestions(realDb, { mode: 'mix', count: 30, maxPerArtist: 1 }, makeRng(seed));
+    assert.equal(m.length, 30);
+    assert.ok(maxCount(realDb, m) <= 1, `mix seed${seed}`);
+  }
+});
+
+test('上限で足りない時は妥協して問題数を確保', () => {
+  const db = fakeDb(); // hit2026 は20組×1曲
+  const h = buildQuestions(db, { mode: 'mix', count: 30, maxPerArtist: 1 }, makeRng(1)); // 20組しかない
+  assert.equal(h.length, 30);
+});
+
+test('除外アーティストは出さない（全モード・選択肢も）', () => {
+  const exA = new Set(['Mrs. GREEN APPLE', 'HANA']);
+  for (const mode of ['hits', 'mix']) {
+    const q = buildQuestions(realDb, { mode, count: 30, excludeArtists: exA }, makeRng(9));
+    assert.equal(q.length, 30);
+    assert.ok(q.every((x) => !exA.has(artistOf(realDb, x))), mode);
+  }
+  for (let seed = 1; seed <= 20; seed++) assert.ok(artistChoices(realDb, makeRng(seed), 8, 0, 0, exA).every((n) => !exA.has(n)));
+});
+
+test('ゲーム途中の除外: まだ出ていない問題だけ差し替え', () => {
+  const q = buildQuestions(realDb, { mode: 'hits', count: 30 }, makeRng(5));
+  const from = 10;
+  const target = artistOf(realDb, q.find((x, i) => i >= from));
+  const exA = new Set([target]);
+  const { questions, replaced } = replaceArtists(realDb, q, from, { mode: 'hits', excludeArtists: exA, maxPerArtist: 2 }, makeRng(6));
+  assert.ok(replaced >= 1);
+  assert.equal(questions.length, 30);
+  assert.deepEqual(questions.slice(0, from), q.slice(0, from)); // 出題済みはそのまま
+  assert.ok(questions.slice(from).every((x) => !exA.has(artistOf(realDb, x))));
+  assert.equal(new Set(questions.map((x) => x.songId)).size, 30); // 重複なし
 });

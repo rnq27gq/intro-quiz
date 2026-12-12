@@ -25,3 +25,8 @@ export const clearAllRecords = () => Object.keys(REC).forEach(clearRecord);
 
 /** 次のゲームで除外する曲（全記録の和集合） */
 export const loadExclude = () => new Set(Object.keys(REC).flatMap((k) => [...loadRecord(k)]));
+
+// ---- 除外アーティスト（ずっと出さない） ----
+const EXA = 'introquiz.exArtists.v1';
+export const loadExArtists = () => { try { return new Set(JSON.parse(localStorage.getItem(EXA)) || []); } catch { return new Set(); } };
+export const saveExArtists = (set) => localStorage.setItem(EXA, JSON.stringify([...set]));
