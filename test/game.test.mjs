@@ -139,3 +139,17 @@ test('実データ: 全曲の表記・読み・別名がセルフマッチ、4�
   assert.equal(q.length, 30);
   assert.ok(db.songs.filter((s) => s.hit2026).length >= 30, '2026ヒットが30曲以上');
 });
+
+// ---- 音声回答 ----
+import { judgeSpoken } from '../js/match.js';
+test('音声回答: アーティスト名や前後の言葉が付いても判定', () => {
+  assert.equal(judgeSpoken(lemon, ['米津玄師のレモン']).result, 'correct');
+  assert.equal(judgeSpoken(lemon, ['えーっとレモンかな']).result, 'correct');
+  assert.equal(judgeSpoken(lemon, ['メロン', 'レモン']).result, 'correct'); // 2番目の候補で一致
+  assert.equal(judgeSpoken(pretender, ['ヒゲダンのプリテンダー']).result, 'correct');
+  assert.equal(judgeSpoken(lemon, ['米津玄師']).result, 'artist');
+  assert.equal(judgeSpoken(mrs, ['ミセスの青と夏']).result, 'artist');
+  assert.equal(judgeSpoken(lemon, ['マリーゴールド']).result, 'wrong');
+  assert.equal(judgeSpoken(lemon, []).result, 'wrong');
+  assert.equal(judgeSpoken(lemon, ['マリーゴールド']).heard, 'マリーゴールド');
+});

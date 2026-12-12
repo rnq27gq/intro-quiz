@@ -1,14 +1,15 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261211d';
-import * as G from './game.js?v=20261211d';
-import { judge } from './match.js?v=20261211d';
-import * as S from './store.js?v=20261211d';
+import * as A from './audio.js?v=20261212a';
+import * as G from './game.js?v=20261212a';
+import { judge, judgeSpoken } from './match.js?v=20261212a';
+import * as S from './store.js?v=20261212a';
+import * as V from './voice.js?v=20261212a';
 
 const $app = document.getElementById('app');
 let db = null;
 let st = null; // 永続化する状態
 let resumeData = null; // 中断データ
-const ui = { menu: false, count: null, sel: new Set(), inputDeadline: 0, toastTimer: 0 };
+const ui = { menu: false, count: null, sel: new Set(), inputDeadline: 0, toastTimer: 0, voice: 'idle', fastAt: 0 };
 let ticker = null;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,6 +19,13 @@ const curSong = () => G.byId(db, st.questions[st.q].songId);
 const curQ = () => st.questions[st.q];
 const pname = (id) => st.config.players.find((p) => p.id === id)?.name ?? '?';
 const isBuzz = () => st.config.answerMode === 'buzz';
+// 車内モード（古い保存データには項目が無いので既定は「あり」）
+const useSpeak = () => st.config.speak !== false && V.canSpeak();
+const useVoice = () => st.config.voice !== false && V.canListen();
+const say = (text) => (useSpeak() ? V.speak(text) : Promise.resolve());
+// 読み上げ用: 読み（カタカナ）があればそちらを使う（漢字や英字の誤読を避ける）
+const sayTitle = (s) => s.titleYomi || s.title;
+const sayArtist = (s) => s.artistYomi || s.artist;
 const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス' };
 
 function toast(msg) {
@@ -36,7 +44,7 @@ function defaultConfig() {
   const n = names.length >= 2 ? names.length : 5;
   return {
     players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })),
-    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10,
+    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10, speak: true, voice: true,
   };
 }
 function freshState(config) {
@@ -54,6 +62,7 @@ async function init() {
   if (saved && ['pick', 'play'].includes(saved.screen)) resumeData = saved;
   st = freshState(saved?.config);
   A.onEnded(onAudioEnded);
+  setupMediaSession();
   A.onError(() => { if (st.screen === 'play') { st.qs.error = true; render(); toast('再生できませんでした（メニュー→この曲をスキップ）'); } });
   render();
 }
@@ -97,6 +106,12 @@ function vSetup() {
       <div class="sub" style="margin:0 0 4px">から</div>${segBtns('setYearMin', c.yearMin || 0, [[0, '指定なし'], [1990, '1990'], [2000, '2000'], [2010, '2010'], [2020, '2020']])}
       <div class="sub" style="margin:8px 0 4px">まで</div>${segBtns('setYearMax', c.yearMax || 0, [[1999, '1999'], [2009, '2009'], [2019, '2019'], [0, '今']])}
       <p class="sub" style="margin:6px 0 0">${yearLabel(c)}：${db.songs.filter((s) => s.pool && G.yearOk(s, c.yearMin, c.yearMax)).length}曲が対象</p></div>` : ''}
+    <div class="card"><h2>車内モード（画面を見ずに遊ぶ）</h2>
+      <div class="sub" style="margin:0 0 4px">ヒント・判定・正解を読み上げる（ヒントの間は曲が一時停止）</div>
+      ${V.canSpeak() ? segBtns('setSpeak', c.speak !== false ? 1 : 0, [[1, 'あり'], [0, 'なし']]) : '<p class="sub">この端末は読み上げに対応していません</p>'}
+      <div class="sub" style="margin:8px 0 4px">声で回答（回答者を選ぶとマイクが自動でオン）</div>
+      ${V.canListen() ? segBtns('setVoice', c.voice !== false ? 1 : 0, [[1, 'あり'], [0, 'なし（キーボード）']]) : '<p class="sub">このブラウザは音声認識に対応していません（キーボードのマイクボタンで音声入力できます）</p>'}
+      <p class="sub" style="margin:6px 0 0">車のハンドルやイヤホンの ⏯ ボタンでもストップ／再開、⏭ で正解発表・次の問題へ</p></div>
     <div class="card"><h2>お手つき減点（−1点）</h2>${segBtns('setPenalty', c.wrongPenalty ? 1 : 0, [[0, 'なし'], [1, 'あり']])}</div>
     <button class="primary big" data-act="start">ゲーム開始</button>
     <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点<br>他人の得意曲を当てたら＋1（横取り）・ラスト${G.DOUBLE_LAST}問は2倍</p>
@@ -133,6 +148,7 @@ function vPick() {
 function hintsHtml(level) {
   const s = curSong();
   const items = G.hintTexts(s, level, st.qs.choices);
+  if (level >= 2 && s.artistYomi && [...s.artistYomi][0] !== [...s.artist][0]) items[1] = items[1].replace(/」/, `」（${[...s.artistYomi][0]}）`);
   if (st.qs.artistFound) items.unshift(`アーティスト判明: ${s.artist}`);
   return items.map((h) => `<div class="hint">${esc(h)}</div>`).join('');
 }
@@ -163,15 +179,21 @@ function vPlay() {
     const limit = isBuzz() ? G.PREVIEW_SEC : Math.min(qs.round * st.config.togetherSec, G.PREVIEW_SEC);
     const level = isBuzz() ? G.hintLevel(A.currentTime()) : Math.min(qs.round - 1, 3);
     return `<div class="screen">${header()}${vScores(locked)}
-      <div class="timer" id="timer">0.0</div>
-      <div class="bar"><i id="bar"></i></div>
-      <div class="pts" id="pts">${ptsText(level)}</div>
-      <div class="hints" id="hints">${hintsHtml(level)}</div>
-      <div class="grow"></div>${errBtn}
       ${isBuzz()
-        ? `<button class="primary huge" data-act="stop">ストップ</button>
+        ? `${errBtn}<div class="stopzone" data-act="stop" data-fast>
+             <div class="timer" id="timer">0.0</div>
+             <div class="bar"><i id="bar"></i></div>
+             <div class="pts" id="pts">${ptsText(level)}</div>
+             <div class="hints" id="hints">${hintsHtml(level)}</div>
+             <div class="stopbtn">ストップ<small>画面のどこをタッチしてもOK</small></div>
+           </div>
            <div class="row"><button class="small" data-act="giveup">ギブアップ（正解発表）</button></div>`
-        : `<div class="center sub">${limit}秒で自動停止 → せーの！</div>
+        : `<div class="timer" id="timer">0.0</div>
+           <div class="bar"><i id="bar"></i></div>
+           <div class="pts" id="pts">${ptsText(level)}</div>
+           <div class="hints" id="hints">${hintsHtml(level)}</div>
+           <div class="grow"></div>${errBtn}
+           <div class="center sub">${limit}秒で自動停止 → せーの！</div>
            <div class="row"><button class="small" data-act="tStopNow">今すぐ止めてせーの</button></div>`}
     </div>`;
   }
@@ -189,7 +211,8 @@ function vPlay() {
   if (ph === 'input') {
     return `<div class="screen">${header()}
       <div class="center"><div style="font-size:26px;font-weight:900">${esc(pname(qs.judging))} さんの回答</div><div class="sub">残り <b id="itimer" style="color:var(--mid);font-size:20px">20</b> 秒（ひらがなでOK・多少の誤字OK）</div></div>
-      <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" autofocus></label>
+      ${useVoice() ? vMic() : ''}
+      <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" ${useVoice() ? '' : 'autofocus'}></label>
       <label class="field">アーティスト（分かれば・アーティストだけ正解は1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
       <button class="primary big" data-act="submit">回答する</button>
       <button class="small" data-act="cancelInput">キャンセル（回答者を選び直す）</button>
@@ -249,6 +272,13 @@ function vPlay() {
     </div>`;
   }
   return '';
+}
+
+function vMic() {
+  if (ui.voice === 'listening') {
+    return `<button class="mic on" data-act="voiceDone" data-fast>🎤 聞いています…<small id="vtext">「曲名」か「アーティストの曲名」を言ってね（話し終わったらタッチ）</small></button>`;
+  }
+  return `<button class="mic" data-act="voiceStart">🎤 タッチして声で答える${ui.voice === 'retry' ? '<small>聞き取れませんでした。もう一度どうぞ</small>' : '<small>キーボードでも入力できます</small>'}</button>`;
 }
 
 function ptsText(level) {
@@ -323,6 +353,7 @@ function tick() {
       if (lv !== qs.level) {
         qs.level = lv;
         A.beep(660, 80);
+        announceHint(qs, lv);
         const h = document.getElementById('hints');
         if (h) h.innerHTML = hintsHtml(lv);
         const p = document.getElementById('pts');
@@ -337,6 +368,23 @@ function tick() {
     if (el) el.textContent = left;
     if (left <= 0) act.submit();
   }
+}
+
+/** ヒントを読み上げる。読み上げ中は曲を止めて、読み終わったら続きから */
+async function announceHint(qs, lv) {
+  if (!useSpeak() || !lv) return;
+  const s = curSong();
+  const yomi0 = [...(s.artistYomi || s.artist)][0];
+  const text = [
+    `ヒント。${Math.floor(s.year / 10) * 10}年代、${s.genre}`,
+    `ヒント。アーティストは、${yomi0}、から。曲名は、${[...s.title.replace(/\s/g, '')].length}文字`,
+    `4択。${(qs.choices || []).map((c, i) => `${'ABCD'[i]}、${c}`).join('。')}`,
+  ][lv - 1];
+  A.pause();
+  qs.speaking = true;
+  await say(text);
+  qs.speaking = false;
+  if (st.qs === qs && qs.phase === 'playing') A.play().catch(() => { qs.error = true; render(); });
 }
 
 function onAudioEnded() {
@@ -372,6 +420,7 @@ function newQ() {
   st.qs = { phase: 'ready', pos: 0, level: 0, locked: [], answers: [], winners: [], judging: null, round: 1, ended: false, artistFound: false, error: false,
     choices: G.makeChoices(db, s, G.makeRng(st.seed + st.q * 7919)) };
   A.load(s.preview);
+  setNowPlaying(false);
   const nxt = st.questions[st.q + 1];
   if (nxt) A.preload(G.byId(db, nxt.songId).preview);
   save();
@@ -443,6 +492,8 @@ const act = {
   setYearMin: (d) => { syncNames(); const c = st.config; c.yearMin = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMax = 0; render(); },
   setYearMax: (d) => { syncNames(); const c = st.config; c.yearMax = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMin = 0; render(); },
   setPenalty: (d) => { syncNames(); st.config.wrongPenalty = d.v === '1'; render(); },
+  setSpeak: (d) => { syncNames(); st.config.speak = d.v === '1'; if (st.config.speak) { V.unlockSpeech(); V.speak('読み上げをオンにしました'); } render(); },
+  setVoice: (d) => { syncNames(); st.config.voice = d.v === '1'; render(); },
   addPlayer: () => { syncNames(); const ps = st.config.players; ps.push({ id: 'p' + Date.now().toString(36), name: '' }); render(); },
   delPlayer: () => { syncNames(); st.config.players.pop(); render(); },
   resume: () => {
@@ -499,6 +550,7 @@ const act = {
     if (qs.phase !== 'ready') return; // 連打対策
     const primed = A.prime(curSong().preview); // タップ内で再生許可を取る（play() は同期的に呼ばれる）
     A.keepAwake();
+    V.unlockSpeech();
     qs.phase = 'countdown';
     qs.error = false;
     render();
@@ -510,8 +562,11 @@ const act = {
     try { await A.play(0); } catch { qs.error = true; render(); }
   },
   stop: () => {
-    A.pause();
     const qs = st.qs;
+    if (qs.phase !== 'playing') return; // 連打・ボタンとリモコンの二重押し対策
+    A.pause();
+    V.hush();
+    try { navigator.vibrate?.(60); } catch {}
     qs.pos = A.currentTime();
     qs.phase = 'who';
     A.beep(1000, 200);
@@ -522,29 +577,27 @@ const act = {
     st.qs.judging = d.v;
     st.qs.phase = 'input';
     ui.inputDeadline = Date.now() + 20000;
+    ui.voice = 'idle';
     save();
+    // タップの中でマイクを開始する（ブラウザの許可の都合）
+    if (useVoice()) startVoice();
     render();
   },
-  cancelInput: () => { st.qs.phase = 'who'; render(); },
+  voiceStart: () => { if (st.qs.phase === 'input') { startVoice(); render(); } },
+  voiceDone: () => V.finishListening(),
+  cancelInput: () => { V.cancelListening(); ui.voice = 'idle'; st.qs.phase = 'who'; render(); },
   backWho: () => { st.qs.phase = 'who'; render(); },
   submit: () => {
     const qs = st.qs;
     if (qs.phase !== 'input') return;
+    // 聞き取り中に時間切れ → 聞き取りを確定させて、その結果で判定（onEnd から submitAnswer）
+    if (V.isListening()) { V.finishListening(); return; }
     const title = document.getElementById('inTitle')?.value.trim() || '';
     const artist = document.getElementById('inArtist')?.value.trim() || '';
-    const r = judge(curSong(), { title, artist });
-    let kind = r.result;
-    if (kind === 'artist' && qs.artistFound) kind = 'wrong'; // アーティスト点は1問1回まで
-    const a = { pid: qs.judging, title, artist };
-    scoreAnswer(a, kind);
-    qs.answers.push(a);
-    recomputeQ();
-    qs.phase = 'judged';
-    A.chime(kind === 'correct');
-    save();
-    render();
+    submitAnswer(judge(curSong(), { title, artist }).result, { title, artist });
   },
   override: (d) => {
+    V.hush();
     const qs = st.qs;
     const a = qs.answers[qs.answers.length - 1];
     if (a.evId) removeEvent(a.evId);
@@ -558,6 +611,7 @@ const act = {
   giveup: () => doReveal(),
   next: () => {
     A.stop();
+    V.hush();
     st.q++;
     if (st.q >= st.questions.length) { st.screen = 'result'; save(); S.clearState(); render(); return; }
     newQ();
@@ -565,6 +619,8 @@ const act = {
   skip: () => {
     ui.menu = false;
     A.stop();
+    V.hush();
+    V.cancelListening();
     st.events = st.events.filter((e) => e.q !== st.q);
     S.addRecord('skipped', curQ().songId);
     // 出題リストから外して同じ番号で次の曲へ
@@ -580,6 +636,9 @@ const act = {
     qs.round++;
     qs.phase = 'playing';
     render();
+    const h = G.hintTexts(curSong(), Math.min(qs.round - 1, 3), qs.choices).pop();
+    if (h) await say('ヒント。' + h.replace(/\n/g, '。').replace(/ \/ /g, '、'));
+    if (st.qs !== qs || qs.phase !== 'playing') return;
     try { await A.play(qs.pos); } catch { qs.error = true; render(); }
   },
   tConfirm: () => {
@@ -617,7 +676,7 @@ const act = {
   },
   updateApp: async () => {
     toast('最新版を取得中…');
-    const files = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/game.js', 'js/match.js', 'js/audio.js', 'js/store.js', 'data/songs.json', 'manifest.webmanifest'];
+    const files = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/game.js', 'js/match.js', 'js/audio.js', 'js/store.js', 'js/voice.js', 'data/songs.json', 'manifest.webmanifest'];
     try {
       await Promise.all(files.map((f) => fetch(f, { cache: 'reload' })));
       location.reload();
@@ -628,6 +687,8 @@ const act = {
   quit: () => {
     if (!confirm('ゲームをやめてトップに戻りますか？（途中経過は消えます）')) return;
     A.stop();
+    V.hush();
+    V.cancelListening();
     ui.menu = false;
     S.clearState();
     st = freshState(st.config);
@@ -641,11 +702,63 @@ const resumeSetup = act.resume;
 act.resume = async () => {
   if (st.screen !== 'play') return resumeSetup();
   const qs = st.qs;
+  V.hush();
   qs.phase = 'playing';
   qs.judging = null;
   render();
   try { await A.play(qs.pos); } catch { qs.error = true; render(); }
 };
+
+// ---------------- 回答の確定（キーボード・音声 共通） ----------------
+function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
+  const qs = st.qs;
+  if (qs.phase !== 'input') return;
+  V.cancelListening();
+  ui.voice = 'idle';
+  let kind = result;
+  if (kind === 'artist' && qs.artistFound) kind = 'wrong'; // アーティスト点は1問1回まで
+  const a = { pid: qs.judging, title, artist, voice };
+  scoreAnswer(a, kind);
+  qs.answers.push(a);
+  recomputeQ();
+  qs.phase = 'judged';
+  A.chime(kind === 'correct');
+  save();
+  render();
+  const s = curSong();
+  const heard = voice && title ? `${title}。` : '';
+  const pts = a.delta > 0 ? `${a.delta}点。` : a.delta < 0 ? `マイナス${-a.delta}点。` : '';
+  const msg = {
+    correct: `${heard}正解！${pname(a.pid)}さん、${pts}`,
+    artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
+    wrong: `${heard}不正解。${pts}`,
+  }[kind];
+  setTimeout(() => { if (st.qs === qs && qs.phase === 'judged') say(msg); }, 600); // チャイムの後に
+}
+
+function startVoice() {
+  const qs = st.qs;
+  ui.voice = 'listening';
+  ui.inputDeadline = Math.max(ui.inputDeadline, Date.now() + 12000); // 話す時間を確保
+  V.hush();
+  const ok = V.listen({
+    onInterim: (t) => { const el = document.getElementById('vtext'); if (el) el.textContent = `「${t}」`; },
+    onEnd: (alts, err) => {
+      if (st.qs !== qs || qs.phase !== 'input') return;
+      if (!alts.length) {
+        ui.voice = err === 'not-allowed' || err === 'service-not-allowed' ? 'idle' : 'retry';
+        if (ui.voice === 'idle') toast('マイクが許可されていません（キーボードで入力してください）');
+        // 時間切れで止めた時はキーボード欄の内容で判定
+        if (Date.now() >= ui.inputDeadline) { act.submit(); return; }
+        render();
+        return;
+      }
+      const r = judgeSpoken(curSong(), alts);
+      submitAnswer(r.result, { title: r.heard, voice: true });
+    },
+  });
+  if (!ok) ui.voice = 'idle';
+}
 
 function doReveal() {
   const qs = st.qs;
@@ -656,8 +769,59 @@ function doReveal() {
   if (!qs.winners.length) S.addRecord('unknown', curQ().songId);
   save();
   render();
-  // 正解発表は曲の続き（終わっていればサビ頭から）を流す
-  A.play(qs.ended ? 0 : qs.pos).catch(() => {});
+  setNowPlaying(true);
+  // 正解を読み上げてから、曲の続き（終わっていればサビ頭から）を流す
+  const s = curSong();
+  const who = qs.winners.length ? qs.winners.map((w) => `${pname(w.pid)}さん、${w.delta}点`).join('、') : '正解者なし';
+  V.cancelListening();
+  say(`正解は、${sayArtist(s)}の、${sayTitle(s)}。${who}`).then(() => {
+    if (st.qs === qs && qs.phase === 'reveal') A.play(qs.ended ? 0 : qs.pos).catch(() => {});
+  });
+}
+
+// ---------------- 車のハンドル・イヤホンのボタン（Media Session） ----------------
+// ⏯（再生/一時停止）: スタート・ストップ・続きから再生 / ⏭（次の曲）: 正解発表・次の問題へ
+function remote(cmd) {
+  if (st?.screen !== 'play' || ui.menu) return;
+  const qs = st.qs;
+  const ph = qs.phase;
+  const last = qs.answers[qs.answers.length - 1];
+  if (cmd === 'toggle') {
+    if (ph === 'ready') act.startQ();
+    else if (ph === 'playing') (isBuzz() ? act.stop() : seno());
+    else if (ph === 'who' && !qs.ended) act.resume();
+    else if (ph === 'judged' && last?.result === 'correct') doReveal();
+    else if (ph === 'judged' && !qs.ended && !st.config.players.every((p) => qs.locked.includes(p.id))) act.resume();
+    else if (ph === 'reveal') (A.isPlaying() ? A.pause() : A.play().catch(() => {}));
+  } else if (cmd === 'next') {
+    if (ph === 'reveal') act.next();
+    else if (['playing', 'who', 'judged', 'tjudge'].includes(ph)) doReveal();
+  }
+}
+
+function setNowPlaying(reveal = false) {
+  const ms = navigator.mediaSession;
+  if (!ms || !window.MediaMetadata || st?.screen !== 'play') return;
+  const s = curSong();
+  // 出題中は曲名が車の画面に出ないよう伏せる
+  try {
+    ms.metadata = reveal
+      ? new MediaMetadata({ title: s.title, artist: s.artist, album: `第${st.q + 1}問の正解`, artwork: s.artwork ? [{ src: s.artwork, sizes: '100x100' }] : [] })
+      : new MediaMetadata({ title: `第${st.q + 1}問`, artist: 'ドライブ曲当てクイズ', album: '？？？' });
+  } catch {}
+}
+
+function setupMediaSession() {
+  const ms = navigator.mediaSession;
+  if (!ms) return;
+  const h = (action, fn) => { try { ms.setActionHandler(action, fn); } catch {} };
+  h('play', () => remote('toggle'));
+  h('pause', () => remote('toggle'));
+  h('stop', () => remote('toggle'));
+  h('nexttrack', () => remote('next'));
+  h('previoustrack', () => {});
+  h('seekbackward', null);
+  h('seekforward', null);
 }
 
 function syncNames() {
@@ -668,9 +832,20 @@ function syncNames() {
 }
 
 // ---------------- イベント ----------------
-$app.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-act]');
+// 押した瞬間に反応させるボタン（ストップ等）。指が少しずれても取りこぼさない
+$app.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-fast]');
   if (!b || b.disabled) return;
+  e.preventDefault();
+  ui.fastAt = Date.now();
+  const fn = act[b.dataset.act];
+  if (fn) fn(b.dataset, b);
+});
+$app.addEventListener('click', (e) => {
+  // 直前の即時反応ボタンの「離した時のクリック」が次の画面のボタンに当たらないように
+  if (Date.now() - ui.fastAt < 700) { e.preventDefault(); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || b.hasAttribute('data-fast')) return;
   // シート内の余白タップでメニューが閉じないように
   if (b.classList.contains('overlay') && e.target.closest('[data-stop]')) return;
   const fn = act[b.dataset.act];

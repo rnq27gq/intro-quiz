@@ -53,7 +53,7 @@ function expand(cands) {
 /**
  * @param partial true なら前方一致も許す（アーティストの「よねづ」「ばっく」等）
  */
-export function isMatch(input, candidates, partial = false) {
+export function isMatch(input, candidates, partial = false, slack = 4) {
   const n = normalize(input);
   if (!n) return false;
   for (const c of expand(candidates)) {
@@ -61,7 +61,7 @@ export function isMatch(input, candidates, partial = false) {
     if (!nc) continue;
     if (n === nc) return true;
     // 「レモンです」のように正解を含む入力（羅列による総当たりは長さで防ぐ）
-    if (nc.length >= 2 && n.includes(nc) && n.length <= nc.length + 4) return true;
+    if (nc.length >= 2 && n.includes(nc) && n.length <= nc.length + slack) return true;
     if (levenshtein(n, nc) <= allowedErrors(nc.length)) return true;
     if (partial && n.length >= Math.max(3, Math.ceil(nc.length * 0.4)) && nc.startsWith(n)) return true;
   }
@@ -83,4 +83,35 @@ export function judge(song, { title = '', artist = '' } = {}) {
   const titleOk = isMatch(title, titleCandidates(song));
   const artistOk = isMatch(artist, artistCandidates(song), true);
   return { titleOk, artistOk, result: titleOk ? 'correct' : artistOk ? 'artist' : 'wrong' };
+}
+
+/**
+ * 音声認識の結果（候補の文字列いくつか）で判定する。
+ * 「米津玄師のレモン」「えーっとレモンかな」のように、アーティスト名や前後の言葉が付いても拾う。
+ * @param alts 認識候補（確からしい順）
+ * @returns {{titleOk:boolean, artistOk:boolean, result:'correct'|'artist'|'wrong', heard:string}}
+ */
+export function judgeSpoken(song, alts = []) {
+  const titles = titleCandidates(song);
+  const artists = expand(artistCandidates(song)).map(normalize).filter((a) => a.length >= 2);
+  let artistOk = false;
+  let artistHeard = '';
+  for (const raw of alts) {
+    const n = normalize(raw);
+    if (!n) continue;
+    // アーティスト名が含まれていれば取り除いて、残りを曲名として判定
+    let rest = n;
+    const a = artists.find((x) => n.includes(x));
+    if (a) {
+      artistOk = true;
+      artistHeard ||= raw;
+      rest = n.replace(a, '').replace(/^ノ|ノ$/g, '');
+    }
+    if (isMatch(rest, titles, false, 8) || isMatch(n, titles, false, 8)) {
+      return { titleOk: true, artistOk, result: 'correct', heard: raw };
+    }
+    if (!a && isMatch(n, artistCandidates(song), true)) { artistOk = true; artistHeard ||= raw; }
+  }
+  const heard = artistHeard || alts.find((x) => x && x.trim()) || '';
+  return { titleOk: false, artistOk, result: artistOk ? 'artist' : 'wrong', heard };
 }
