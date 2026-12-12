@@ -1,17 +1,58 @@
-// 音声再生（<audio>1つを使い回し）・次曲プリロード・効果音・Wake Lock
+// 音声再生（<audio>1つを使い回し）・曲の丸ごと先読み・効果音・Wake Lock
+//
+// 途切れ対策: 試聴（約30秒・1MB前後）は再生前にメモリへ丸ごとダウンロードし、Blob URL で再生する。
+// 再生中は通信しないので、電波が弱い所でも音が途切れにくい。次の曲の先読みは今の曲を読み終えてから1曲ずつ行う。
+// 丸ごと取れない時（通信エラー・CORS 不可など）はこれまで通りストリーミング再生にする。
 
 const audio = new Audio();
 audio.preload = 'auto';
-let preloader = null;
+let curKey = null; // 今セットしている曲（元の URL）
 let ctx = null;
 let wakeLock = null;
+let sfxOn = true;
+
+const full = new Map(); // url -> Promise<string|null>（Blob URL）
+const ready = new Map(); // url -> Blob URL（読み終えたもの）
+const MAX_CACHE = 4;
+
+/** 曲を丸ごとダウンロード（同じ URL は1回だけ）。成功すると Blob URL、失敗すると null */
+export function fetchFull(url) {
+  if (!url) return Promise.resolve(null);
+  if (!full.has(url)) {
+    const p = fetch(url, { mode: 'cors' })
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((b) => {
+        if (!b || !b.size) return null;
+        const u = URL.createObjectURL(b);
+        ready.set(url, u);
+        return u;
+      })
+      .catch(() => null);
+    full.set(url, p);
+    // 古いものから捨てる（今セット中の曲は残す）
+    for (const k of full.keys()) {
+      if (full.size <= MAX_CACHE) break;
+      if (k === curKey || k === url) continue;
+      const b = ready.get(k);
+      if (b) URL.revokeObjectURL(b);
+      ready.delete(k);
+      full.delete(k);
+    }
+  }
+  return full.get(url);
+}
+
+/** 丸ごと読み込み済みか */
+export const isFull = (url) => ready.has(url);
 
 /** ユーザー操作（タップ）の中で呼ぶ: 曲をセットし、無音で一瞬再生して再生許可を得る */
 export async function prime(url) {
-  try {
-    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-  } catch {}
+  if (sfxOn) {
+    try {
+      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch {}
+  }
   load(url);
   audio.muted = true;
   try { await audio.play(); } catch {}
@@ -20,18 +61,21 @@ export async function prime(url) {
   audio.muted = false;
 }
 
+/** 曲をセット。丸ごと読み込み済みならメモリから、まだなら URL から */
 export function load(url) {
-  if (audio.src !== url) {
-    audio.src = url;
-    audio.load();
-  }
+  const src = ready.get(url) || url;
+  if (curKey === url && audio.src === src) return;
+  curKey = url;
+  audio.src = src;
+  audio.load();
 }
 
-export function preload(url) {
-  if (!url) return;
-  preloader = new Audio();
-  preloader.preload = 'auto';
-  preloader.src = url;
+/** ストリーミングでセットした後に丸ごと読み終えたら、再生前に限りメモリ版へ差し替える */
+export function upgrade(url) {
+  if (curKey !== url || !ready.has(url) || audio.src === ready.get(url)) return;
+  if (!audio.paused || audio.currentTime > 0.05) return;
+  audio.src = ready.get(url);
+  audio.load();
 }
 
 export async function play(fromSec) {
@@ -49,10 +93,18 @@ export function onEnded(fn) { audio.onended = fn; }
 export function onError(fn) { audio.onerror = fn; }
 export function setVolume(v) { audio.volume = v; }
 
+/** 効果音（Web Audio）を使うか。オフなら AudioContext を作らない・止める */
+export function setSfx(on) {
+  sfxOn = on;
+  if (!on && ctx) { try { ctx.close(); } catch {} ctx = null; }
+}
+
 /** ピッ音（カウントダウン用） */
 export function beep(freq = 880, ms = 120) {
+  if (!sfxOn) return;
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.frequency.value = freq;
