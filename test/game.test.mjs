@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, isMatch, judge } from '../js/match.js';
-import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices } from '../js/game.js';
+import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts } from '../js/game.js';
 
 // ---- 判定 ----
 const lemon = { title: 'Lemon', titleYomi: 'レモン', titleAliases: [], artist: '米津玄師', artistYomi: 'ヨネヅケンシ', artistAliases: ['米津'] };
@@ -197,4 +197,11 @@ test('ゲーム途中の除外: まだ出ていない問題だけ差し替え', 
   assert.deepEqual(questions.slice(0, from), q.slice(0, from)); // 出題済みはそのまま
   assert.ok(questions.slice(from).every((x) => !exA.has(artistOf(realDb, x))));
   assert.equal(new Set(questions.map((x) => x.songId)).size, 30); // 重複なし
+});
+
+test('ヒント2はアーティスト頭文字だけ（曲名の文字数は出さない）', () => {
+  const h = hintTexts(lemon, 2, null);
+  assert.equal(h.length, 2);
+  assert.equal(h[1], 'アーティスト頭文字「米」');
+  assert.ok(!h.join('').includes('文字数') && !/\d+文字/.test(h.join('')));
 });

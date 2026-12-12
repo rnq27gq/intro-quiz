@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261212d';
-import * as G from './game.js?v=20261212d';
-import { judge, judgeSpoken } from './match.js?v=20261212d';
-import * as S from './store.js?v=20261212d';
-import * as V from './voice.js?v=20261212d';
+import * as A from './audio.js?v=20261212e';
+import * as G from './game.js?v=20261212e';
+import { judge, judgeSpoken } from './match.js?v=20261212e';
+import * as S from './store.js?v=20261212e';
+import * as V from './voice.js?v=20261212e';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -110,7 +110,7 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">${yearLabel(c)}：${db.songs.filter((s) => s.pool && G.yearOk(s, c.yearMin, c.yearMax)).length}曲が対象</p></div>` : ''}
     ${vArtistLimit()}
     <div class="card"><h2>ヒント・効果音</h2>
-      <div class="sub" style="margin:0 0 4px">ヒント（8秒: 年代・ジャンル / 15秒: 頭文字・文字数 / 22秒: 4択）</div>
+      <div class="sub" style="margin:0 0 4px">ヒント（8秒: 年代・ジャンル / 15秒: アーティスト頭文字 / 22秒: 4択）</div>
       ${segBtns('setHints', c.hints !== false ? 1 : 0, [[1, 'あり'], [0, 'なし（点数は時間で下がる）']])}
       <div class="sub" style="margin:8px 0 4px">効果音（カウントダウン・正解・マイクがオンになった合図）</div>
       ${segBtns('setSfx', c.sfx !== false ? 1 : 0, [[1, 'あり'], [0, 'なし']])}
@@ -416,7 +416,7 @@ async function announceHint(qs, lv) {
   const yomi0 = [...(s.artistYomi || s.artist)][0];
   const text = [
     `ヒント。${Math.floor(s.year / 10) * 10}年代、${s.genre}`,
-    `ヒント。アーティストは、${yomi0}、から。曲名は、${[...s.title.replace(/\s/g, '')].length}文字`,
+    `ヒント。アーティストは、${yomi0}、から`,
     `4択。${(qs.choices || []).map((c, i) => `${'ABCD'[i]}、${c}`).join('。')}`,
   ][lv - 1];
   A.pause();

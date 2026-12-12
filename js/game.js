@@ -1,6 +1,6 @@
 // 出題リスト生成・ヒント・4択・得点計算（純関数。rng を注入してテスト可能に）
 
-export const HINT_TIMES = [8, 15, 22]; // 秒: 年代ジャンル / 頭文字+文字数 / 4択
+export const HINT_TIMES = [8, 15, 22]; // 秒: 年代ジャンル / アーティスト頭文字 / 4択
 export const LEVEL_POINTS = [3, 2, 1, 1];
 export const PREVIEW_SEC = 30;
 export const DOUBLE_LAST = 5;
@@ -194,7 +194,8 @@ export function hintLevel(elapsed) {
 export function hintTexts(song, level, choices) {
   const out = [];
   if (level >= 1) out.push(`${Math.floor(song.year / 10) * 10}年代 / ${song.genre}`);
-  if (level >= 2) out.push(`アーティスト頭文字「${[...song.artist][0]}」 / 曲名 ${[...song.title.replace(/\s/g, '')].length}文字`);
+  // 曲名の文字数は出さない（4択と合わせると答えが分かってしまうため）
+  if (level >= 2) out.push(`アーティスト頭文字「${[...song.artist][0]}」`);
   if (level >= 3 && choices) out.push(choices.map((c, i) => `${'ABCD'[i]}. ${c}`).join('\n'));
   return out;
 }
