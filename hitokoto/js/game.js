@@ -45,10 +45,26 @@ export function buildDeck(words, { cards, exclude = new Set(), rng }) {
   return { cards: deck, pool: all.slice(cards * WORDS_PER_CARD) };
 }
 
-/** 回答者以外を、回答者の次の席から順に（スマホを回す順） */
-export function giversFor(players, guesserIdx) {
+/** 回答者以外を、回答者の次の席から順に（スマホを回す順）。運転手がいれば一番最後 */
+export function giversFor(players, guesserIdx, driverId = '') {
   const n = players.length;
-  return Array.from({ length: n - 1 }, (_, i) => players[(guesserIdx + 1 + i) % n].id);
+  const ids = Array.from({ length: n - 1 }, (_, i) => players[(guesserIdx + 1 + i) % n].id);
+  if (!driverId || !ids.includes(driverId)) return ids;
+  return [...ids.filter((id) => id !== driverId), driverId];
+}
+
+/**
+ * 運転手の代わりにスマホを操作する人（運転手がいない、またはこの問題に関係しなければ ''）
+ * - 運転手がヒントを出す番: 助手席の人。助手席の人が回答者なら、運転手の直前にヒントを書いた人（スマホを持っている人）
+ * - 運転手が回答者の番: 助手席の人
+ */
+export function helperFor(config, guesserId, givers) {
+  const { driver, navi } = config;
+  if (!driver) return '';
+  if (driver === guesserId) return navi || givers[0] || '';
+  if (!givers.includes(driver)) return '';
+  if (navi && navi !== guesserId && navi !== driver) return navi;
+  return givers[givers.length - 2] || '';
 }
 
 /** 1人あたりのヒント数（3人のときは2つずつ書かないとヒントが少なすぎる） */

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalize, parseWord, invalidReason, checkClues, judgeGuess, sameReason, romaji } from '../js/match.js';
-import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD, clueSpeech } from '../js/game.js';
+import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD, clueSpeech, helperFor } from '../js/game.js';
 
 const db = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
 const W = (raw) => parseWord(raw);
@@ -175,4 +175,24 @@ test('読み上げる文: 人数・順番・消えた数。お題は含まない
   ]);
   assert.deepEqual(clueSpeech('あお', ['赤い'], 0).map((p) => p.text), ['あおさんへのヒントは、1つです', '赤い']);
   assert.deepEqual(clueSpeech('あお', [], 4), [{ text: 'あおさん、ヒントは全部消えてしまいました', idx: -1 }]);
+});
+
+test('運転手モード: 運転手は最後にヒント、助手席が代わりに入力・回答', () => {
+  const ps = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id }));
+  const cfg = { driver: 'b', navi: 'c' };
+  // 回答者 a → b(運転手) は最後
+  const g0 = giversFor(ps, 0, 'b');
+  assert.deepEqual(g0, ['c', 'd', 'e', 'b']);
+  assert.equal(helperFor(cfg, 'a', g0), 'c', '助手席が代わりに入力');
+  // 回答者が助手席 c → 運転手の直前の人（スマホを持っている人）が代わりに入力
+  const g2 = giversFor(ps, 2, 'b');
+  assert.deepEqual(g2, ['d', 'e', 'a', 'b']);
+  assert.equal(helperFor(cfg, 'c', g2), 'a');
+  // 回答者が運転手 → 助手席がスマホを持つ。ヒントの順番はそのまま
+  const g1 = giversFor(ps, 1, 'b');
+  assert.deepEqual(g1, ['c', 'd', 'e', 'a']);
+  assert.equal(helperFor(cfg, 'b', g1), 'c');
+  // 運転手なし
+  assert.deepEqual(giversFor(ps, 0, ''), ['b', 'c', 'd', 'e']);
+  assert.equal(helperFor({ driver: '' }, 'a', g0), '');
 });

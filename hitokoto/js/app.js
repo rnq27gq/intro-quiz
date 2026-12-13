@@ -1,8 +1,8 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213d';
-import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213d';
-import * as S from './store.js?v=20261213d';
-import * as V from './voice.js?v=20261213d';
+import * as G from './game.js?v=20261213e';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213e';
+import * as S from './store.js?v=20261213e';
+import * as V from './voice.js?v=20261213e';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -19,6 +19,10 @@ const cur = () => st.game.cur;
 const guesser = () => players()[game().turn % players().length];
 const word = () => parseWord(cur().word);
 const LEVELS = { easy: 'かんたん', normal: 'ふつう', mix: 'ミックス' };
+// 運転手モード: 運転手はスマホを見ない。助手席（など）が代わりに操作する
+const driverId = () => st.config.driver || '';
+const isDriver = (id) => !!id && id === driverId();
+const helper = () => G.helperFor(st.config, guesser().id, cur().givers);
 
 function toast(msg) {
   document.querySelector('.toast')?.remove();
@@ -76,6 +80,7 @@ function vSetup() {
       <div class="grid2">${c.players.map((p, i) => `<input type="text" data-name="${i}" value="${esc(p.name)}" placeholder="プレイヤー${i + 1}" maxlength="8">`).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 3 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
+    ${vDriver()}
     <div class="card"><h2>カードの枚数</h2>${segBtns('setCards', c.cards, [[8, '8枚'], [13, '13枚'], [20, '20枚']])}
       <p class="sub" style="margin:6px 0 0">標準は13枚（5人で約20〜30分が目安）</p></div>
     <div class="card"><h2>お題の難しさ</h2>${segBtns('setLevel', c.level, Object.entries(LEVELS))}
@@ -97,6 +102,21 @@ function vSetup() {
   </div>`;
 }
 
+/** 運転手・助手席の設定 */
+function vDriver() {
+  const c = st.config;
+  const nm = (p, i) => esc(p.name || `プレイヤー${i + 1}`);
+  const others = c.players.map((p, i) => [p.id, nm(p, i)]).filter(([id]) => id !== c.driver);
+  return `<div class="card"><h2>🚗 運転手（車で遊ぶとき）</h2>
+    ${segBtns('setDriver', c.driver || '', [['', 'なし'], ...c.players.map((p, i) => [p.id, nm(p, i)])])}
+    ${c.driver ? `<div class="sub" style="margin:8px 0 4px">助手席（運転手の代わりにスマホを操作）</div>${segBtns('setNavi', c.navi || '', others)}
+      <p class="sub" style="margin:6px 0 0">運転手はスマホを見ません。<br>
+      ・ヒントを出す番: 運転手は<b>一番最後</b>。助手席の人がお題を小声で伝え、運転手が言ったヒントを代わりに入力（助手席の人が回答者の時は、直前にヒントを書いた人）<br>
+      ・回答する番: ヒントを自動で読み上げ、運転手が<b>口で答えた</b>ものを助手席の人が入力<br>
+      ・正解発表も読み上げます</p>` : '<p class="sub" style="margin:6px 0 0">運転する人を選ぶと、その人はスマホを見ずに遊べるルールになります</p>'}
+  </div>`;
+}
+
 function vRules() {
   return `<div class="overlay" data-act="closeRules"><div class="sheet" data-stop>
     <h2 style="color:var(--text);font-size:18px">遊び方</h2>
@@ -112,6 +132,10 @@ function vRules() {
       <tr><td>✕ 不正解</td><td>そのカード＋山札の次の1枚も捨てる（最後のカードなら成功 −1）</td></tr>
     </table>
     <p class="sub">山札がなくなったら終了。成功の枚数がチームの得点です。</p>
+    <h2 style="color:var(--text);font-size:16px;margin-top:6px">🚗 運転手がいる時</h2>
+    <ul class="rules"><li>運転手はスマホを見ない・さわらない</li>
+      <li>ヒントを出す番は<b>一番最後</b>。助手席の人がお題を小声で伝え、運転手が言ったヒントを代わりに入力。<b>その間、回答者は耳をふさぐ</b>（イヤホンで音楽など）</li>
+      <li>回答する番は、ヒントを読み上げ → 運転手は<b>口で答える</b> → 助手席の人が入力</li></ul>
     <h2 style="color:var(--text);font-size:16px;margin-top:6px">ヒントのルール</h2>
     ${vClueRules(true)}
     <p class="sub">ヒントを書く人どうしの相談・ジェスチャー・表情でのヒントは禁止。回答者が答えるまでお題を口に出さない。</p>
@@ -147,13 +171,27 @@ function vPlay() {
     case 'pick':
       return `<div class="screen">${head}
         <div class="card center"><div class="sub">回答者</div><div class="who">${gname} さん</div></div>
-        <p class="center lead">${gname}さん、番号を1つ選んでください<br><span class="sub">（お題は表示されません）</span></p>
+        <p class="center lead">${isDriver(guesser().id) ? `🚗 運転手の${gname}さんが番号を<b>口で</b>言って、${esc(pname(helper()))}さんがタップ` : `${gname}さん、番号を1つ選んでください`}<br><span class="sub">（お題は表示されません）</span></p>
         <div class="nums">${[1, 2, 3, 4, 5].map((n) => `<button class="big" data-act="pickNum" data-v="${n - 1}">${n}</button>`).join('')}</div>
         <div class="grow"></div>
         <p class="sub center">次は ${esc(pname(c.givers[0]))} さんにスマホを渡します</p>
       </div>`;
     case 'handoff': {
-      const by = pname(c.givers[c.gi]);
+      const byId = c.givers[c.gi];
+      const by = pname(byId);
+      if (isDriver(byId)) {
+        const h = esc(pname(helper()));
+        return `<div class="screen cover">${head}
+        <div class="grow"></div>
+        <div class="pass">📱 → <b>${h}</b> さん<br><span class="sub">🚗 ${esc(by)}さん（運転手）の代わり</span></div>
+        <p class="center lead"><b>${h}</b> さんがスマホを持って、運転手の${esc(by)}さんのヒントを入力します</p>
+        <p class="center warn" style="margin:0">🙉 ${gname}さん（回答者）は耳をふさいで！<br><span class="sub">イヤホンで音楽を聞くなど。お題もヒントも小声で</span></p>
+        <p class="center sub">ヒント ${c.gi + 1} / ${c.givers.length} 人目（最後）</p>
+        <div class="grow"></div>
+        <button class="primary huge" data-act="showWord">${h}です<small>タップしてお題を見る</small></button>
+        ${c.gi > 0 ? `<button class="small ghost" data-act="backGiver">← ${esc(pname(c.givers[c.gi - 1]))}さんの入力をやり直す</button>` : ''}
+      </div>`;
+      }
       return `<div class="screen cover">${head}
         <div class="grow"></div>
         <div class="pass">📱 → <b>${esc(by)}</b> さん</div>
@@ -172,7 +210,8 @@ function vPlay() {
       return `<div class="screen">${head}
         <div class="card center"><div class="sub">お題（${gname}さんに当ててもらう）</div>
           <div class="word">${esc(w.text)}</div>${w.yomi !== w.text ? `<div class="sub">${esc(w.yomi)}</div>` : ''}</div>
-        <label class="field">${esc(by)}さんのヒント（1単語だけ${k > 1 ? `・${k}つ` : ''}）
+        ${isDriver(c.givers[c.gi]) ? `<div class="card mini drv">🚗 ${esc(pname(helper()))}さんが入力: お題を<b>小声で</b>${esc(by)}さんに伝え、${esc(by)}さんが言ったヒントを入力。${gname}さんに聞こえないように</div>` : ''}
+        <label class="field">${isDriver(c.givers[c.gi]) ? `🚗 ${esc(by)}さん（運転手）のヒント` : `${esc(by)}さんのヒント`}（1単語だけ${k > 1 ? `・${k}つ` : ''}）
           ${Array.from({ length: k }, (_, i) => `<input type="text" data-clue="${i}" value="${esc(prev[i] || '')}" maxlength="20" autocomplete="off" enterkeyhint="done" ${i === 0 ? 'autofocus' : ''}>`).join('')}
         </label>
         <button class="primary big" data-act="submitClue">決定して隠す</button>
@@ -207,6 +246,17 @@ function vPlay() {
       </div>`;
     }
     case 'guessCover':
+      if (isDriver(guesser().id)) {
+        const h = esc(pname(helper()));
+        return `<div class="screen cover">${head}
+        <div class="grow"></div>
+        <div class="pass">📱 → <b>${h}</b> さん<br><span class="sub">🚗 ${gname}さん（運転手）の代わり</span></div>
+        <p class="center lead">助手席の<b>${h}</b>さんがスマホを持ってください<br><span class="sub">${gname}さんは運転に集中。ヒントは読み上げます</span></p>
+        <div class="grow"></div>
+        <button class="primary huge" data-act="showGuess">${h}です<small>タップしてヒントを${useSpeak() ? '読み上げる' : '見る'}</small></button>
+        <button class="small ghost" data-act="backCheck">← ヒントの確認に戻る</button>
+      </div>`;
+      }
       return `<div class="screen cover">${head}
         <div class="grow"></div>
         <div class="pass">📱 → <b>${gname}</b> さん</div>
@@ -218,14 +268,17 @@ function vPlay() {
     case 'guess': {
       const ok = c.checked.filter((x) => x.ok);
       const out = c.checked.length - ok.length;
+      const drv = isDriver(guesser().id);
+      const h = esc(pname(helper()));
       return `<div class="screen">${head}
-        <div class="sub center">${gname}さんへのヒント${out ? `（${out}つ消えました）` : ''}</div>
+        <div class="sub center">${drv ? '🚗 ' : ''}${gname}さんへのヒント${out ? `（${out}つ消えました）` : ''}</div>
+        ${drv ? `<div class="card mini drv">${gname}さんは<b>口で答えて</b>、${h}さんが入力（または「答えを聞いた」）${useSpeak() ? '' : `。<b>${h}さんがヒントを声に出して読んでください</b>`}</div>` : ''}
         ${useSpeak() ? '<button class="speakbtn" data-act="readClues">🔊 ヒントを読み上げる<small>もう一度聞く時もここ</small></button>' : ''}
         <div class="hints">${ok.length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
-        <label class="field">答えは1回だけ（入力するか、声に出して「答えを見る」）
+        <label class="field">${drv ? `${gname}さんが言った答え（1回だけ）` : '答えは1回だけ（入力するか、声に出して「答えを見る」）'}
           <input type="text" id="guess" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="答え"></label>
         <button class="primary big" data-act="submitGuess">回答する</button>
-        <div class="row"><button data-act="sayGuess">🗣 声で答えた → 答えを見る</button><button class="mid" data-act="passGuess">パス</button></div>
+        <div class="row"><button data-act="sayGuess">🗣 ${drv ? '答えを聞いた' : '声で答えた'} → 答えを見る</button><button class="mid" data-act="passGuess">パス</button></div>
         <p class="sub center" style="margin:0">パス: このカードだけ捨てる ／ 不正解: 山札の次の1枚も捨てる</p>
       </div>`;
     }
@@ -299,7 +352,7 @@ function startGame(config) {
 
 function newTurn() {
   const ps = players();
-  st.game.cur = { phase: 'pick', word: null, givers: G.giversFor(ps, st.game.turn % ps.length), gi: 0, clues: [], checked: [], guess: null, result: null };
+  st.game.cur = { phase: 'pick', word: null, givers: G.giversFor(ps, st.game.turn % ps.length, st.config.driver || ''), gi: 0, clues: [], checked: [], guess: null, result: null };
   save();
 }
 
@@ -365,6 +418,26 @@ async function readClues() {
 }
 function stopSpeak() { speakToken++; V.hush(); }
 
+/** 運転手がいる時は正解発表も読み上げる（運転手は画面を見られない） */
+function announce() {
+  if (!driverId() || !useSpeak()) return;
+  const c = cur();
+  const w = word();
+  const head = { ok: '正解！', ng: '残念。', pass: 'パス。' }[c.result];
+  if (!head) return;
+  stopSpeak();
+  V.speak(`${head}お題は、${w.yomi}、でした`, { rate: st.config.rate || 1 });
+}
+
+/** 運転手・助手席の設定を今のメンバーに合わせる（いない人・同じ人なら直す） */
+function fixDriver() {
+  const c = st.config;
+  const ids = c.players.map((p) => p.id);
+  if (!ids.includes(c.driver)) c.driver = '';
+  if (!c.driver) return;
+  if (!ids.includes(c.navi) || c.navi === c.driver) c.navi = ids.find((id) => id !== c.driver);
+}
+
 // ---------------- 操作 ----------------
 const readNames = () => {
   $app.querySelectorAll('input[data-name]').forEach((el) => { st.config.players[+el.dataset.name].name = el.value.trim(); });
@@ -376,7 +449,9 @@ const actions = {
   menu() { ui.menu = true; },
   closeMenu() { ui.menu = false; },
   addPlayer() { readNames(); const ps = st.config.players; ps.push({ id: 'p' + Date.now().toString(36), name: '' }); },
-  delPlayer() { readNames(); st.config.players.pop(); },
+  delPlayer() { readNames(); st.config.players.pop(); fixDriver(); },
+  setDriver(v) { readNames(); st.config.driver = v; fixDriver(); },
+  setNavi(v) { readNames(); st.config.navi = v; },
   setCards(v) { readNames(); st.config.cards = +v; },
   setLevel(v) { readNames(); st.config.level = v; },
   setPer(v) { readNames(); st.config.perGiver = +v; },
@@ -391,6 +466,7 @@ const actions = {
     c.players.forEach((p, i) => { if (!p.name) p.name = `P${i + 1}`; });
     if (new Set(c.players.map((p) => p.name)).size !== c.players.length) { toast('同じ名前の人がいます'); return false; }
     S.saveNames(c.players.map((p) => p.name));
+    fixDriver();
     resumeData = null;
     startGame(structuredClone(c));
   },
@@ -446,7 +522,8 @@ const actions = {
     cur().phase = 'guess';
     save();
     // タップの処理中に読み始める（iPhoneは操作のきっかけが無いと読み上げできない）
-    if (useSpeak() && st.config.speak !== 'button') readClues();
+    // 運転手が回答者の時は画面を見られないので、ボタン設定でも自動で読む
+    if (useSpeak() && (st.config.speak !== 'button' || isDriver(guesser().id))) readClues();
   },
   readClues() { readClues(); return false; },
   submitGuess() {
@@ -458,6 +535,7 @@ const actions = {
     c.result = judgeGuess(g, word()) ? 'ok' : 'ng';
     c.phase = 'reveal';
     save();
+    announce();
   },
   sayGuess() { stopSpeak(); const c = cur(); c.guess = ''; c.result = null; c.phase = 'reveal'; save(); },
   passGuess() {
@@ -468,8 +546,9 @@ const actions = {
     c.result = 'pass';
     c.phase = 'reveal';
     save();
+    announce();
   },
-  judge(v) { cur().result = v; save(); },
+  judge(v) { cur().result = v; save(); announce(); },
   next() { finishTurn(); },
   quit() {
     if (!confirm('ゲームをやめますか？（途中の記録は消えます）')) return false;
