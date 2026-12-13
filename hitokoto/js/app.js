@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213f';
-import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213f';
-import * as S from './store.js?v=20261213f';
-import * as V from './voice.js?v=20261213f';
-import * as K from './kana.js?v=20261213f';
+import * as G from './game.js?v=20261213g';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213g';
+import * as S from './store.js?v=20261213g';
+import * as V from './voice.js?v=20261213g';
+import * as K from './kana.js?v=20261213g';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -19,7 +19,7 @@ const game = () => st.game;
 const cur = () => st.game.cur;
 const guesser = () => players()[game().turn % players().length];
 const word = () => parseWord(cur().word);
-const LEVELS = { easy: 'かんたん', normal: 'ふつう', mix: 'ミックス' };
+const LEVELS = { easy: 'かんたん', normal: 'ふつう', hard: 'むずかしい', mix: 'ミックス' };
 // 運転手モード: 運転手はスマホを見ない。助手席（など）が代わりに操作する
 const driverId = () => st.config.driver || '';
 const isDriver = (id) => !!id && id === driverId();
@@ -71,7 +71,7 @@ function segBtns(act, curV, opts) {
 function vSetup() {
   const c = st.config;
   const used = S.loadUsed().size;
-  const total = db.easy.length + db.normal.length;
+  const total = db.easy.length + db.normal.length + db.hard.length;
   const auto = c.players.length <= 3 ? 2 : 1;
   return `<div class="screen">
     <div class="top"><h1>💬 ひとことヒント</h1><button class="small ghost" data-act="rules">ルール</button></div>
@@ -85,7 +85,7 @@ function vSetup() {
     <div class="card"><h2>カードの枚数</h2>${segBtns('setCards', c.cards, [[8, '8枚'], [13, '13枚'], [20, '20枚']])}
       <p class="sub" style="margin:6px 0 0">標準は13枚（5人で約20〜30分が目安）</p></div>
     <div class="card"><h2>お題の難しさ</h2>${segBtns('setLevel', c.level, Object.entries(LEVELS))}
-      <p class="sub" style="margin:6px 0 0">${c.level === 'easy' ? '食べ物・動物・身の回りの物など（子どもも一緒に）' : c.level === 'normal' ? '行事・場所・気持ち・日本の文化など（少し考える）' : 'かんたんとふつうを混ぜて出題'}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.level === 'easy' ? '食べ物・動物・身の回りの物など（子どもも一緒に）' : c.level === 'normal' ? '行事・場所・気持ち・日本の文化など（少し考える）' : c.level === 'hard' ? '気持ち・社会・科学・歴史・四字熟語やことわざなど（大人向け）' : 'かんたんとふつうを混ぜて出題（むずかしいは入りません）'}</p></div>
     <div class="card"><h2>入力のしかた</h2>${segBtns('setKb', c.kb || 'app', [['app', 'アプリのキーボード'], ['phone', 'スマホのキーボード']])}
       <p class="sub" style="margin:6px 0 0">${(c.kb || 'app') === 'app'
         ? 'おすすめ。予測変換が出ないので<b>前の人のヒントがバレません</b>。ひらがな・カタカナ・英数字で書きます（漢字は使えません）'

@@ -28,7 +28,8 @@ export function shuffle(arr, rng) {
 export function wordsFor(db, level) {
   if (level === 'easy') return db.easy;
   if (level === 'normal') return db.normal;
-  return [...db.easy, ...db.normal];
+  if (level === 'hard') return db.hard;
+  return [...db.easy, ...db.normal]; // ミックス = かんたん＋ふつう
 }
 
 /**

@@ -77,7 +77,7 @@ test('NG: ローマ字・英語にしただけ', () => {
 
 test('誤判定しない: 偶然の読みの一致・関係ない英単語', () => {
   const ok = [['うし', 'ぼうし'], ['てんし', '自転車|じてんしゃ'], ['あい', 'アイロン'], ['いす', 'アイスクリーム'], ['ちょう', '出張|しゅっちょう'], ['はな', '歯|は'],
-    ['cat', 'カニ'], ['car', 'カレー'], ['cake', '過去|かこ'], ['sea', '巣|す'], ['hat', 'ハト'], ['sushi', 'くし'], ['king', 'りんご'], ['ring', 'りんご']];
+    ['しんかんせん', '進化|しんか'], ['しょうじ', '精進料理|しょうじんりょうり'], ['しょうじんりょうり', '障子|しょうじ'], ['cat', 'カニ'], ['car', 'カレー'], ['cake', '過去|かこ'], ['sea', '巣|す'], ['hat', 'ハト'], ['sushi', 'くし'], ['king', 'りんご'], ['ring', 'りんご']];
   for (const [c, w] of ok) assert.equal(invalidReason(c, W(w)), '', `${w}←${c}`);
 });
 
@@ -151,7 +151,7 @@ test('評価のひとこと', () => {
 
 // ---- お題データ ----
 test('お題データ: 重複なし・よみはひらがな・自分自身がヒントで無効になる', () => {
-  const all = [...db.easy, ...db.normal];
+  const all = [...db.easy, ...db.normal, ...db.hard];
   const texts = all.map((w) => parseWord(w).text);
   const dup = texts.filter((t, i) => texts.indexOf(t) !== i);
   assert.deepEqual(dup, [], '重複');
@@ -163,7 +163,9 @@ test('お題データ: 重複なし・よみはひらがな・自分自身がヒ
     assert.ok(judgeGuess(w.text, w) && judgeGuess(w.yomi, w), raw);
     assert.notEqual(invalidReason(w.yomi, w), '', raw);
   }
-  assert.ok(db.easy.length >= 200 && db.normal.length >= 200, `${db.easy.length}/${db.normal.length}`);
+  assert.ok(db.easy.length >= 200 && db.normal.length >= 200 && db.hard.length >= 200, `${db.easy.length}/${db.normal.length}/${db.hard.length}`);
+  assert.deepEqual(wordsFor(db, 'hard'), db.hard);
+  assert.equal(wordsFor(db, 'mix').length, db.easy.length + db.normal.length);
 });
 
 test('読み上げる文: 人数・順番・消えた数。お題は含まない', () => {

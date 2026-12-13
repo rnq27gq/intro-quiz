@@ -104,11 +104,12 @@ export function invalidReason(clue, word) {
   const hasHan = (x) => /\p{Script=Han}/u.test(x);
   const kanaHit = (big, small) => (small.length >= 4 && big.includes(small)) || (small.length === 3 && big.startsWith(small));
   if (hasHan(t) ? c.includes(t) : isLatin(t) ? t.length >= 4 && c.includes(t) : kanaHit(c, t)) return 'お題を含む言葉';
-  if (y !== t && kanaHit(c, y)) return 'お題を含む言葉';
+  // 漢字のお題の読みとの一致は偶然が多い（しんかんせん←進化＝しんか）ので5文字以上
+  if (y !== t && y.length >= 5 && c.includes(y)) return 'お題を含む言葉';
   // お題の一部（例: 電車←車、雪だるま←だるま、目覚まし時計←時計）
-  //   漢字のお題の「読み」とかなのヒントの一致は偶然が多い（ちょう→しゅっちょう）ので4文字以上
+  //   漢字のお題の「読み」とかなのヒントの一致は偶然が多い（ちょう→しゅっちょう）ので5文字以上
   for (const k of y !== t ? [t, y] : [t]) {
-    const min = k === y && y !== t ? 4 : 3;
+    const min = k === y && y !== t ? 5 : 3; // しょうじ←精進料理 のような偶然を避ける
     if (hasHan(c) ? k.includes(c) : isLatin(c) ? c.length >= 4 && k.includes(c) : c.length >= min && (k.startsWith(c) || k.endsWith(c)) && k !== c) return 'お題の一部';
   }
   // 漢字1文字でもお題の表記に含まれていれば同じ仲間の言葉（例: 雪だるま←雪）
