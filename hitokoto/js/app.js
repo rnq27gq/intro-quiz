@@ -1,14 +1,15 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213e';
-import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213e';
-import * as S from './store.js?v=20261213e';
-import * as V from './voice.js?v=20261213e';
+import * as G from './game.js?v=20261213f';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213f';
+import * as S from './store.js?v=20261213f';
+import * as V from './voice.js?v=20261213f';
+import * as K from './kana.js?v=20261213f';
 
 const $app = document.getElementById('app');
 let db = null;
 let st = null; // 永続化する状態
 let resumeData = null;
-const ui = { menu: false, rules: false, toastTimer: 0 };
+const ui = { menu: false, rules: false, toastTimer: 0, kb: { mode: 'hira', target: 'clue:0' }, vals: { key: '', clue: [], guess: '' } };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const save = () => S.saveState(st);
@@ -85,6 +86,10 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">標準は13枚（5人で約20〜30分が目安）</p></div>
     <div class="card"><h2>お題の難しさ</h2>${segBtns('setLevel', c.level, Object.entries(LEVELS))}
       <p class="sub" style="margin:6px 0 0">${c.level === 'easy' ? '食べ物・動物・身の回りの物など（子どもも一緒に）' : c.level === 'normal' ? '行事・場所・気持ち・日本の文化など（少し考える）' : 'かんたんとふつうを混ぜて出題'}</p></div>
+    <div class="card"><h2>入力のしかた</h2>${segBtns('setKb', c.kb || 'app', [['app', 'アプリのキーボード'], ['phone', 'スマホのキーボード']])}
+      <p class="sub" style="margin:6px 0 0">${(c.kb || 'app') === 'app'
+        ? 'おすすめ。予測変換が出ないので<b>前の人のヒントがバレません</b>。ひらがな・カタカナ・英数字で書きます（漢字は使えません）'
+        : '⚠ スマホのキーボードは、予測変換・変換候補に<b>前の人が書いた言葉が出てしまう</b>ことがあります（アプリからは止められません）。漢字も使えます'}</p></div>
     <div class="card"><h2>1人が書くヒントの数</h2>${segBtns('setPer', c.perGiver || 0, [[0, `自動（${auto}つ）`], [1, '1つ'], [2, '2つ']])}
       <p class="sub" style="margin:6px 0 0">3人で遊ぶときは自動で2つずつ（ヒントが少なくなりすぎないように）</p></div>
     <div class="card"><h2>ヒントの読み上げ（回答者に向けて）</h2>
@@ -101,6 +106,55 @@ function vSetup() {
     </div>
   </div>`;
 }
+
+// ---------------- アプリ内キーボード ----------------
+// スマホのキーボードは予測変換・変換候補に前の人の言葉が出るので、アプリの中のキーボードで入力する
+const useAppKb = () => (st.config.kb || 'app') === 'app';
+
+/** 入力欄の中身を画面ごとに用意（別の人・別の問題になったら空にする） */
+function initVals(key) {
+  if (ui.vals.key === key) return;
+  ui.vals = { key, clue: [], guess: '' };
+  ui.kb.target = key.endsWith('-g') ? 'guess:0' : 'clue:0';
+}
+const getVal = (target) => { const [kind, i] = target.split(':'); return kind === 'guess' ? ui.vals.guess : ui.vals.clue[+i] || ''; };
+function setVal(target, v) { const [kind, i] = target.split(':'); if (kind === 'guess') ui.vals.guess = v; else ui.vals.clue[+i] = v; }
+
+function vField(kind, i, autofocus) {
+  const target = `${kind}:${i}`;
+  const ph = kind === 'guess' ? '答え' : 'ヒント';
+  if (!useAppKb()) {
+    // スマホのキーボード: 効く端末では自動修正・予測を切る（日本語の変換候補は止められない）
+    return `<input type="text" ${kind === 'guess' ? 'id="guess"' : `data-clue="${i}"`} maxlength="${K.MAX_LEN}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${ph}" ${autofocus ? 'autofocus' : ''}>`;
+  }
+  const v = getVal(target);
+  return `<div class="kbfield ${ui.kb.target === target ? 'on' : ''}" data-act="kbFocus" data-v="${target}"><span class="kbv">${esc(v)}</span><i class="caret"></i><span class="ph">${v ? '' : ph}</span></div>`;
+}
+
+function vKeyboard() {
+  const m = ui.kb.mode;
+  const rows = m === 'abc' ? K.ABC_ROWS : K.KANA_ROWS.map((r) => r.map((c) => (m === 'kata' ? K.kata(c) : c)));
+  const next = K.MODES[(K.MODES.indexOf(m) + 1) % K.MODES.length];
+  return `<div class="kb" id="kb">
+    ${rows.map((r) => `<div class="kr">${r.map((c) => (c ? `<button class="k" data-act="kbKey" data-v="${esc(c)}">${esc(c)}</button>` : '<span></span>')).join('')}</div>`).join('')}
+    <div class="kr ctl">
+      <button class="k mode" data-act="kbMode">${K.MODE_LABEL[next].replace('・', '<br>')}</button>
+      ${['゛', '゜', '小'].map((x) => `<button class="k" data-act="kbMark" data-v="${x}" ${m === 'abc' ? 'disabled' : ''}>${x}</button>`).join('')}
+      <button class="k" data-act="kbClear">全消</button>
+      <button class="k del" data-act="kbDel">⌫</button>
+    </div>
+  </div>`;
+}
+
+/** 文字を1つ変える（画面全体は描き直さない: スクロール位置が飛ばないように） */
+function kbEdit(fn) {
+  const t = ui.kb.target;
+  const v = fn(getVal(t));
+  setVal(t, v);
+  const el = $app.querySelector(`.kbfield[data-v="${t}"]`);
+  if (el) { el.querySelector('.kbv').textContent = v; el.querySelector('.ph').textContent = v ? '' : t.startsWith('guess') ? '答え' : 'ヒント'; }
+}
+function redrawKb() { const el = document.getElementById('kb'); if (el) el.outerHTML = vKeyboard(); }
 
 /** 運転手・助手席の設定 */
 function vDriver() {
@@ -206,14 +260,15 @@ function vPlay() {
       const w = word();
       const by = pname(c.givers[c.gi]);
       const k = G.cluesPerGiver(st.config);
-      const prev = c.clues.filter((x) => x.by === c.givers[c.gi]).map((x) => x.text);
+      initVals(`${game().turn}-${c.gi}`);
       return `<div class="screen">${head}
         <div class="card center"><div class="sub">お題（${gname}さんに当ててもらう）</div>
           <div class="word">${esc(w.text)}</div>${w.yomi !== w.text ? `<div class="sub">${esc(w.yomi)}</div>` : ''}</div>
         ${isDriver(c.givers[c.gi]) ? `<div class="card mini drv">🚗 ${esc(pname(helper()))}さんが入力: お題を<b>小声で</b>${esc(by)}さんに伝え、${esc(by)}さんが言ったヒントを入力。${gname}さんに聞こえないように</div>` : ''}
         <label class="field">${isDriver(c.givers[c.gi]) ? `🚗 ${esc(by)}さん（運転手）のヒント` : `${esc(by)}さんのヒント`}（1単語だけ${k > 1 ? `・${k}つ` : ''}）
-          ${Array.from({ length: k }, (_, i) => `<input type="text" data-clue="${i}" value="${esc(prev[i] || '')}" maxlength="20" autocomplete="off" enterkeyhint="done" ${i === 0 ? 'autofocus' : ''}>`).join('')}
+          ${Array.from({ length: k }, (_, i) => vField('clue', i, i === 0)).join('')}
         </label>
+        ${useAppKb() ? vKeyboard() : ''}
         <button class="primary big" data-act="submitClue">決定して隠す</button>
         ${vClueRules()}
         <div class="grow"></div>
@@ -276,7 +331,8 @@ function vPlay() {
         ${useSpeak() ? '<button class="speakbtn" data-act="readClues">🔊 ヒントを読み上げる<small>もう一度聞く時もここ</small></button>' : ''}
         <div class="hints">${ok.length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
         <label class="field">${drv ? `${gname}さんが言った答え（1回だけ）` : '答えは1回だけ（入力するか、声に出して「答えを見る」）'}
-          <input type="text" id="guess" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="答え"></label>
+          ${(initVals(`${game().turn}-g`), vField('guess', 0, false))}</label>
+        ${useAppKb() ? vKeyboard() : ''}
         <button class="primary big" data-act="submitGuess">回答する</button>
         <div class="row"><button data-act="sayGuess">🗣 ${drv ? '答えを聞いた' : '声で答えた'} → 答えを見る</button><button class="mid" data-act="passGuess">パス</button></div>
         <p class="sub center" style="margin:0">パス: このカードだけ捨てる ／ 不正解: 山札の次の1枚も捨てる</p>
@@ -455,6 +511,13 @@ const actions = {
   setCards(v) { readNames(); st.config.cards = +v; },
   setLevel(v) { readNames(); st.config.level = v; },
   setPer(v) { readNames(); st.config.perGiver = +v; },
+  setKb(v) { readNames(); st.config.kb = v; },
+  kbKey(v) { kbEdit((t) => (t.length < K.MAX_LEN ? t + (ui.kb.mode === 'kata' ? K.kata(v) : v) : t)); return false; },
+  kbMark(v) { kbEdit((t) => K.applyMark(t, v)); return false; },
+  kbDel() { kbEdit((t) => [...t].slice(0, -1).join('')); return false; },
+  kbClear() { kbEdit(() => ''); return false; },
+  kbMode() { ui.kb.mode = K.MODES[(K.MODES.indexOf(ui.kb.mode) + 1) % K.MODES.length]; redrawKb(); return false; },
+  kbFocus(v) { ui.kb.target = v; $app.querySelectorAll('.kbfield').forEach((el) => el.classList.toggle('on', el.dataset.v === v)); return false; },
   setSpeak(v) { readNames(); st.config.speak = v; },
   setRate(v) { readNames(); st.config.rate = +v; },
   testSpeak() { V.speak('ヒントは、3つです。1つめ。赤い', { rate: st.config.rate || 1 }); return false; },
@@ -479,11 +542,15 @@ const actions = {
     save();
   },
   showWord() { cur().phase = 'clue'; save(); },
-  backGiver() { const c = cur(); c.gi -= 1; c.phase = 'clue'; save(); },
+  // やり直しは空欄から（次の人が押して前の人のヒントをのぞけないように）
+  backGiver() { const c = cur(); c.gi -= 1; c.clues = c.clues.filter((x) => x.by !== c.givers[c.gi]); c.phase = 'clue'; ui.vals.key = ''; save(); },
   submitClue() {
     const c = cur();
     const by = c.givers[c.gi];
-    const texts = [...$app.querySelectorAll('input[data-clue]')].map((el) => el.value.trim());
+    const k = G.cluesPerGiver(st.config);
+    const texts = useAppKb()
+      ? Array.from({ length: k }, (_, i) => (ui.vals.clue[i] || '').trim())
+      : [...$app.querySelectorAll('input[data-clue]')].map((el) => el.value.trim());
     if (texts.some((t) => !t)) { toast('ヒントを入力してください'); return false; }
     // ルール違反は書いた本人にその場で知らせる（かぶりは他の人のヒントを見せられないので確認画面で）
     const w = word();
@@ -529,7 +596,7 @@ const actions = {
   submitGuess() {
     stopSpeak();
     const c = cur();
-    const g = document.getElementById('guess').value.trim();
+    const g = (useAppKb() ? ui.vals.guess : document.getElementById('guess').value).trim();
     if (!g) { toast('答えを入力してください（声で答えたら「答えを見る」）'); return false; }
     c.guess = g;
     c.result = judgeGuess(g, word()) ? 'ok' : 'ng';

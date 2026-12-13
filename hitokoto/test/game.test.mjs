@@ -196,3 +196,17 @@ test('運転手モード: 運転手は最後にヒント、助手席が代わり
   assert.deepEqual(giversFor(ps, 0, ''), ['b', 'c', 'd', 'e']);
   assert.equal(helperFor({ driver: '' }, 'a', g0), '');
 });
+
+// ---- アプリ内キーボード ----
+test('キーボード: 濁点・半濁点・小さい字の付け外し（カタカナはカタカナのまま）', async () => {
+  const { applyMark, kata, KANA_ROWS, ABC_ROWS } = await import('../js/kana.js');
+  const cases = [['か', '゛', 'が'], ['が', '゛', 'か'], ['は', '゜', 'ぱ'], ['ば', '゜', 'ぱ'], ['ぱ', '゛', 'ば'], ['ぱ', '゜', 'は'], ['う', '゛', 'ゔ'],
+    ['つ', '小', 'っ'], ['っ', '小', 'つ'], ['や', '小', 'ゃ'], ['あ', '゛', 'あ'], ['ん', '小', 'ん'], ['', '゛', ''],
+    ['ハ', '゜', 'パ'], ['ツ', '小', 'ッ'], ['てれひ', '゛', 'てれび'], ['A', '゛', 'A']];
+  for (const [t, m, want] of cases) assert.equal(applyMark(t, m), want, `${t}+${m}`);
+  assert.equal(kata('きゃっと'), 'キャット');
+  assert.ok(KANA_ROWS.every((r) => r.length === 10) && ABC_ROWS.every((r) => r.length === 10));
+  // 50音がすべて入力できる（濁点・小さい字は付け外しで）
+  const keys = new Set(KANA_ROWS.flat());
+  for (const c of 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんー') assert.ok(keys.has(c), c);
+});

@@ -126,3 +126,19 @@ button.speakbtn.on { animation: pulse 1.2s ease-in-out infinite; }
 .card.drv { border: 1px solid var(--mid); background: #2e2812; }
 ul.rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
 .seg button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* アプリ内キーボード */
+.kbfield { display: flex; align-items: center; min-height: 54px; padding: 8px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; font-size: 24px; font-weight: 700; cursor: text; }
+label.field .kbfield + .kbfield { margin-top: 8px; }
+.kbfield.on { outline: 2px solid var(--blue); }
+.kbfield .caret { display: none; width: 2px; height: 1.1em; background: var(--blue); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+.kbfield.on .caret { display: inline-block; }
+.kbfield .ph { color: var(--sub); font-weight: 400; font-size: 18px; }
+@keyframes blink { 50% { opacity: 0; } }
+.kb { display: flex; flex-direction: column; gap: 5px; background: #0b0c10; margin: 0 -14px; padding: 8px 6px; border-top: 1px solid var(--line); }
+.kr { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.kr.ctl { grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr 1.6fr; }
+button.k { min-height: 42px; padding: 0; font-size: 19px; border-radius: 8px; background: var(--panel2); }
+button.k.mode { font-size: 12px; line-height: 1.2; background: #31384a; }
+button.k.del { background: #31384a; font-size: 20px; }
+.kr.ctl button.k { font-size: 16px; }
