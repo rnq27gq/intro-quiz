@@ -2,9 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalize, parseWord, invalidReason, checkClues, judgeGuess, sameReason, romaji } from '../js/match.js';
-import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD, clueSpeech, helperFor } from '../js/game.js';
+import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD, clueSpeech, helperFor, total, sosBurn, canSos, sosOptions, pickAiClue } from '../js/game.js';
 
 const db = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
+const ai = JSON.parse(readFileSync(new URL('../data/ai-clues.json', import.meta.url), 'utf8'));
 const W = (raw) => parseWord(raw);
 
 // ---- 正規化・判定 ----
@@ -211,4 +212,76 @@ test('キーボード: 濁点・半濁点・小さい字の付け外し（カタ
   // 50音がすべて入力できる（濁点・小さい字は付け外しで）
   const keys = new Set(KANA_ROWS.flat());
   for (const c of 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんー') assert.ok(keys.has(c), c);
+});
+
+// ---- AI（6人目）のヒント ----
+test('AIのヒント: 全お題に3つずつ・かなだけ・ルール違反なし・お題のよみを含まない', () => {
+  const all = [...db.easy, ...db.normal, ...db.hard];
+  assert.deepEqual(Object.keys(ai).sort(), [...new Set(all)].sort());
+  for (const raw of all) {
+    const w = W(raw);
+    const cs = ai[raw];
+    assert.equal(cs.length, 3, raw);
+    assert.equal(new Set(cs.map(normalize)).size, 3, `${raw} 候補が重複`);
+    for (const c of cs) {
+      assert.match(c, /^[\p{Script=Hiragana}\p{Script=Katakana}ーA-Z0-9]+$/u, `${raw}: ${c}`);
+      assert.equal(invalidReason(c, w), '', `${raw}: ${c}`);
+      const n = normalize(c);
+      const y = normalize(w.yomi);
+      assert.ok(!(n.length >= 2 && y.includes(n)) && !n.includes(y), `${raw}: ${c} はお題のよみと重なる`);
+    }
+  }
+});
+
+test('AIのヒント: 人のヒントとかぶれば両方消える', () => {
+  const w = W('犬|いぬ');
+  const r = checkClues([{ by: 'p1', text: 'ワン' }, { by: 'p2', text: 'さんぽ' }, { by: 'ai', text: 'わん' }], w);
+  assert.deepEqual(r.map((x) => x.ok), [false, true, false]);
+  assert.equal(pickAiClue(['a', 'b', 'c'], () => 0.99), 'c');
+  assert.equal(pickAiClue(undefined), '');
+});
+
+// ---- SOS ----
+test('SOS: 使うと山札の次の1枚を捨てる。最後のカードでは使えない。合計枚数は変わらない', () => {
+  const g = { cards: [['a'], ['b'], ['c']], idx: 0, success: 0, turn: 0 };
+  assert.ok(canSos(g));
+  assert.ok(sosBurn(g));
+  assert.deepEqual(g.cards, [['a'], ['c']]);
+  assert.deepEqual(g.burned, [['b']]);
+  assert.equal(remaining(g), 2);
+  assert.equal(total(g), 3);
+  resolve(g, 'ok');
+  assert.equal(remaining(g), 1);
+  assert.ok(!canSos(g));
+  assert.ok(!sosBurn(g));
+  assert.equal(total(g), 3);
+  assert.equal(total({ cards: [[1], [2]] }), 2); // 古い保存データ（burned なし）
+});
+
+test('SOS: 追加のAIヒント・かぶりだけ復活・文字数。使ったものは出ない', () => {
+  const cur = {
+    word: '犬|いぬ',
+    aiClue: 'ワン',
+    checked: [
+      { by: 'p1', text: 'さんぽ', ok: false, reason: 'かぶり' },
+      { by: 'p2', text: 'さんぽ', ok: false, reason: 'かぶり' },
+      { by: 'p3', text: 'いぬ', ok: false, reason: 'お題と同じ言葉・同じ読み' },
+      { by: 'ai', text: 'ワン', ok: true, reason: '' },
+    ],
+    sos: [],
+  };
+  let o = sosOptions(cur, ['わん', 'さんぽ', 'ほえる']);
+  assert.equal(o.ai, 'ほえる'); // 出たもの・消えたものと同じ候補は使わない
+  assert.deepEqual(o.revive, { text: 'さんぽ', by: 'p1' });
+  assert.equal(o.len, 'ひらがなで2文字');
+  cur.sos = [{ type: 'ai', text: 'ほえる' }, { type: 'len', text: o.len }];
+  o = sosOptions(cur, ['わん', 'さんぽ', 'ほえる']);
+  assert.equal(o.ai, null);
+  assert.equal(o.len, null);
+  assert.ok(o.revive);
+  // ルール違反で消えたものは復活しない
+  cur.checked = cur.checked.filter((x) => x.reason !== 'かぶり');
+  assert.equal(sosOptions(cur, []).revive, null);
+  assert.equal(sosOptions({ word: 'Wi-Fi|わいふぁい', checked: [] }).len, 'ひらがなで5文字');
+  assert.equal(sosOptions({ word: '東京タワー|とうきょうたわー', checked: [] }).len, 'ひらがなで8文字');
 });

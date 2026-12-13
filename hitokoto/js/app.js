@@ -1,20 +1,21 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213g';
-import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213g';
-import * as S from './store.js?v=20261213g';
-import * as V from './voice.js?v=20261213g';
-import * as K from './kana.js?v=20261213g';
+import * as G from './game.js?v=20261213h';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213h';
+import * as S from './store.js?v=20261213h';
+import * as V from './voice.js?v=20261213h';
+import * as K from './kana.js?v=20261213h';
 
 const $app = document.getElementById('app');
 let db = null;
+let aiDb = {}; // お題ごとのAIヒント候補（Claudeが事前に作成）
 let st = null; // 永続化する状態
 let resumeData = null;
-const ui = { menu: false, rules: false, toastTimer: 0, kb: { mode: 'hira', target: 'clue:0' }, vals: { key: '', clue: [], guess: '' } };
+const ui = { menu: false, rules: false, sos: false, toastTimer: 0, kb: { mode: 'hira', target: 'clue:0' }, vals: { key: '', clue: [], guess: '' } };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const save = () => S.saveState(st);
 const players = () => st.config.players;
-const pname = (id) => players().find((p) => p.id === id)?.name || '?';
+const pname = (id) => (id === 'ai' ? '🤖 AI' : players().find((p) => p.id === id)?.name || '?');
 const game = () => st.game;
 const cur = () => st.game.cur;
 const guesser = () => players()[game().turn % players().length];
@@ -39,12 +40,15 @@ function toast(msg) {
 function defaultConfig() {
   const names = S.loadNames();
   const n = names.length >= 3 ? names.length : 5;
-  return { players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })), cards: 13, level: 'mix', perGiver: 0, speak: 'auto', rate: 1 };
+  return { players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })), cards: 13, level: 'mix', perGiver: 0, speak: 'auto', rate: 1, ai: 'on', sos: 'on' };
 }
 
 async function init() {
   try {
-    db = await fetch('data/words.json', { cache: 'no-cache' }).then((r) => r.json());
+    [db, aiDb] = await Promise.all([
+      fetch('data/words.json', { cache: 'no-cache' }).then((r) => r.json()),
+      fetch('data/ai-clues.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), // 読めなくても遊べる
+    ]);
   } catch {
     $app.innerHTML = '<p class="loading">お題データを読み込めませんでした。電波の良い所で再読み込みしてください。</p>';
     return;
@@ -58,7 +62,7 @@ async function init() {
 // ---------------- 描画 ----------------
 function render() {
   const fn = { setup: vSetup, play: vPlay, end: vEnd }[st.screen];
-  $app.innerHTML = fn() + (ui.menu ? vMenu() : '') + (ui.rules ? vRules() : '');
+  $app.innerHTML = fn() + (ui.menu ? vMenu() : '') + (ui.rules ? vRules() : '') + (ui.sos && st.screen === 'play' ? vSos() : '');
   window.scrollTo(0, 0);
   const f = $app.querySelector('[autofocus]');
   if (f) f.focus(); // タップの処理中に同期でフォーカス（iPhoneでキーボードを出すため）
@@ -90,6 +94,10 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">${(c.kb || 'app') === 'app'
         ? 'おすすめ。予測変換が出ないので<b>前の人のヒントがバレません</b>。ひらがな・カタカナ・英数字で書きます（漢字は使えません）'
         : '⚠ スマホのキーボードは、予測変換・変換候補に<b>前の人が書いた言葉が出てしまう</b>ことがあります（アプリからは止められません）。漢字も使えます'}</p></div>
+    <div class="card"><h2>🤖 AIもヒントを出す（${c.players.length + 1}人目）</h2>${segBtns('setAi', useAi() ? 'on' : 'off', [['on', 'あり'], ['off', 'なし']])}
+      <p class="sub" style="margin:6px 0 0">${useAi() ? 'お題ごとに、AI（Claude）が<b>前もって考えておいたヒント</b>から1つを、もう1人の参加者として出します（通信なし）。<b>人のヒントとかぶれば、AIのも人のも消えます</b>' : 'AIのヒントなしで、人のヒントだけで遊びます'}</p></div>
+    <div class="card"><h2>🆘 回答者の助け舟（SOS）</h2>${segBtns('setSos', useSos() ? 'on' : 'off', [['on', 'あり'], ['off', 'なし']])}
+      <p class="sub" style="margin:6px 0 0">${useSos() ? '回答者がお手上げの時に、1問につき3種類まで: <b>AIの追加ヒント</b>・<b>かぶって消えたヒントを1つ復活</b>・<b>答えの文字数</b>。<span class="warn">1回使うごとに山札が1枚減ります</span>（このアプリ独自のルール）' : '助け舟なし（本来のルール）'}</p></div>
     <div class="card"><h2>1人が書くヒントの数</h2>${segBtns('setPer', c.perGiver || 0, [[0, `自動（${auto}つ）`], [1, '1つ'], [2, '2つ']])}
       <p class="sub" style="margin:6px 0 0">3人で遊ぶときは自動で2つずつ（ヒントが少なくなりすぎないように）</p></div>
     <div class="card"><h2>ヒントの読み上げ（回答者に向けて）</h2>
@@ -190,6 +198,12 @@ function vRules() {
     <ul class="rules"><li>運転手はスマホを見ない・さわらない</li>
       <li>ヒントを出す番は<b>一番最後</b>。助手席の人がお題を小声で伝え、運転手が言ったヒントを代わりに入力。<b>その間、回答者は耳をふさぐ</b>（イヤホンで音楽など）</li>
       <li>回答する番は、ヒントを読み上げ → 運転手は<b>口で答える</b> → 助手席の人が入力</li></ul>
+    <h2 style="color:var(--text);font-size:16px;margin-top:6px">🤖 AIのヒント（設定で あり の時）</h2>
+    <ul class="rules"><li>お題ごとにAI（Claude）が前もって考えたヒントから1つ、もう1人の参加者として加わります</li>
+      <li>人と同じルールで判定。<b>人のヒントとかぶれば、AIのも人のも消えます</b></li></ul>
+    <h2 style="color:var(--text);font-size:16px;margin-top:6px">🆘 助け舟（設定で あり の時・このアプリ独自）</h2>
+    <ul class="rules"><li>回答者がお手上げの時、1問につき3種類まで: AIの追加ヒント／かぶって消えたヒントを1つ戻す／答えの文字数</li>
+      <li><b>1回使うごとに山札が1枚減ります</b>（最後のカードでは使えません）</li></ul>
     <h2 style="color:var(--text);font-size:16px;margin-top:6px">ヒントのルール</h2>
     ${vClueRules(true)}
     <p class="sub">ヒントを書く人どうしの相談・ジェスチャー・表情でのヒントは禁止。回答者が答えるまでお題を口に出さない。</p>
@@ -322,19 +336,21 @@ function vPlay() {
       </div>`;
     case 'guess': {
       const ok = c.checked.filter((x) => x.ok);
-      const out = c.checked.length - ok.length;
+      const out = c.checked.length - ok.length - sosList().filter((x) => x.type === 'revive').length;
       const drv = isDriver(guesser().id);
       const h = esc(pname(helper()));
       return `<div class="screen">${head}
         <div class="sub center">${drv ? '🚗 ' : ''}${gname}さんへのヒント${out ? `（${out}つ消えました）` : ''}</div>
         ${drv ? `<div class="card mini drv">${gname}さんは<b>口で答えて</b>、${h}さんが入力（または「答えを聞いた」）${useSpeak() ? '' : `。<b>${h}さんがヒントを声に出して読んでください</b>`}</div>` : ''}
         ${useSpeak() ? '<button class="speakbtn" data-act="readClues">🔊 ヒントを読み上げる<small>もう一度聞く時もここ</small></button>' : ''}
-        <div class="hints">${ok.length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
+        <div class="hints">${ok.length || sosList().length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('')
+          + sosList().map((x) => `<div class="hint sos"><span class="t">${esc(x.text)}</span><span class="by">🆘 ${esc(sosLabel(x))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
         <label class="field">${drv ? `${gname}さんが言った答え（1回だけ）` : '答えは1回だけ（入力するか、声に出して「答えを見る」）'}
           ${(initVals(`${game().turn}-g`), vField('guess', 0, false))}</label>
         ${useAppKb() ? vKeyboard() : ''}
         <button class="primary big" data-act="submitGuess">回答する</button>
         <div class="row"><button data-act="sayGuess">🗣 ${drv ? '答えを聞いた' : '声で答えた'} → 答えを見る</button><button class="mid" data-act="passGuess">パス</button></div>
+        ${vSosBtn()}
         <p class="sub center" style="margin:0">パス: このカードだけ捨てる ／ 不正解: 山札の次の1枚も捨てる</p>
       </div>`;
     }
@@ -363,7 +379,7 @@ function vReveal(head) {
          <div class="row"><button class="ok big" data-act="judge" data-v="ok">◯ 正解</button><button class="ng big" data-act="judge" data-v="ng">✕ 不正解</button></div>`
       : `<button class="primary big" data-act="next">${left - (c.result === 'ng' && left > 0 ? 1 : 0) > 0 ? '次の問題へ' : '結果発表 🏆'}</button>
          ${c.result !== 'pass' ? `<button class="small" data-act="judge" data-v="${c.result === 'ok' ? 'ng' : 'ok'}">判定を直す → ${c.result === 'ok' ? '不正解' : '正解'}にする</button>` : ''}`}
-    <div class="card"><h2>みんなのヒント</h2>${vClueList(c.checked)}</div>
+    <div class="card"><h2>みんなのヒント</h2>${vClueList(c.checked)}${vSosUsed(c.sos)}</div>
   </div>`;
 }
 
@@ -371,18 +387,53 @@ const vClueList = (list) => `<div class="cl">${list.map((x) => `<span class="${x
 
 function vEnd() {
   const g = game();
-  const total = g.cards.length;
+  const total = G.total(g);
+  const burned = g.burned?.length || 0;
   return `<div class="screen">
     <div class="top"><h1>🏆 結果</h1></div>
-    <div class="card center"><div class="score">${g.success}<small> / ${total}</small></div><div class="lead">${esc(G.rating(g.success, total))}</div></div>
+    <div class="card center"><div class="score">${g.success}<small> / ${total}</small></div><div class="lead">${esc(G.rating(g.success, total))}</div>${burned ? `<div class="sub">🆘 SOSで山札 −${burned}枚</div>` : ''}</div>
     <button class="primary big" data-act="again">同じメンバーでもう一度</button>
     <button data-act="toSetup">設定に戻る</button>
     <h2>ふりかえり</h2>
     ${g.log.map((h, i) => `<div class="card log">
       <div class="lh"><b>${i + 1}. ${esc(h.word)}</b><span class="res ${h.result}">${{ ok: '◯ 正解', ng: '✕ 不正解', pass: 'パス' }[h.result]}</span></div>
       <div class="sub">回答者 ${esc(h.guesser)}${h.guess ? `：「${esc(h.guess)}」` : ''}${h.lostCard ? '（山札 −1枚）' : ''}${h.lostPoint ? '（成功 −1）' : ''}</div>
-      ${vClueList(h.clues)}</div>`).join('')}
+      ${vClueList(h.clues)}${vSosUsed(h.sos)}</div>`).join('')}
   </div>`;
+}
+
+// ---------------- AI・SOS ----------------
+const useAi = () => (st.config.ai || 'on') === 'on';
+const useSos = () => (st.config.sos || 'on') === 'on';
+const aiCands = () => aiDb[cur().word] || [];
+const sosList = () => cur().sos || [];
+const SOS_LABEL = { ai: 'AIの追加ヒント', revive: '復活', len: '答えの文字数' };
+const sosLabel = (x) => (x.type === 'revive' ? `復活（${pname(x.by)}）` : SOS_LABEL[x.type]);
+const vSosUsed = (list) => (list?.length ? `<div class="sub" style="margin-top:6px">🆘 SOS: ${list.map((x) => `${esc(sosLabel(x))}「${esc(x.text)}」`).join('・')}（山札 −${list.length}枚）</div>` : '');
+
+function vSosBtn() {
+  if (!useSos()) return '';
+  const o = G.sosOptions(cur(), aiCands());
+  const n = G.SOS_TYPES.filter((t) => o[t]).length;
+  if (!n) return '';
+  if (!G.canSos(game())) return '<p class="sub center" style="margin:0">🆘 SOSは最後のカードでは使えません</p>';
+  return `<button class="small sosbtn" data-act="sosOpen">🆘 お手上げ… 助け舟（あと${n}つ・1回で山札 −1枚）</button>`;
+}
+
+function vSos() {
+  const o = G.sosOptions(cur(), aiCands());
+  const left = G.remaining(game());
+  const item = (type, title, desc) => (o[type] ? `<button data-act="sosUse" data-v="${type}">${title}<small>${desc}</small></button>` : '');
+  return `<div class="overlay" data-act="sosClose"><div class="sheet" data-stop>
+    <h2 style="color:var(--text);font-size:18px">🆘 助け舟</h2>
+    <p class="sub" style="margin:0">1つ選ぶごとに<b class="warn">山札が1枚減ります</b>（今の残り ${left}枚 → ${left - 1}枚）。中身は選んでから表示</p>
+    <div class="sosopts">
+      ${item('ai', '🤖 AIのヒントをもう1つ', 'AIが用意した別のヒント')}
+      ${item('revive', '♻ かぶって消えたヒントを1つ戻す', 'ほかの人と同じで消えたヒント')}
+      ${item('len', '🔤 答えの文字数', 'ひらがなで何文字か')}
+    </div>
+    <button class="ghost" data-act="sosClose">やめる</button>
+  </div></div>`;
 }
 
 function vMenu() {
@@ -408,7 +459,7 @@ function startGame(config) {
 
 function newTurn() {
   const ps = players();
-  st.game.cur = { phase: 'pick', word: null, givers: G.giversFor(ps, st.game.turn % ps.length, st.config.driver || ''), gi: 0, clues: [], checked: [], guess: null, result: null };
+  st.game.cur = { phase: 'pick', word: null, givers: G.giversFor(ps, st.game.turn % ps.length, st.config.driver || ''), gi: 0, clues: [], checked: [], guess: null, result: null, aiClue: null, sos: [] };
   save();
 }
 
@@ -424,6 +475,8 @@ function swapWord() {
   c.word = next;
   c.clues = [];
   c.checked = [];
+  c.aiClue = null;
+  c.sos = [];
   c.gi = 0;
   c.phase = 'handoff';
   ui.menu = false;
@@ -438,7 +491,7 @@ function finishTurn() {
   const gName = guesser().name;
   const res = G.resolve(g, c.result);
   S.addUsed(w.text);
-  g.log.push({ word: w.text, guesser: gName, guess: c.guess || '', result: c.result, clues: c.checked, ...res });
+  g.log.push({ word: w.text, guesser: gName, guess: c.guess || '', result: c.result, clues: c.checked, sos: c.sos || [], ...res });
   if (res.lostCard) toast('不正解なので山札からもう1枚捨てました');
   if (res.lostPoint) toast('最後のカードで不正解なので成功が1枚減りました');
   if (G.isOver(g)) {
@@ -458,9 +511,9 @@ async function readClues() {
   const c = cur();
   if (!c || c.phase !== 'guess') return;
   const tok = ++speakToken;
-  const ok = c.checked.filter((x) => x.ok).map((x) => x.text);
+  const ok = [...c.checked.filter((x) => x.ok), ...(c.sos || [])].map((x) => x.text);
   const btn = (on) => $app.querySelector('.speakbtn')?.classList.toggle('on', on); // 画面は描き直されるので毎回探す
-  for (const p of G.clueSpeech(guesser().name, ok, c.checked.length - ok.length)) {
+  for (const p of G.clueSpeech(guesser().name, ok, c.checked.filter((x) => !x.ok).length - (c.sos || []).filter((x) => x.type === 'revive').length)) {
     if (tok !== speakToken) return;
     const say = V.speak(p.text, { rate: st.config.rate || 1 }); // 最初の1文はタップの処理中に読み始める
     await null; // 画面の描き直しが終わってから光らせる
@@ -512,6 +565,29 @@ const actions = {
   setLevel(v) { readNames(); st.config.level = v; },
   setPer(v) { readNames(); st.config.perGiver = +v; },
   setKb(v) { readNames(); st.config.kb = v; },
+  setAi(v) { readNames(); st.config.ai = v; },
+  setSos(v) { readNames(); st.config.sos = v; },
+  sosOpen() { ui.sos = true; },
+  sosClose() { ui.sos = false; },
+  sosUse(type) {
+    const c = cur();
+    const o = G.sosOptions(c, aiCands())[type];
+    ui.sos = false;
+    if (!o || !G.sosBurn(game())) return;
+    const x = type === 'revive' ? { type, text: o.text, by: o.by } : { type, text: o };
+    c.sos = [...(c.sos || []), x];
+    save();
+    toast(`🆘 ${sosLabel(x)}（山札 −1枚）`);
+    // 読み上げ中なら、新しいヒントだけ読む（タップの処理中に読み始める）
+    if (useSpeak()) {
+      stopSpeak();
+      const tok = speakToken;
+      const idx = c.checked.filter((y) => y.ok).length + c.sos.length - 1;
+      const say = V.speak(`助け舟。${x.text}`, { rate: st.config.rate || 1 });
+      setTimeout(() => mark(idx), 0);
+      say.then(() => { if (tok === speakToken) mark(-1); });
+    }
+  },
   kbKey(v) { kbEdit((t) => (t.length < K.MAX_LEN ? t + (ui.kb.mode === 'kata' ? K.kata(v) : v) : t)); return false; },
   kbMark(v) { kbEdit((t) => K.applyMark(t, v)); return false; },
   kbDel() { kbEdit((t) => [...t].slice(0, -1).join('')); return false; },
@@ -574,7 +650,13 @@ const actions = {
     const c = cur();
     // 書いた順（座席順）に並べて自動チェック
     const order = (x) => c.givers.indexOf(x.by);
-    c.checked = checkClues([...c.clues].sort((a, b) => order(a) - order(b)), word());
+    const list = [...c.clues].sort((a, b) => order(a) - order(b));
+    // AI（6人目）のヒントは最後に。かぶり判定も人と同じ
+    if (useAi()) {
+      if (c.aiClue == null) c.aiClue = G.pickAiClue(aiCands());
+      if (c.aiClue) list.push({ by: 'ai', text: c.aiClue });
+    }
+    c.checked = checkClues(list, word());
     c.phase = 'check';
     save();
   },

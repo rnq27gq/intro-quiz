@@ -1,5 +1,5 @@
 // ゲーム進行のルール（DOMに依存しない）
-import { parseWord } from './match.js';
+import { parseWord, normalize } from './match.js';
 
 export const WORDS_PER_CARD = 5;
 
@@ -97,6 +97,48 @@ export function resolve(game, result) {
 }
 
 export const remaining = (game) => Math.max(0, game.cards.length - game.idx);
+/** 最初のカードの枚数（SOSで捨てたカードも数える） */
+export const total = (game) => game.cards.length + (game.burned?.length || 0);
+
+// ---------------- AI（6人目）のヒント ----------------
+/** AIのヒント候補から1つ（候補が無いお題なら ''） */
+export function pickAiClue(cands, rng = Math.random) {
+  if (!cands?.length) return '';
+  return cands[Math.floor(rng() * cands.length)];
+}
+
+// ---------------- 回答者の助け舟（SOS）※このアプリ独自のルール ----------------
+export const SOS_TYPES = ['ai', 'revive', 'len'];
+
+/** SOSを使えるか: 山札に次のカードがあること（使うと1枚捨てる） */
+export const canSos = (game) => remaining(game) >= 2;
+
+/** SOSで山札の次の1枚を捨てる */
+export function sosBurn(game) {
+  if (!canSos(game)) return false;
+  game.burned = game.burned || [];
+  game.burned.push(...game.cards.splice(game.idx + 1, 1));
+  return true;
+}
+
+/**
+ * この問題で使えるSOSの中身（使えないものは null）
+ * @param cur 今の問題（checked: 確認後のヒント、aiClue: 出したAIのヒント、sos: 使ったSOS）
+ * @param cands このお題のAIヒント候補
+ */
+export function sosOptions(cur, cands = []) {
+  const used = new Set((cur.sos || []).map((x) => x.type));
+  const shown = new Set([...(cur.checked || []).map((x) => normalize(x.text)), normalize(cur.aiClue || '')]);
+  const ai = cands.find((t) => !shown.has(normalize(t))) || null;
+  // 復活できるのは「かぶり」で消えたものだけ（お題そのものなどのルール違反は戻さない）
+  const rv = (cur.checked || []).find((x) => !x.ok && /^かぶり/.test(x.reason || ''));
+  const yomi = [...parseWord(cur.word).yomi.replace(/[^\p{Script=Hiragana}\p{Script=Katakana}ー]/gu, '')].length;
+  return {
+    ai: used.has('ai') ? null : ai,
+    revive: used.has('revive') || !rv ? null : { text: rv.text, by: rv.by },
+    len: used.has('len') || !yomi ? null : `ひらがなで${yomi}文字`,
+  };
+}
 export const isOver = (game) => remaining(game) === 0;
 
 /** 結果のひとこと（カード枚数が違っても同じ基準になるよう割合で） */
