@@ -1,0 +1,448 @@
+// 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
+import * as G from './game.js?v=20261213a';
+import { parseWord, checkClues, judgeGuess } from './match.js?v=20261213a';
+import * as S from './store.js?v=20261213a';
+
+const $app = document.getElementById('app');
+let db = null;
+let st = null; // 永続化する状態
+let resumeData = null;
+const ui = { menu: false, rules: false, toastTimer: 0 };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const save = () => S.saveState(st);
+const players = () => st.config.players;
+const pname = (id) => players().find((p) => p.id === id)?.name || '?';
+const game = () => st.game;
+const cur = () => st.game.cur;
+const guesser = () => players()[game().turn % players().length];
+const word = () => parseWord(cur().word);
+const LEVELS = { easy: 'かんたん', normal: 'ふつう', mix: 'ミックス' };
+
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(ui.toastTimer);
+  ui.toastTimer = setTimeout(() => t.remove(), 2600);
+}
+
+// ---------------- 初期化 ----------------
+function defaultConfig() {
+  const names = S.loadNames();
+  const n = names.length >= 3 ? names.length : 5;
+  return { players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })), cards: 13, level: 'mix', perGiver: 0 };
+}
+
+async function init() {
+  try {
+    db = await fetch('data/words.json', { cache: 'no-cache' }).then((r) => r.json());
+  } catch {
+    $app.innerHTML = '<p class="loading">お題データを読み込めませんでした。電波の良い所で再読み込みしてください。</p>';
+    return;
+  }
+  const saved = S.loadState();
+  if (saved?.screen === 'play' && saved.game) resumeData = saved;
+  st = { screen: 'setup', config: saved?.config || defaultConfig() };
+  render();
+}
+
+// ---------------- 描画 ----------------
+function render() {
+  const fn = { setup: vSetup, play: vPlay, end: vEnd }[st.screen];
+  $app.innerHTML = fn() + (ui.menu ? vMenu() : '') + (ui.rules ? vRules() : '');
+  window.scrollTo(0, 0);
+  const f = $app.querySelector('[autofocus]');
+  if (f) f.focus(); // タップの処理中に同期でフォーカス（iPhoneでキーボードを出すため）
+}
+
+function segBtns(act, curV, opts) {
+  return `<div class="seg">${opts.map(([v, label]) => `<button data-act="${act}" data-v="${v}" class="${String(curV) === String(v) ? 'sel' : ''}">${label}</button>`).join('')}</div>`;
+}
+
+function vSetup() {
+  const c = st.config;
+  const used = S.loadUsed().size;
+  const total = db.easy.length + db.normal.length;
+  const auto = c.players.length <= 3 ? 2 : 1;
+  return `<div class="screen">
+    <div class="top"><h1>💬 ひとことヒント</h1><button class="small ghost" data-act="rules">ルール</button></div>
+    <div class="sub">みんなで1人にお題を当てさせる協力ゲーム。お題 <b style="color:var(--text)">${total}</b> 語</div>
+    ${resumeData ? `<button class="mid big" data-act="resume">▶ 中断したゲームを再開（成功 ${resumeData.game.success}・残り${G.remaining(resumeData.game)}枚）</button>` : ''}
+    <div class="card"><h2>プレイヤー（${c.players.length}人）<span class="sub" style="font-weight:400">座っている順に。この順でスマホを回します</span></h2>
+      <div class="grid2">${c.players.map((p, i) => `<input type="text" data-name="${i}" value="${esc(p.name)}" placeholder="プレイヤー${i + 1}" maxlength="8">`).join('')}</div>
+      <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 3 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
+    </div>
+    <div class="card"><h2>カードの枚数</h2>${segBtns('setCards', c.cards, [[8, '8枚'], [13, '13枚'], [20, '20枚']])}
+      <p class="sub" style="margin:6px 0 0">標準は13枚（5人で約20〜30分が目安）</p></div>
+    <div class="card"><h2>お題の難しさ</h2>${segBtns('setLevel', c.level, Object.entries(LEVELS))}
+      <p class="sub" style="margin:6px 0 0">${c.level === 'easy' ? '食べ物・動物・身の回りの物など（子どもも一緒に）' : c.level === 'normal' ? '行事・場所・気持ち・日本の文化など（少し考える）' : 'かんたんとふつうを混ぜて出題'}</p></div>
+    <div class="card"><h2>1人が書くヒントの数</h2>${segBtns('setPer', c.perGiver || 0, [[0, `自動（${auto}つ）`], [1, '1つ'], [2, '2つ']])}
+      <p class="sub" style="margin:6px 0 0">3人で遊ぶときは自動で2つずつ（ヒントが少なくなりすぎないように）</p></div>
+    <button class="primary big" data-act="start">ゲーム開始</button>
+    <div class="card"><h2>出題の記録</h2>
+      <p class="sub" style="margin:0 0 8px">出たお題は次のゲームで後回しになります（出題済み ${used} / ${total} 語）</p>
+      <button class="small" data-act="resetUsed" ${used ? '' : 'disabled'} style="width:100%">出題済みをリセット</button>
+      <button class="small" data-act="updateApp" style="margin-top:8px;width:100%">🔄 アプリを最新版に更新</button>
+    </div>
+  </div>`;
+}
+
+function vRules() {
+  return `<div class="overlay" data-act="closeRules"><div class="sheet" data-stop>
+    <h2 style="color:var(--text);font-size:18px">遊び方</h2>
+    <ol class="rules">
+      <li><b>回答者</b>が1〜5の番号を選ぶ（お題は見ない）</li>
+      <li>スマホを隣の人へ。回答者以外は順番に<b>お題を見て、ヒントを1単語だけ</b>こっそり入力して次の人へ</li>
+      <li>全員書けたら、回答者以外で確認。<b>同じヒントはすべて消えます</b>（自動）。お題そのもの・お題の一部・同じ読みの言葉・作った言葉も消す（タップで消す／戻す）</li>
+      <li>残ったヒントだけ回答者に見せて、<b>答えは1回だけ</b></li>
+    </ol>
+    <table class="tbl">
+      <tr><td>◯ 正解</td><td>成功 +1</td></tr>
+      <tr><td>パス</td><td>そのカードだけ捨てる</td></tr>
+      <tr><td>✕ 不正解</td><td>そのカード＋山札の次の1枚も捨てる（最後のカードなら成功 −1）</td></tr>
+    </table>
+    <p class="sub">山札がなくなったら終了。成功の枚数がチームの得点です。<br>ヒントを書く人どうしで相談・ジェスチャーは禁止。</p>
+    <button class="primary" data-act="closeRules">閉じる</button>
+  </div></div>`;
+}
+
+// ---------------- プレイ ----------------
+function vHeader() {
+  const g = game();
+  return `<div class="top"><span class="qno">第${g.turn + 1}問</span>
+    <span class="sub">成功 <b class="okc">${g.success}</b>・残り <b style="color:var(--text)">${G.remaining(g)}</b>枚</span>
+    <button class="small ghost" data-act="menu">≡</button></div>`;
+}
+
+function vPlay() {
+  const c = cur();
+  const gname = esc(guesser().name);
+  const head = vHeader();
+  switch (c.phase) {
+    case 'pick':
+      return `<div class="screen">${head}
+        <div class="card center"><div class="sub">回答者</div><div class="who">${gname} さん</div></div>
+        <p class="center lead">${gname}さん、番号を1つ選んでください<br><span class="sub">（お題は表示されません）</span></p>
+        <div class="nums">${[1, 2, 3, 4, 5].map((n) => `<button class="big" data-act="pickNum" data-v="${n - 1}">${n}</button>`).join('')}</div>
+        <div class="grow"></div>
+        <p class="sub center">次は ${esc(pname(c.givers[0]))} さんにスマホを渡します</p>
+      </div>`;
+    case 'handoff': {
+      const by = pname(c.givers[c.gi]);
+      return `<div class="screen cover">${head}
+        <div class="grow"></div>
+        <div class="pass">📱 → <b>${esc(by)}</b> さん</div>
+        <p class="center lead"><b>${esc(by)}</b> さんにスマホを渡してください<br><span class="warn">${gname}さん（回答者）は見ないで！</span></p>
+        <p class="center sub">ヒント ${c.gi + 1} / ${c.givers.length} 人目</p>
+        <div class="grow"></div>
+        <button class="primary huge" data-act="showWord">${esc(by)}です<small>タップしてお題を見る</small></button>
+        ${c.gi > 0 ? `<button class="small ghost" data-act="backGiver">← ${esc(pname(c.givers[c.gi - 1]))}さんの入力をやり直す</button>` : ''}
+      </div>`;
+    }
+    case 'clue': {
+      const w = word();
+      const by = pname(c.givers[c.gi]);
+      const k = G.cluesPerGiver(st.config);
+      const prev = c.clues.filter((x) => x.by === c.givers[c.gi]).map((x) => x.text);
+      return `<div class="screen">${head}
+        <div class="card center"><div class="sub">お題（${gname}さんに当ててもらう）</div>
+          <div class="word">${esc(w.text)}</div>${w.yomi !== w.text ? `<div class="sub">${esc(w.yomi)}</div>` : ''}</div>
+        <label class="field">${esc(by)}さんのヒント（1単語だけ${k > 1 ? `・${k}つ` : ''}）
+          ${Array.from({ length: k }, (_, i) => `<input type="text" data-clue="${i}" value="${esc(prev[i] || '')}" maxlength="20" autocomplete="off" enterkeyhint="done" ${i === 0 ? 'autofocus' : ''}>`).join('')}
+        </label>
+        <p class="sub" style="margin:0">NG: お題そのもの・お題の一部・同じ読みの言葉・作った言葉。ほかの人と同じヒントは消えます</p>
+        <button class="primary big" data-act="submitClue">決定して隠す</button>
+        <div class="grow"></div>
+        <button class="small ghost" data-act="swapWord">🔄 このお題を知らない → 別のお題に変える</button>
+      </div>`;
+    }
+    case 'checkCover':
+      return `<div class="screen cover">${head}
+        <div class="grow"></div>
+        <div class="pass">👀 ✋</div>
+        <p class="center lead">全員のヒントがそろいました<br><span class="warn">${gname}さん（回答者）は見ないで！</span><br>ヒントを書いた人みんなで確認します</p>
+        <div class="grow"></div>
+        <button class="primary huge" data-act="showCheck">確認する<small>${gname}さん以外で見る</small></button>
+      </div>`;
+    case 'check': {
+      const w = word();
+      const n = c.checked.filter((x) => x.ok).length;
+      return `<div class="screen">${head}
+        <div class="card center"><div class="sub">お題</div><div class="word sm">${esc(w.text)}</div></div>
+        <p class="sub" style="margin:0">タップで 消す／戻す。お題の一部・同じ読み・作った言葉・意味が同じすぎるもの（例: いぬ と 犬）も消してください</p>
+        <div class="clues">${c.checked.map((x, i) => `<button class="clue ${x.ok ? '' : 'out'}" data-act="toggleClue" data-v="${i}">
+          <span class="t">${esc(x.text) || '（空欄）'}</span><span class="by">${esc(pname(x.by))}${x.reason ? ` · ${x.ok ? '戻した' : esc(x.reason)}` : ''}</span></button>`).join('')}</div>
+        <div class="grow"></div>
+        ${n ? '' : '<p class="warn center">ヒントが全部消えました。このまま渡すとヒントなしで答えます</p>'}
+        <button class="primary big" data-act="toGuesser">${n}つのヒントで ${gname}さんに渡す</button>
+      </div>`;
+    }
+    case 'guessCover':
+      return `<div class="screen cover">${head}
+        <div class="grow"></div>
+        <div class="pass">📱 → <b>${gname}</b> さん</div>
+        <p class="center lead"><b>${gname}</b> さんにスマホを渡してください</p>
+        <div class="grow"></div>
+        <button class="primary huge" data-act="showGuess">${gname}です<small>タップしてヒントを見る</small></button>
+        <button class="small ghost" data-act="backCheck">← ヒントの確認に戻る</button>
+      </div>`;
+    case 'guess': {
+      const ok = c.checked.filter((x) => x.ok);
+      const out = c.checked.length - ok.length;
+      return `<div class="screen">${head}
+        <div class="sub center">${gname}さんへのヒント${out ? `（${out}つ消えました）` : ''}</div>
+        <div class="hints">${ok.length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
+        <label class="field">答えは1回だけ（入力するか、声に出して「答えを見る」）
+          <input type="text" id="guess" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="答え"></label>
+        <button class="primary big" data-act="submitGuess">回答する</button>
+        <div class="row"><button data-act="sayGuess">🗣 声で答えた → 答えを見る</button><button class="mid" data-act="passGuess">パス</button></div>
+        <p class="sub center" style="margin:0">パス: このカードだけ捨てる ／ 不正解: 山札の次の1枚も捨てる</p>
+      </div>`;
+    }
+    case 'reveal':
+      return vReveal(head);
+  }
+  return '';
+}
+
+function vReveal(head) {
+  const c = cur();
+  const w = word();
+  const g = game();
+  const left = G.remaining(g) - 1; // このカードを除いた残り
+  const lose = c.result === 'ng' ? (left > 0 ? '山札からもう1枚なくなります' : g.success > 0 ? '最後のカードなので成功が1枚減ります' : '') : '';
+  const verdict = c.result === 'ok' ? '<div class="verdict ok">◯ 正解！</div>'
+    : c.result === 'ng' ? '<div class="verdict ng">✕ 残念…</div>'
+    : c.result === 'pass' ? '<div class="verdict mid">パス</div>' : '';
+  return `<div class="screen">${head}
+    ${verdict}
+    <div class="card center"><div class="sub">お題</div><div class="word">${esc(w.text)}</div>${w.yomi !== w.text ? `<div class="sub">${esc(w.yomi)}</div>` : ''}
+      ${c.guess != null && c.guess !== '' ? `<div class="sub" style="margin-top:6px">${esc(guesser().name)}さんの答え: <b style="color:var(--text)">${esc(c.guess)}</b></div>` : ''}</div>
+    ${lose ? `<p class="warn center" style="margin:0">${lose}</p>` : ''}
+    ${c.result == null
+      ? `<p class="center lead" style="margin:0">${esc(guesser().name)}さんの答えは合っていた？</p>
+         <div class="row"><button class="ok big" data-act="judge" data-v="ok">◯ 正解</button><button class="ng big" data-act="judge" data-v="ng">✕ 不正解</button></div>`
+      : `<button class="primary big" data-act="next">${left - (c.result === 'ng' && left > 0 ? 1 : 0) > 0 ? '次の問題へ' : '結果発表 🏆'}</button>
+         ${c.result !== 'pass' ? `<button class="small" data-act="judge" data-v="${c.result === 'ok' ? 'ng' : 'ok'}">判定を直す → ${c.result === 'ok' ? '不正解' : '正解'}にする</button>` : ''}`}
+    <div class="card"><h2>みんなのヒント</h2>${vClueList(c.checked)}</div>
+  </div>`;
+}
+
+const vClueList = (list) => `<div class="cl">${list.map((x) => `<span class="${x.ok ? '' : 'out'}">${esc(x.text) || '（空欄）'}<small>${esc(pname(x.by))}</small></span>`).join('')}</div>`;
+
+function vEnd() {
+  const g = game();
+  const total = g.cards.length;
+  return `<div class="screen">
+    <div class="top"><h1>🏆 結果</h1></div>
+    <div class="card center"><div class="score">${g.success}<small> / ${total}</small></div><div class="lead">${esc(G.rating(g.success, total))}</div></div>
+    <button class="primary big" data-act="again">同じメンバーでもう一度</button>
+    <button data-act="toSetup">設定に戻る</button>
+    <h2>ふりかえり</h2>
+    ${g.log.map((h, i) => `<div class="card log">
+      <div class="lh"><b>${i + 1}. ${esc(h.word)}</b><span class="res ${h.result}">${{ ok: '◯ 正解', ng: '✕ 不正解', pass: 'パス' }[h.result]}</span></div>
+      <div class="sub">回答者 ${esc(h.guesser)}${h.guess ? `：「${esc(h.guess)}」` : ''}${h.lostCard ? '（山札 −1枚）' : ''}${h.lostPoint ? '（成功 −1）' : ''}</div>
+      ${vClueList(h.clues)}</div>`).join('')}
+  </div>`;
+}
+
+function vMenu() {
+  const inClue = st.screen === 'play' && ['pick', 'handoff', 'clue', 'checkCover', 'check'].includes(cur().phase);
+  return `<div class="overlay" data-act="closeMenu"><div class="sheet" data-stop>
+    <h2 style="color:var(--text);font-size:18px">メニュー</h2>
+    <button data-act="rules">ルールを見る</button>
+    ${inClue ? '<button data-act="swapWord">別のお題に変える（ヒントは書き直し）</button>' : ''}
+    ${st.screen === 'play' && cur().phase === 'pick' ? '<button data-act="skipGuesser">回答者を次の人にする</button>' : ''}
+    <button class="ng" data-act="quit">ゲームをやめる</button>
+    <button class="ghost" data-act="closeMenu">閉じる</button>
+  </div></div>`;
+}
+
+// ---------------- 進行 ----------------
+function startGame(config) {
+  const seed = Date.now();
+  const deck = G.buildDeck(G.wordsFor(db, config.level), { cards: config.cards, exclude: S.loadUsed(), rng: G.makeRng(seed) });
+  st = { screen: 'play', config, game: { ...deck, idx: 0, success: 0, turn: 0, log: [], cur: null } };
+  newTurn();
+  requestWakeLock();
+}
+
+function newTurn() {
+  const ps = players();
+  st.game.cur = { phase: 'pick', word: null, givers: G.giversFor(ps, st.game.turn % ps.length), gi: 0, clues: [], checked: [], guess: null, result: null };
+  save();
+}
+
+function swapWord() {
+  const g = game();
+  const c = cur();
+  if (c.word) S.addUsed(parseWord(c.word).text);
+  if (!g.pool.length) g.pool = G.shuffle(G.wordsFor(db, st.config.level), Math.random);
+  // カードに残っている他の4つと、今のお題はなるべく避ける
+  const card = g.cards[g.idx];
+  let next = g.pool.shift();
+  for (let i = 0; i < 5 && (card.includes(next) || next === c.word); i++) next = g.pool.shift() ?? next;
+  c.word = next;
+  c.clues = [];
+  c.checked = [];
+  c.gi = 0;
+  c.phase = 'handoff';
+  ui.menu = false;
+  save();
+  toast(`お題を変えました。${pname(c.givers[0])}さんから書き直してください`);
+}
+
+function finishTurn() {
+  const g = game();
+  const c = cur();
+  const w = word();
+  const gName = guesser().name;
+  const res = G.resolve(g, c.result);
+  S.addUsed(w.text);
+  g.log.push({ word: w.text, guesser: gName, guess: c.guess || '', result: c.result, clues: c.checked, ...res });
+  if (res.lostCard) toast('不正解なので山札からもう1枚捨てました');
+  if (res.lostPoint) toast('最後のカードで不正解なので成功が1枚減りました');
+  if (G.isOver(g)) {
+    st.screen = 'end';
+    g.cur = null;
+  } else newTurn();
+  save();
+}
+
+// ---------------- 操作 ----------------
+const readNames = () => {
+  $app.querySelectorAll('input[data-name]').forEach((el) => { st.config.players[+el.dataset.name].name = el.value.trim(); });
+};
+
+const actions = {
+  rules() { ui.menu = false; ui.rules = true; },
+  closeRules() { ui.rules = false; },
+  menu() { ui.menu = true; },
+  closeMenu() { ui.menu = false; },
+  addPlayer() { readNames(); const ps = st.config.players; ps.push({ id: 'p' + Date.now().toString(36), name: '' }); },
+  delPlayer() { readNames(); st.config.players.pop(); },
+  setCards(v) { readNames(); st.config.cards = +v; },
+  setLevel(v) { readNames(); st.config.level = v; },
+  setPer(v) { readNames(); st.config.perGiver = +v; },
+  resetUsed() { if (confirm('出題済みの記録を消しますか？')) { S.clearUsed(); toast('リセットしました'); } },
+  updateApp() { location.replace(location.pathname + '?r=' + Date.now()); return false; },
+  start() {
+    readNames();
+    const c = st.config;
+    c.players.forEach((p, i) => { if (!p.name) p.name = `P${i + 1}`; });
+    if (new Set(c.players.map((p) => p.name)).size !== c.players.length) { toast('同じ名前の人がいます'); return false; }
+    S.saveNames(c.players.map((p) => p.name));
+    resumeData = null;
+    startGame(structuredClone(c));
+  },
+  resume() { st = resumeData; resumeData = null; requestWakeLock(); },
+
+  pickNum(v) {
+    const c = cur();
+    c.word = game().cards[game().idx][+v];
+    c.phase = 'handoff';
+    save();
+  },
+  showWord() { cur().phase = 'clue'; save(); },
+  backGiver() { const c = cur(); c.gi -= 1; c.phase = 'clue'; save(); },
+  submitClue() {
+    const c = cur();
+    const by = c.givers[c.gi];
+    const texts = [...$app.querySelectorAll('input[data-clue]')].map((el) => el.value.trim());
+    if (texts.some((t) => !t)) { toast('ヒントを入力してください'); return false; }
+    if (texts.some((t) => /\s/.test(t)) && !confirm('スペースが入っています。1単語になっていますか？')) return false;
+    c.clues = [...c.clues.filter((x) => x.by !== by), ...texts.map((text) => ({ by, text }))];
+    c.gi += 1;
+    c.phase = c.gi >= c.givers.length ? 'checkCover' : 'handoff';
+    save();
+  },
+  swapWord() {
+    const c = cur();
+    if (c.clues.length && !confirm('書いたヒントは消えて、最初の人から書き直しになります。お題を変えますか？')) return false;
+    swapWord();
+  },
+  skipGuesser() { game().turn += 1; ui.menu = false; newTurn(); toast(`回答者を${guesser().name}さんにしました`); },
+  showCheck() {
+    const c = cur();
+    // 書いた順（座席順）に並べて自動チェック
+    const order = (x) => c.givers.indexOf(x.by);
+    c.checked = checkClues([...c.clues].sort((a, b) => order(a) - order(b)), word());
+    c.phase = 'check';
+    save();
+  },
+  toggleClue(v) {
+    const x = cur().checked[+v];
+    x.ok = !x.ok;
+    save();
+  },
+  toGuesser() { cur().phase = 'guessCover'; save(); },
+  backCheck() { cur().phase = 'check'; save(); },
+  showGuess() { cur().phase = 'guess'; save(); },
+  submitGuess() {
+    const c = cur();
+    const g = document.getElementById('guess').value.trim();
+    if (!g) { toast('答えを入力してください（声で答えたら「答えを見る」）'); return false; }
+    c.guess = g;
+    c.result = judgeGuess(g, word()) ? 'ok' : 'ng';
+    c.phase = 'reveal';
+    save();
+  },
+  sayGuess() { const c = cur(); c.guess = ''; c.result = null; c.phase = 'reveal'; save(); },
+  passGuess() {
+    if (!confirm('パスしますか？（このカードだけ捨てます）')) return false;
+    const c = cur();
+    c.guess = '';
+    c.result = 'pass';
+    c.phase = 'reveal';
+    save();
+  },
+  judge(v) { cur().result = v; save(); },
+  next() { finishTurn(); },
+  quit() {
+    if (!confirm('ゲームをやめますか？（途中の記録は消えます）')) return false;
+    S.clearState();
+    st = { screen: 'setup', config: st.config };
+    ui.menu = false;
+  },
+  again() { S.clearState(); startGame(st.config); },
+  toSetup() { S.clearState(); st = { screen: 'setup', config: st.config }; },
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  // シートの中のタップでオーバーレイが閉じないように
+  if (el.classList.contains('overlay') && e.target.closest('[data-stop]')) return;
+  const fn = actions[el.dataset.act];
+  if (!fn) return;
+  if (fn(el.dataset.v) === false) return;
+  render();
+});
+
+// キーボードの「完了」で決定（日本語変換の確定 Enter は無視）
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  const t = e.target;
+  if (t.matches?.('input[data-clue]')) {
+    const all = [...$app.querySelectorAll('input[data-clue]')];
+    const i = all.indexOf(t);
+    e.preventDefault();
+    if (i < all.length - 1) all[i + 1].focus();
+    else $app.querySelector('[data-act="submitClue"]').click();
+  } else if (t.id === 'guess') {
+    e.preventDefault();
+    $app.querySelector('[data-act="submitGuess"]').click();
+  }
+});
+
+// 画面が消えないように（対応端末のみ）
+let wakeLock = null;
+async function requestWakeLock() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch { /* 非対応・拒否 */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st?.screen === 'play') requestWakeLock(); });
+
+init();

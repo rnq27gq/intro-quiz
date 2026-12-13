@@ -1,0 +1,95 @@
+// ゲーム進行のルール（DOMに依存しない）
+import { parseWord } from './match.js';
+
+export const WORDS_PER_CARD = 5;
+
+/** 再現できる乱数（中断・再開しても同じ山札になるように） */
+export function makeRng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function shuffle(arr, rng) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** 難易度に合うお題（"表記|よみ" の配列） */
+export function wordsFor(db, level) {
+  if (level === 'easy') return db.easy;
+  if (level === 'normal') return db.normal;
+  return [...db.easy, ...db.normal];
+}
+
+/**
+ * 山札を作る。1枚のカードに5つのお題。出題済み(exclude)は後回し
+ * @returns {{cards:string[][], pool:string[]}} pool: 入れ替え用の残り
+ */
+export function buildDeck(words, { cards, exclude = new Set(), rng }) {
+  const uniq = [...new Set(words)];
+  const fresh = shuffle(uniq.filter((w) => !exclude.has(parseWord(w).text)), rng);
+  const used = shuffle(uniq.filter((w) => exclude.has(parseWord(w).text)), rng);
+  const all = [...fresh, ...used];
+  const deck = [];
+  for (let i = 0; i < cards; i++) deck.push(all.slice(i * WORDS_PER_CARD, (i + 1) * WORDS_PER_CARD));
+  return { cards: deck, pool: all.slice(cards * WORDS_PER_CARD) };
+}
+
+/** 回答者以外を、回答者の次の席から順に（スマホを回す順） */
+export function giversFor(players, guesserIdx) {
+  const n = players.length;
+  return Array.from({ length: n - 1 }, (_, i) => players[(guesserIdx + 1 + i) % n].id);
+}
+
+/** 1人あたりのヒント数（3人のときは2つずつ書かないとヒントが少なすぎる） */
+export const cluesPerGiver = (config) => config.perGiver || (config.players.length <= 3 ? 2 : 1);
+
+/**
+ * 1問の結果を反映（ゲーム状態をそのまま書き換える）
+ * - ok: 成功 +1
+ * - pass: そのカードだけ捨てる
+ * - ng: そのカード＋山札の次の1枚も捨てる。次が無い（最後のカード）なら成功を1枚減らす
+ * @returns {{lostCard:boolean, lostPoint:boolean}}
+ */
+export function resolve(game, result) {
+  let lostCard = false;
+  let lostPoint = false;
+  game.idx += 1;
+  if (result === 'ok') game.success += 1;
+  if (result === 'ng') {
+    if (game.idx < game.cards.length) {
+      game.idx += 1;
+      lostCard = true;
+    } else if (game.success > 0) {
+      game.success -= 1;
+      lostPoint = true;
+    }
+  }
+  game.turn += 1;
+  return { lostCard, lostPoint };
+}
+
+export const remaining = (game) => Math.max(0, game.cards.length - game.idx);
+export const isOver = (game) => remaining(game) === 0;
+
+/** 結果のひとこと（カード枚数が違っても同じ基準になるよう割合で） */
+export function rating(success, total) {
+  const r = total ? success / total : 0;
+  if (success === total && total > 0) return 'パーフェクト！ 以心伝心のチーム';
+  if (r >= 12 / 13) return 'ほぼ満点！ すばらしい';
+  if (r >= 11 / 13) return 'お見事！ 息ぴったり';
+  if (r >= 9 / 13) return 'いい感じ！ かなり通じ合ってる';
+  if (r >= 7 / 13) return 'まずまず。次はもっといける';
+  if (r >= 4 / 13) return 'これから伸びるチーム';
+  return 'ドンマイ！ もう一回やろう';
+}
