@@ -112,3 +112,8 @@ ol.rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column;
 table.tbl { border-collapse: collapse; width: 100%; font-size: 15px; }
 table.tbl td { border-top: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
 table.tbl td:first-child { white-space: nowrap; font-weight: 700; }
+.card.mini { padding: 10px 12px; font-size: 14px; line-height: 1.6; }
+.card.mini ul { margin: 2px 0 4px; padding-left: 20px; }
+.ngc { color: var(--ng); }
+details.card summary { cursor: pointer; font-weight: 700; color: var(--sub); }
+details.card[open] summary { margin-bottom: 6px; }

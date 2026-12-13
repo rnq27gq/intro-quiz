@@ -1,7 +1,7 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213a';
-import { parseWord, checkClues, judgeGuess } from './match.js?v=20261213a';
-import * as S from './store.js?v=20261213a';
+import * as G from './game.js?v=20261213c';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213c';
+import * as S from './store.js?v=20261213c';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -104,9 +104,24 @@ function vRules() {
       <tr><td>パス</td><td>そのカードだけ捨てる</td></tr>
       <tr><td>✕ 不正解</td><td>そのカード＋山札の次の1枚も捨てる（最後のカードなら成功 −1）</td></tr>
     </table>
-    <p class="sub">山札がなくなったら終了。成功の枚数がチームの得点です。<br>ヒントを書く人どうしで相談・ジェスチャーは禁止。</p>
+    <p class="sub">山札がなくなったら終了。成功の枚数がチームの得点です。</p>
+    <h2 style="color:var(--text);font-size:16px;margin-top:6px">ヒントのルール</h2>
+    ${vClueRules(true)}
+    <p class="sub">ヒントを書く人どうしの相談・ジェスチャー・表情でのヒントは禁止。回答者が答えるまでお題を口に出さない。</p>
     <button class="primary" data-act="closeRules">閉じる</button>
   </div></div>`;
+}
+
+/** ヒントのルール（ヒント入力画面とルール画面で共通） */
+function vClueRules(full = false) {
+  const body = `<b class="okc">OK</b>: 1単語だけ。固有名詞・数字・略語・擬音語・記号もOK（例: 007、$、SNS、ニャー）
+    <br><b class="ngc">NG（無効）</b>:
+    <ul><li>お題そのもの・同じ読みの別の言葉（お題「箸」に「橋」）</li>
+    <li>お題の一部・お題を含む言葉・同じ仲間の言葉（お題「雪だるま」に「雪」、「王女」に「王子」）</li>
+    <li>お題を外国語やローマ字にしただけ（お題「犬」に「ドッグ」「inu」）</li>
+    <li>作った言葉・2単語以上（「赤い果物」）</li><li>読み方や文字数のヒント（「3文字」「りで始まる」）</li></ul>
+    <b class="warn">かぶり</b>: ほかの人と同じヒントは<b>全部</b>消える。表記ゆれ（犬/いぬ/イヌ）・送り仮名や活用の違い（赤/赤い）・書き間違いも同じ扱い`;
+  return full ? `<div class="card mini">${body}</div>` : `<details class="card mini"><summary>ヒントのルール（OK・NG）</summary>${body}</details>`;
 }
 
 // ---------------- プレイ ----------------
@@ -153,8 +168,8 @@ function vPlay() {
         <label class="field">${esc(by)}さんのヒント（1単語だけ${k > 1 ? `・${k}つ` : ''}）
           ${Array.from({ length: k }, (_, i) => `<input type="text" data-clue="${i}" value="${esc(prev[i] || '')}" maxlength="20" autocomplete="off" enterkeyhint="done" ${i === 0 ? 'autofocus' : ''}>`).join('')}
         </label>
-        <p class="sub" style="margin:0">NG: お題そのもの・お題の一部・同じ読みの言葉・作った言葉。ほかの人と同じヒントは消えます</p>
         <button class="primary big" data-act="submitClue">決定して隠す</button>
+        ${vClueRules()}
         <div class="grow"></div>
         <button class="small ghost" data-act="swapWord">🔄 このお題を知らない → 別のお題に変える</button>
       </div>`;
@@ -172,9 +187,13 @@ function vPlay() {
       const n = c.checked.filter((x) => x.ok).length;
       return `<div class="screen">${head}
         <div class="card center"><div class="sub">お題</div><div class="word sm">${esc(w.text)}</div></div>
-        <p class="sub" style="margin:0">タップで 消す／戻す。お題の一部・同じ読み・作った言葉・意味が同じすぎるもの（例: いぬ と 犬）も消してください</p>
         <div class="clues">${c.checked.map((x, i) => `<button class="clue ${x.ok ? '' : 'out'}" data-act="toggleClue" data-v="${i}">
           <span class="t">${esc(x.text) || '（空欄）'}</span><span class="by">${esc(pname(x.by))}${x.reason ? ` · ${x.ok ? '戻した' : esc(x.reason)}` : ''}</span></button>`).join('')}</div>
+        <p class="sub" style="margin:0">タップで 消す／戻す。<b class="warn">目で見て消す</b>: 漢字とかなで同じ（犬/いぬ）・外国語にしただけ・同じ読みの別の言葉・作った言葉・書き間違い</p>
+        <details class="card mini"><summary>自動で消すもの・人が判断するもの</summary>
+          <b>自動</b>: 同じヒント・表記ゆれ（イヌ/いぬ、にゃー/にゃあ）・送り仮名違い（赤/赤い）・お題そのもの（かな）・お題の一部/含む・ローマ字や綴りの近い英語・文字数のヒント・2単語（スペース）
+          <br><b class="warn">人</b>: 漢字とかな（犬/いぬ）・書き間違い・外国語（ドッグ、cake）・漢字の同音異義語（箸/橋）・作った言葉・同じ仲間の言葉（王子/王女）・スペースなしの2単語
+          <br><span class="sub">自動で消えたものが間違いならタップで戻す</span></details>
         <div class="grow"></div>
         ${n ? '' : '<p class="warn center">ヒントが全部消えました。このまま渡すとヒントなしで答えます</p>'}
         <button class="primary big" data-act="toGuesser">${n}つのヒントで ${gname}さんに渡す</button>
@@ -353,7 +372,13 @@ const actions = {
     const by = c.givers[c.gi];
     const texts = [...$app.querySelectorAll('input[data-clue]')].map((el) => el.value.trim());
     if (texts.some((t) => !t)) { toast('ヒントを入力してください'); return false; }
-    if (texts.some((t) => /\s/.test(t)) && !confirm('スペースが入っています。1単語になっていますか？')) return false;
+    // ルール違反は書いた本人にその場で知らせる（かぶりは他の人のヒントを見せられないので確認画面で）
+    const w = word();
+    for (const t of texts) {
+      const why = invalidReason(t, w);
+      if (why && !confirm(`「${t}」は無効になります（${why}）。\n\nOK: このまま決定（確認画面で消えます）\nキャンセル: 書き直す`)) return false;
+    }
+    if (new Set(texts.map((t) => t.trim())).size < texts.length) { toast('自分のヒントどうしが同じです'); return false; }
     c.clues = [...c.clues.filter((x) => x.by !== by), ...texts.map((text) => ({ by, text }))];
     c.gi += 1;
     c.phase = c.gi >= c.givers.length ? 'checkCover' : 'handoff';

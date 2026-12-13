@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalize, parseWord, invalidReason, checkClues, judgeGuess } from '../js/match.js';
+import { normalize, parseWord, invalidReason, checkClues, judgeGuess, sameReason, romaji } from '../js/match.js';
 import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD } from '../js/game.js';
 
 const db = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
@@ -26,12 +26,12 @@ test('回答の判定: 表記・よみ・カタカナ・語尾', () => {
 test('ヒントの無効判定', () => {
   const snow = W('雪だるま|ゆきだるま');
   assert.equal(invalidReason('', snow), '空欄');
-  assert.equal(invalidReason('ゆきだるま', snow), 'お題そのもの');
+  assert.equal(invalidReason('ゆきだるま', snow), 'お題と同じ言葉・同じ読み');
   assert.equal(invalidReason('雪', snow), 'お題の一部');
   assert.equal(invalidReason('だるま', snow), 'お題の一部');
   assert.equal(invalidReason('冬', snow), '');
   assert.equal(invalidReason('白い', snow), '');
-  assert.equal(invalidReason('りんごジュース', W('りんご')), 'お題を含む');
+  assert.equal(invalidReason('りんごジュース', W('りんご')), 'お題を含む言葉');
   assert.equal(invalidReason('ご', W('りんご')), '', 'かな1文字は一部扱いしない');
 });
 
@@ -42,6 +42,57 @@ test('ヒントのかぶりは全部消える（表記揺れも同じ扱い）',
   // 「赤い」と「赤い 」はかぶり。「アカイ」は漢字と比較できないので残る（確認画面で手動で消す）
   assert.deepEqual(r.map((c) => c.ok), [false, true, true, false, false]);
   assert.deepEqual(r.map((c) => c.reason), ['かぶり', '', '', 'かぶり', '空欄']);
+});
+
+// ---- ヒントのルール（README「ヒントのルール」） ----
+test('OK: 固有名詞・数字・略語・擬音語・記号', () => {
+  for (const c of ['007', '$', '!', 'SNS', 'ニャー', 'ドラえもん', '100']) assert.equal(invalidReason(c, W('猫|ねこ')), '', c);
+});
+
+test('NG: 2単語・読みや文字数のヒント', () => {
+  assert.equal(invalidReason('赤い 果物', W('りんご')), '2単語以上');
+  for (const c of ['3文字', '三文字', '頭文字', 'りで始まる', '最後の字']) assert.equal(invalidReason(c, W('りんご')), '読み・文字数のヒント', c);
+});
+
+test('NG: お題そのもの・同じ読み・長音違い', () => {
+  assert.equal(invalidReason('はし', W('箸|はし')), 'お題と同じ言葉・同じ読み');
+  assert.equal(invalidReason('くも', W('雲|くも')), 'お題と同じ言葉・同じ読み');
+  assert.equal(invalidReason('こーひー', W('コーヒー')), 'お題と同じ言葉・同じ読み');
+});
+
+test('NG: お題を含む・お題の一部', () => {
+  assert.equal(invalidReason('電車', W('車|くるま')), 'お題を含む言葉');
+  assert.equal(invalidReason('車', W('電車|でんしゃ')), 'お題の一部');
+  assert.equal(invalidReason('カップラーメン', W('ラーメン')), 'お題を含む言葉');
+  assert.equal(invalidReason('おばけやしき', W('おばけ')), 'お題を含む言葉');
+});
+
+test('NG: ローマ字・英語にしただけ', () => {
+  assert.equal(romaji('らーめん'), 'raamen');
+  assert.equal(romaji('しっぽ'), 'shippo');
+  for (const [w, c] of [['バナナ', 'banana'], ['ピザ', 'pizza'], ['犬|いぬ', 'inu'], ['トマト', 'TOMATO'], ['ペンギン', 'penguin'], ['すし', 'sushi'], ['ラーメン', 'ramen']]) {
+    assert.equal(invalidReason(c, W(w)), 'お題をローマ字・外国語にしただけ', `${w}←${c}`);
+  }
+});
+
+test('誤判定しない: 偶然の読みの一致・関係ない英単語', () => {
+  const ok = [['うし', 'ぼうし'], ['てんし', '自転車|じてんしゃ'], ['あい', 'アイロン'], ['いす', 'アイスクリーム'], ['ちょう', '出張|しゅっちょう'], ['はな', '歯|は'],
+    ['cat', 'カニ'], ['car', 'カレー'], ['cake', '過去|かこ'], ['sea', '巣|す'], ['hat', 'ハト'], ['sushi', 'くし'], ['king', 'りんご'], ['ring', 'りんご']];
+  for (const [c, w] of ok) assert.equal(invalidReason(c, W(w)), '', `${w}←${c}`);
+});
+
+test('かぶり: 表記ゆれ・送り仮名・長音は同じ、別の言葉は別', () => {
+  for (const [a, b] of [['いぬ', 'イヌ'], ['赤', '赤い'], ['走る', '走った'], ['あか', 'あかい'], ['ニャー', 'にゃあ'], ['ぼうし', 'ぼーし'], ['しっぽ', 'しつぽ'], ['Dog', 'dog']]) {
+    assert.ok(sameReason(a, b), `${a}/${b}`);
+  }
+  for (const [a, b] of [['おばさん', 'おばあさん'], ['ゆき', 'ゆうき'], ['花', '花火'], ['雪', '雪だるま'], ['パン', 'パンダ'], ['さくら', 'さくらんぼ'], ['しんごう', 'しんぞう'], ['赤ちゃん', '赤ずきん'], ['犬', 'いぬ']]) {
+    assert.equal(sameReason(a, b), '', `${a}/${b}`);
+  }
+});
+
+test('同じ人の2つのヒント（3人プレイ）どうしはかぶり扱いしない', () => {
+  const r = checkClues([{ by: 'a', text: '赤' }, { by: 'a', text: '赤い' }, { by: 'b', text: '丸い' }], W('りんご'));
+  assert.deepEqual(r.map((c) => c.ok), [true, true, true]);
 });
 
 // ---- 進行 ----
