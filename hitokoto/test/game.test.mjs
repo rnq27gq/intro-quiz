@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalize, parseWord, invalidReason, checkClues, judgeGuess, sameReason, romaji } from '../js/match.js';
-import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD } from '../js/game.js';
+import { makeRng, buildDeck, giversFor, cluesPerGiver, resolve, remaining, isOver, rating, wordsFor, WORDS_PER_CARD, clueSpeech } from '../js/game.js';
 
 const db = JSON.parse(readFileSync(new URL('../data/words.json', import.meta.url), 'utf8'));
 const W = (raw) => parseWord(raw);
@@ -164,4 +164,15 @@ test('お題データ: 重複なし・よみはひらがな・自分自身がヒ
     assert.notEqual(invalidReason(w.yomi, w), '', raw);
   }
   assert.ok(db.easy.length >= 200 && db.normal.length >= 200, `${db.easy.length}/${db.normal.length}`);
+});
+
+test('読み上げる文: 人数・順番・消えた数。お題は含まない', () => {
+  assert.deepEqual(clueSpeech('あお', ['赤い', '果物'], 2), [
+    { text: 'あおさんへのヒントは、2つです', idx: -1 },
+    { text: '1つめ。赤い', idx: 0 },
+    { text: '2つめ。果物', idx: 1 },
+    { text: 'かぶって消えたヒントは、2つです', idx: -1 },
+  ]);
+  assert.deepEqual(clueSpeech('あお', ['赤い'], 0).map((p) => p.text), ['あおさんへのヒントは、1つです', '赤い']);
+  assert.deepEqual(clueSpeech('あお', [], 4), [{ text: 'あおさん、ヒントは全部消えてしまいました', idx: -1 }]);
 });

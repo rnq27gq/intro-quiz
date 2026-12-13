@@ -1,7 +1,8 @@
 // 画面遷移とゲーム進行（スマホ1台を回して遊ぶ）
-import * as G from './game.js?v=20261213c';
-import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213c';
-import * as S from './store.js?v=20261213c';
+import * as G from './game.js?v=20261213d';
+import { parseWord, checkClues, judgeGuess, invalidReason } from './match.js?v=20261213d';
+import * as S from './store.js?v=20261213d';
+import * as V from './voice.js?v=20261213d';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -33,7 +34,7 @@ function toast(msg) {
 function defaultConfig() {
   const names = S.loadNames();
   const n = names.length >= 3 ? names.length : 5;
-  return { players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })), cards: 13, level: 'mix', perGiver: 0 };
+  return { players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })), cards: 13, level: 'mix', perGiver: 0, speak: 'auto', rate: 1 };
 }
 
 async function init() {
@@ -81,6 +82,12 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">${c.level === 'easy' ? '食べ物・動物・身の回りの物など（子どもも一緒に）' : c.level === 'normal' ? '行事・場所・気持ち・日本の文化など（少し考える）' : 'かんたんとふつうを混ぜて出題'}</p></div>
     <div class="card"><h2>1人が書くヒントの数</h2>${segBtns('setPer', c.perGiver || 0, [[0, `自動（${auto}つ）`], [1, '1つ'], [2, '2つ']])}
       <p class="sub" style="margin:6px 0 0">3人で遊ぶときは自動で2つずつ（ヒントが少なくなりすぎないように）</p></div>
+    <div class="card"><h2>ヒントの読み上げ（回答者に向けて）</h2>
+      ${V.canSpeak() ? `${segBtns('setSpeak', c.speak || 'auto', [['auto', '自動で読む'], ['button', 'ボタンで読む'], ['off', 'なし']])}
+      ${c.speak === 'off' ? '' : `<div class="sub" style="margin:8px 0 4px">速さ</div>${segBtns('setRate', c.rate || 1, [[0.8, 'ゆっくり'], [1, 'ふつう'], [1.25, 'はやい']])}
+      <button class="small" data-act="testSpeak" style="margin-top:8px;width:100%">🔊 試しに読む</button>`}
+      <p class="sub" style="margin:6px 0 0">回答者がヒントを見る時に、残ったヒントを1つずつ読み上げます（お題は読みません）。iPhoneはマナーモードだと鳴らないことがあります</p>`
+      : '<p class="sub">この端末・ブラウザは読み上げに対応していません</p>'}</div>
     <button class="primary big" data-act="start">ゲーム開始</button>
     <div class="card"><h2>出題の記録</h2>
       <p class="sub" style="margin:0 0 8px">出たお題は次のゲームで後回しになります（出題済み ${used} / ${total} 語）</p>
@@ -213,6 +220,7 @@ function vPlay() {
       const out = c.checked.length - ok.length;
       return `<div class="screen">${head}
         <div class="sub center">${gname}さんへのヒント${out ? `（${out}つ消えました）` : ''}</div>
+        ${useSpeak() ? '<button class="speakbtn" data-act="readClues">🔊 ヒントを読み上げる<small>もう一度聞く時もここ</small></button>' : ''}
         <div class="hints">${ok.length ? ok.map((x) => `<div class="hint"><span class="t">${esc(x.text)}</span><span class="by">${esc(pname(x.by))}</span></div>`).join('') : '<div class="hint none">ヒントなし…</div>'}</div>
         <label class="field">答えは1回だけ（入力するか、声に出して「答えを見る」）
           <input type="text" id="guess" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="答え"></label>
@@ -331,6 +339,32 @@ function finishTurn() {
   save();
 }
 
+// ---------------- 読み上げ ----------------
+const useSpeak = () => V.canSpeak() && (st.config.speak || 'auto') !== 'off';
+let speakToken = 0;
+const mark = (idx) => $app.querySelectorAll('.hint').forEach((el, i) => el.classList.toggle('now', i === idx));
+
+/** 残ったヒントを1つずつ読む（読んでいるヒントを光らせる）。もう一度押すと最初から */
+async function readClues() {
+  const c = cur();
+  if (!c || c.phase !== 'guess') return;
+  const tok = ++speakToken;
+  const ok = c.checked.filter((x) => x.ok).map((x) => x.text);
+  const btn = (on) => $app.querySelector('.speakbtn')?.classList.toggle('on', on); // 画面は描き直されるので毎回探す
+  for (const p of G.clueSpeech(guesser().name, ok, c.checked.length - ok.length)) {
+    if (tok !== speakToken) return;
+    const say = V.speak(p.text, { rate: st.config.rate || 1 }); // 最初の1文はタップの処理中に読み始める
+    await null; // 画面の描き直しが終わってから光らせる
+    mark(p.idx);
+    btn(true);
+    await say;
+    if (tok !== speakToken) return;
+    await new Promise((r) => setTimeout(r, 350)); // ヒントとヒントの間を少し空ける
+  }
+  if (tok === speakToken) { mark(-1); btn(false); }
+}
+function stopSpeak() { speakToken++; V.hush(); }
+
 // ---------------- 操作 ----------------
 const readNames = () => {
   $app.querySelectorAll('input[data-name]').forEach((el) => { st.config.players[+el.dataset.name].name = el.value.trim(); });
@@ -346,6 +380,9 @@ const actions = {
   setCards(v) { readNames(); st.config.cards = +v; },
   setLevel(v) { readNames(); st.config.level = v; },
   setPer(v) { readNames(); st.config.perGiver = +v; },
+  setSpeak(v) { readNames(); st.config.speak = v; },
+  setRate(v) { readNames(); st.config.rate = +v; },
+  testSpeak() { V.speak('ヒントは、3つです。1つめ。赤い', { rate: st.config.rate || 1 }); return false; },
   resetUsed() { if (confirm('出題済みの記録を消しますか？')) { S.clearUsed(); toast('リセットしました'); } },
   updateApp() { location.replace(location.pathname + '?r=' + Date.now()); return false; },
   start() {
@@ -404,9 +441,16 @@ const actions = {
     save();
   },
   toGuesser() { cur().phase = 'guessCover'; save(); },
-  backCheck() { cur().phase = 'check'; save(); },
-  showGuess() { cur().phase = 'guess'; save(); },
+  backCheck() { stopSpeak(); cur().phase = 'check'; save(); },
+  showGuess() {
+    cur().phase = 'guess';
+    save();
+    // タップの処理中に読み始める（iPhoneは操作のきっかけが無いと読み上げできない）
+    if (useSpeak() && st.config.speak !== 'button') readClues();
+  },
+  readClues() { readClues(); return false; },
   submitGuess() {
+    stopSpeak();
     const c = cur();
     const g = document.getElementById('guess').value.trim();
     if (!g) { toast('答えを入力してください（声で答えたら「答えを見る」）'); return false; }
@@ -415,9 +459,10 @@ const actions = {
     c.phase = 'reveal';
     save();
   },
-  sayGuess() { const c = cur(); c.guess = ''; c.result = null; c.phase = 'reveal'; save(); },
+  sayGuess() { stopSpeak(); const c = cur(); c.guess = ''; c.result = null; c.phase = 'reveal'; save(); },
   passGuess() {
     if (!confirm('パスしますか？（このカードだけ捨てます）')) return false;
+    stopSpeak();
     const c = cur();
     c.guess = '';
     c.result = 'pass';
@@ -428,6 +473,7 @@ const actions = {
   next() { finishTurn(); },
   quit() {
     if (!confirm('ゲームをやめますか？（途中の記録は消えます）')) return false;
+    stopSpeak();
     S.clearState();
     st = { screen: 'setup', config: st.config };
     ui.menu = false;

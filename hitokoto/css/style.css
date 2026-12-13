@@ -117,3 +117,9 @@ table.tbl td:first-child { white-space: nowrap; font-weight: 700; }
 .ngc { color: var(--ng); }
 details.card summary { cursor: pointer; font-weight: 700; color: var(--sub); }
 details.card[open] summary { margin-bottom: 6px; }
+button.speakbtn { min-height: 64px; font-size: 20px; font-weight: 800; background: var(--blue); border-color: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+button.speakbtn small { font-size: 12px; font-weight: 600; opacity: 0.85; }
+button.speakbtn.on { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { filter: brightness(1.35); } }
+.hint { transition: background 0.2s, transform 0.2s; }
+.hint.now { background: #22345a; border-left-color: var(--mid); transform: scale(1.02); }

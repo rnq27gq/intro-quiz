@@ -93,3 +93,17 @@ export function rating(success, total) {
   if (r >= 4 / 13) return 'これから伸びるチーム';
   return 'ドンマイ！ もう一回やろう';
 }
+
+/**
+ * 回答者に読み上げる文（1文ずつ。idx は画面のヒントの番号、前置き・締めは -1）
+ * @param {string[]} clues 残ったヒント
+ * @param {number} removed 消えたヒントの数
+ */
+export function clueSpeech(name, clues, removed) {
+  if (!clues.length) return [{ text: `${name}さん、ヒントは全部消えてしまいました`, idx: -1 }];
+  return [
+    { text: `${name}さんへのヒントは、${clues.length}つです`, idx: -1 },
+    ...clues.map((t, i) => ({ text: clues.length > 1 ? `${i + 1}つめ。${t}` : t, idx: i })),
+    ...(removed ? [{ text: `かぶって消えたヒントは、${removed}つです`, idx: -1 }] : []),
+  ];
+}
