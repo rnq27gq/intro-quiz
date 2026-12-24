@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224d';
-import * as G from './game.js?v=20261224d';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224d';
-import * as S from './store.js?v=20261224d';
-import * as V from './voice.js?v=20261224d';
+import * as A from './audio.js?v=20261224e';
+import * as G from './game.js?v=20261224e';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224e';
+import * as S from './store.js?v=20261224e';
+import * as V from './voice.js?v=20261224e';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -862,7 +862,7 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
   const heard = voice && title ? `${title}。` : '';
   const pts = a.delta > 0 ? `${a.delta}点。` : a.delta < 0 ? `マイナス${-a.delta}点。` : '';
   const msg = {
-    correct: sayTitle(s), // 正解は曲名だけ（アーティスト・得点者は画面で）
+    correct: `${heard}正解！`, // 得点者・点数は読まない（画面で）
     artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
     wrong: `${heard}不正解。${pts}`,
   }[kind];
@@ -923,7 +923,7 @@ function doReveal() {
   A.setRate(1);
   if (qs.fx === 'reverse') A.load(s.preview, 'normal');
   logDiag(qs);
-  say(sayTitle(s)).then(() => { // 曲名だけ読んでから続きを流す
+  say(`正解は、${sayArtist(s)}の、${sayTitle(s)}。`).then(() => { // 得点者は読まない。読んでから続きを流す
     if (st.qs === qs && qs.phase === 'reveal') A.play(from).catch(() => {});
   });
 }
