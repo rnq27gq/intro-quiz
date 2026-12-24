@@ -1,11 +1,12 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224j';
-import * as G from './game.js?v=20261224j';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224j';
-import * as S from './store.js?v=20261224j';
-import * as V from './voice.js?v=20261224j';
+import * as A from './audio.js?v=20261224k';
+import * as G from './game.js?v=20261224k';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224k';
+import * as S from './store.js?v=20261224k';
+import * as V from './voice.js?v=20261224k';
 
 const $app = document.getElementById('app');
+const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
 let db = null;
 let st = null; // 永続化する状態
 let resumeData = null; // 中断データ
@@ -237,6 +238,7 @@ function vRecords() {
     → 計 <b style="color:var(--text)">${ex}</b> 曲は次のゲームから出ません（足りない時だけ出ます）</p>
     <div class="row"><button class="small" data-act="resetPlayed" ${ex ? '' : 'disabled'}>出題済みをリセット</button><button class="small ng" data-act="resetAll" ${ex ? '' : 'disabled'}>すべての記録をリセット</button></div>
     <button class="small" data-act="updateApp" style="margin-top:8px;width:100%">🔄 アプリを最新版に更新（キャッシュを無視して再読み込み）</button>
+    <p class="sub center" style="margin:6px 0 0">いまの版: ${esc(APP_VER)}</p>
   </div>`;
 }
 

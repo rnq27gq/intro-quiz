@@ -297,3 +297,10 @@ test('得意アーティスト「ボカロ（全般）」: オプションを入
   assert.equal(mine.length, 10);
   assert.ok(mine.every((s) => s.vocaloid));
 });
+
+test('版の番号: index.html と js/app.js の ?v= がそろっている（ずれると古いファイルが使われ続ける）', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const vs = new Set([...html.matchAll(/\?v=([0-9a-z]+)/g), ...app.matchAll(/\.js\?v=([0-9a-z]+)/g)].map((m) => m[1]));
+  assert.equal(vs.size, 1, [...vs].join(', '));
+});
