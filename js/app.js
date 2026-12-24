@@ -1,15 +1,15 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224c';
-import * as G from './game.js?v=20261224c';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224c';
-import * as S from './store.js?v=20261224c';
-import * as V from './voice.js?v=20261224c';
+import * as A from './audio.js?v=20261224d';
+import * as G from './game.js?v=20261224d';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224d';
+import * as S from './store.js?v=20261224d';
+import * as V from './voice.js?v=20261224d';
 
 const $app = document.getElementById('app');
 let db = null;
 let st = null; // 永続化する状態
 let resumeData = null; // 中断データ
-const ui = { menu: false, count: null, sel: new Set(), inputDeadline: 0, toastTimer: 0, voice: 'idle', fastAt: 0, pickQ: '', yLo: 1965, yHi: 2026, kLo: 2009, kHi: 2026 };
+const ui = { menu: false, count: null, inputDeadline: 0, toastTimer: 0, voice: 'idle', fastAt: 0, pickQ: '', yLo: 1965, yHi: 2026, kLo: 2009, kHi: 2026 };
 let ticker = null;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,12 +18,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const curSong = () => G.byId(db, st.questions[st.q].songId);
 const curQ = () => st.questions[st.q];
 const pname = (id) => st.config.players.find((p) => p.id === id)?.name ?? '?';
-const isBuzz = () => st.config.answerMode === 'buzz';
 // 車内モード（古い保存データには項目が無いので既定は「あり」）
 const useHints = () => st.config.hints !== false;
 const useSpeak = () => st.config.speak !== false && V.canSpeak();
 const useVoice = () => st.config.voice !== false && V.canListen();
-const say = (text) => (useSpeak() ? V.speak(text) : Promise.resolve());
+const say = (text, opt) => (useSpeak() ? V.speak(text, opt) : Promise.resolve());
+const HINT_RATE = 1.45; // ヒントの読み上げは速め（曲を止めている時間を短く）
 // 読み上げ用: 読み（カタカナ）があればそちらを使う（漢字や英字の誤読を避ける）
 const sayTitle = (s) => s.titleYomi || s.title;
 const sayArtist = (s) => s.artistYomi || s.artist;
@@ -45,7 +45,7 @@ function defaultConfig() {
   const n = names.length >= 2 ? names.length : 5;
   return {
     players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })),
-    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10, speak: true, voice: true, maxPerArtist: 2, hints: true, sfx: true, fx: 'some', kohakuMin: 0, kohakuMax: 0,
+    mode: 'artist', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, speak: true, voice: true, maxPerArtist: 2, hints: true, sfx: true, fx: 'some', kohakuMin: 0, kohakuMax: 0,
   };
 }
 function freshState(config) {
@@ -106,8 +106,6 @@ function vSetup() {
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
       <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
-    <div class="card"><h2>回答方式</h2>${segBtns('setAns', c.answerMode, [['buzz', '早押し＋入力判定'], ['together', '一斉回答']])}
-      <p class="sub" style="margin:6px 0 0">${c.answerMode === 'buzz' ? '「はい！」→ストップ→答えを入力して自動判定。外れたら続きから' : `${c.togetherSec}秒流して「せーの」で全員回答。司会が正解者を選ぶ`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
     ${c.mode !== 'hits' ? vRange() : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'some', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}
@@ -286,7 +284,7 @@ function vPlay() {
   if (ph === 'ready') {
     return `<div class="screen">${header()}${vScores()}
       <div class="grow"></div>
-      <div class="center sub">${MODES[st.config.mode]} / ${isBuzz() ? '早押し' : '一斉回答'}</div>
+      <div class="center sub">${MODES[st.config.mode]}</div>
       <div class="center sub" id="loadst">${loadText()}</div>
       ${qs.fx ? `<div class="fxbadge">🎛 変な音問題：${G.FX[qs.fx].label}（正解 +${G.FX_BONUS}点）</div>` : ''}
       ${errBtn}
@@ -296,25 +294,16 @@ function vPlay() {
     return `<div class="screen">${header()}${qs.fx ? `<div class="fxbadge">🎛 ${G.FX[qs.fx].label}</div>` : ''}<div class="count" id="count">${ui.count ?? ''}</div></div>`;
   }
   if (ph === 'playing') {
-    const limit = isBuzz() ? G.PREVIEW_SEC : Math.min(qs.round * st.config.togetherSec, G.PREVIEW_SEC);
-    const level = isBuzz() ? G.hintLevel(A.currentTime()) : Math.min(qs.round - 1, 3);
+    const level = G.hintLevel(A.currentTime());
     return `<div class="screen">${header()}${vScores(locked)}
-      ${isBuzz()
-        ? `${errBtn}<div class="stopzone" data-act="stop" data-fast>
+      ${errBtn}<div class="stopzone" data-act="stop" data-fast>
              <div class="timer" id="timer">0.0</div>
              <div class="bar"><i id="bar"></i></div>
              <div class="pts" id="pts">${ptsText(level)}</div>
              <div class="hints" id="hints">${hintsHtml(level)}</div>
              <div class="stopbtn">ストップ<small>画面のどこをタッチしてもOK</small></div>
            </div>
-           <div class="row"><button class="small" data-act="giveup">ギブアップ（正解発表）</button></div>`
-        : `<div class="timer" id="timer">0.0</div>
-           <div class="bar"><i id="bar"></i></div>
-           <div class="pts" id="pts">${ptsText(level)}</div>
-           <div class="hints" id="hints">${hintsHtml(level)}</div>
-           <div class="grow"></div>${errBtn}
-           <div class="center sub">${limit}秒で自動停止 → せーの！</div>
-           <div class="row"><button class="small" data-act="tStopNow">今すぐ止めてせーの</button></div>`}
+           <div class="row"><button class="small" data-act="giveup">ギブアップ（正解発表）</button></div>
     </div>`;
   }
   if (ph === 'who') {
@@ -359,22 +348,6 @@ function vPlay() {
            <div class="row"><button class="small" data-act="override" data-v="correct">やっぱり正解にする</button>${a.result === 'wrong' ? '<button class="small" data-act="override" data-v="artist">アーティストは正解</button>' : ''}</div>`}
     </div>`;
   }
-  if (ph === 'seno') {
-    return `<div class="screen">${header()}<div class="count" id="count" style="font-size:22vw">${esc(ui.count ?? '')}</div></div>`;
-  }
-  if (ph === 'tjudge') {
-    const level = Math.min(qs.round - 1, 3);
-    const pts = (pid) => G.calcPoints({ kind: 'correct', level, qIndex: st.q, count: st.questions.length, owner: curQ().owner, playerId: pid, fx: qs.fx });
-    return `<div class="screen">${header()}${vScores()}
-      <div class="peek" data-peek>長押しで答えを確認（司会だけ見てね）</div>
-      <h2 class="center" style="font-size:20px;color:var(--text)">正解した人をタップ（複数OK）</h2>
-      <div class="grid2">${st.config.players.map((p) => `<button class="big ${ui.sel.has(p.id) ? 'sel' : ''}" data-act="tSel" data-v="${p.id}">${esc(p.name)}${ui.sel.has(p.id) ? ` +${pts(p.id)}` : ''}</button>`).join('')}</div>
-      <div class="hints">${hintsHtml(level)}</div>
-      <div class="grow"></div>
-      <button class="ok big" data-act="tConfirm" ${ui.sel.size ? '' : 'disabled'}>確定して正解発表</button>
-      <div class="row">${qs.ended || qs.round * st.config.togetherSec >= G.PREVIEW_SEC ? '' : `<button data-act="tMore">もう${st.config.togetherSec}秒（点数ダウン）</button>`}<button data-act="giveup">誰も正解せず → 発表</button></div>
-    </div>`;
-  }
   if (ph === 'reveal') {
     const q = curQ();
     const winners = qs.winners || [];
@@ -387,7 +360,7 @@ function vPlay() {
         ${s.kohaku?.length ? `<p class="center sub" style="margin:6px 0 0">🎤 紅白で歌唱：${s.kohaku.map((y) => `${y}年（第${G.kohakuEdition(y)}回）`).join('・')}</p>` : ''}
       </div>
       <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点${w.steal ? '（横取り）' : ''}`).join('<br>') : '正解者なし'}</div>
-      ${qs.answers.some((a) => !a.oral) ? `<div class="card log">${qs.answers.filter((a) => !a.oral).map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}`).join('<br>')}</div>` : ''}
+      ${qs.answers.length ? `<div class="card log">${qs.answers.map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}`).join('<br>')}</div>` : ''}
       <div class="grow"></div>
       ${last ? '' : `<button class="small" data-act="banArtist">🚫 ${esc(s.artist)} を今後出さない</button>`}
       <button class="primary big" data-act="next">${last ? '結果発表 🏆' : '次の問題へ'}</button>
@@ -494,22 +467,17 @@ function tick() {
     const t = A.currentTime();
     const el = document.getElementById('timer');
     if (el) el.textContent = t.toFixed(1);
-    const limit = isBuzz() ? G.PREVIEW_SEC : Math.min(qs.round * st.config.togetherSec, G.PREVIEW_SEC);
     const bar = document.getElementById('bar');
     if (bar) bar.style.width = Math.min(100, (t / G.PREVIEW_SEC) * 100) + '%';
-    if (isBuzz()) {
-      const lv = G.hintLevel(t);
-      if (lv !== qs.level) {
-        qs.level = lv;
-        A.beep(660, 80);
-        announceHint(qs, lv);
-        const h = document.getElementById('hints');
-        if (h) h.innerHTML = hintsHtml(lv);
-        const p = document.getElementById('pts');
-        if (p) p.innerHTML = ptsText(lv);
-      }
-    } else if (t >= limit - 0.05 && A.isPlaying()) {
-      seno();
+    const lv = G.hintLevel(t);
+    if (lv !== qs.level) {
+      qs.level = lv;
+      A.beep(660, 80);
+      announceHint(qs, lv);
+      const h = document.getElementById('hints');
+      if (h) h.innerHTML = hintsHtml(lv);
+      const p = document.getElementById('pts');
+      if (p) p.innerHTML = ptsText(lv);
     }
   } else if (qs.phase === 'input') {
     const left = Math.max(0, Math.ceil((ui.inputDeadline - Date.now()) / 1000));
@@ -531,7 +499,7 @@ async function announceHint(qs, lv) {
   ][lv - 1];
   A.pause();
   qs.speaking = true;
-  await say(text);
+  await say(text, { rate: HINT_RATE });
   qs.speaking = false;
   if (st.qs === qs && qs.phase === 'playing') A.play().catch(() => { qs.error = true; render(); });
 }
@@ -542,14 +510,10 @@ function onAudioEnded() {
   if (qs.phase !== 'playing') return;
   qs.ended = true;
   qs.pos = G.PREVIEW_SEC;
-  if (isBuzz()) {
-    qs.phase = 'who';
-    A.beep(330, 300);
-    save();
-    render();
-  } else {
-    seno();
-  }
+  qs.phase = 'who';
+  A.beep(330, 300);
+  save();
+  render();
 }
 
 // ---------------- ゲーム進行 ----------------
@@ -591,7 +555,7 @@ function loadSong(qs, url) {
 
 function newQ() {
   const s = curSong();
-  st.qs = { phase: 'ready', pos: 0, level: 0, locked: [], answers: [], winners: [], judging: null, round: 1, ended: false, artistFound: false, error: false,
+  st.qs = { phase: 'ready', pos: 0, level: 0, locked: [], answers: [], winners: [], judging: null, ended: false, artistFound: false, error: false,
     choices: G.makeChoices(db, s, G.makeRng(st.seed + st.q * 7919)),
     fx: G.pickFx(st.config.fx ?? 'some', G.makeRng(st.seed + st.q * 131)) };
   A.setRate(1);
@@ -610,28 +574,6 @@ async function countdown(texts, freq = 880) {
     await sleep(800);
   }
   ui.count = null;
-}
-
-async function seno() {
-  const qs = st.qs;
-  if (qs.phase !== 'playing') return;
-  A.pause();
-  qs.pos = A.currentTime();
-  if (qs.pos >= G.PREVIEW_SEC - 0.3) qs.ended = true;
-  qs.phase = 'seno';
-  ui.sel = new Set();
-  ui.count = '';
-  render();
-  await countdown(['せーの', '3', '2', '1']);
-  ui.count = '回答！';
-  const el = document.getElementById('count');
-  if (el) el.textContent = '回答！';
-  A.beep(1320, 400);
-  await sleep(1200);
-  if (st.qs !== qs || qs.phase !== 'seno') return;
-  qs.phase = 'tjudge';
-  save();
-  render();
 }
 
 function addEvent(e) {
@@ -660,7 +602,6 @@ function recomputeQ() {
 const act = {
   // --- setup ---
   setMode: (d) => { syncNames(); st.config.mode = d.v; render(); },
-  setAns: (d) => { syncNames(); st.config.answerMode = d.v; render(); },
   setCount: (d) => { syncNames(); st.config.count = +d.v; render(); },
   setPenalty: (d) => { syncNames(); st.config.wrongPenalty = d.v === '1'; render(); },
   setSpeak: (d) => { syncNames(); st.config.speak = d.v === '1'; if (st.config.speak) { V.unlockSpeech(); V.speak('読み上げをオンにしました'); } render(); },
@@ -703,8 +644,8 @@ const act = {
     if (st.screen === 'play') {
       const qs = st.qs;
       if (['countdown'].includes(qs.phase)) qs.phase = 'ready';
-      if (qs.phase === 'playing') qs.phase = isBuzz() ? (qs.pos > 0 ? 'who' : 'ready') : 'tjudge';
-      if (qs.phase === 'seno') qs.phase = 'tjudge';
+      if (qs.phase === 'playing') qs.phase = qs.pos > 0 ? 'who' : 'ready';
+      if (['seno', 'tjudge'].includes(qs.phase)) qs.phase = 'who'; // 廃止した一斉回答の途中データ
       if (qs.phase === 'input') qs.phase = 'who';
       if (qs.fx === 'reverse' && qs.phase !== 'ready') qs.fx = null; // 途中からの逆再生は再開できないので普通の音で
       loadSong(st.qs, curSong().preview);
@@ -838,35 +779,6 @@ const act = {
     if (st.q >= st.questions.length) { st.screen = 'result'; S.clearState(); render(); return; }
     newQ();
   },
-  // --- together ---
-  tStopNow: () => seno(),
-  tSel: (d) => { ui.sel.has(d.v) ? ui.sel.delete(d.v) : ui.sel.add(d.v); render(); },
-  tMore: async () => {
-    const qs = st.qs;
-    qs.round++;
-    qs.phase = 'playing';
-    render();
-    const h = useHints() && G.hintTexts(curSong(), Math.min(qs.round - 1, 3), qs.choices).pop();
-    if (h) await say('ヒント。' + h.replace(/\n/g, '。').replace(/ \/ /g, '、'));
-    if (st.qs !== qs || qs.phase !== 'playing') return;
-    try { await A.play(qs.pos); } catch { qs.error = true; render(); }
-  },
-  tConfirm: () => {
-    const qs = st.qs;
-    const level = Math.min(qs.round - 1, 3);
-    for (const pid of ui.sel) {
-      const a = { pid, title: '', artist: '', oral: true };
-      const q = curQ();
-      a.result = 'correct';
-      a.delta = G.calcPoints({ kind: 'correct', level, qIndex: st.q, count: st.questions.length, owner: q.owner, playerId: pid, fx: qs.fx });
-      a.evId = addEvent({ playerId: pid, delta: a.delta, reason: 'correct', steal: q.owner && q.owner !== pid });
-      qs.answers.push(a);
-    }
-    recomputeQ();
-    ui.sel = new Set();
-    A.chime(true);
-    doReveal();
-  },
   // --- menu ---
   menu: () => { ui.menu = true; render(); },
   closeMenu: () => { ui.menu = false; render(); },
@@ -950,7 +862,7 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
   const heard = voice && title ? `${title}。` : '';
   const pts = a.delta > 0 ? `${a.delta}点。` : a.delta < 0 ? `マイナス${-a.delta}点。` : '';
   const msg = {
-    correct: `${heard}正解！${pname(a.pid)}さん、${pts}`,
+    correct: sayTitle(s), // 正解は曲名だけ（アーティスト・得点者は画面で）
     artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
     wrong: `${heard}不正解。${pts}`,
   }[kind];
@@ -1005,14 +917,13 @@ function doReveal() {
   setNowPlaying(true);
   // 正解を読み上げてから、曲の続き（終わっていればサビ頭から）を流す
   const s = curSong();
-  const who = qs.winners.length ? qs.winners.map((w) => `${pname(w.pid)}さん、${w.delta}点`).join('、') : '正解者なし';
   V.cancelListening();
   // 正解発表は普通の音で（逆再生はサビ頭から、早回し・スローは止めた所から）
   const from = qs.fx === 'reverse' || qs.ended ? 0 : qs.pos;
   A.setRate(1);
   if (qs.fx === 'reverse') A.load(s.preview, 'normal');
   logDiag(qs);
-  say(`正解は、${sayArtist(s)}の、${sayTitle(s)}。${who}`).then(() => {
+  say(sayTitle(s)).then(() => { // 曲名だけ読んでから続きを流す
     if (st.qs === qs && qs.phase === 'reveal') A.play(from).catch(() => {});
   });
 }
@@ -1026,14 +937,14 @@ function remote(cmd) {
   const last = qs.answers[qs.answers.length - 1];
   if (cmd === 'toggle') {
     if (ph === 'ready') act.startQ();
-    else if (ph === 'playing') (isBuzz() ? act.stop() : seno());
+    else if (ph === 'playing') act.stop();
     else if (ph === 'who' && !qs.ended) act.resume();
     else if (ph === 'judged' && last?.result === 'correct') doReveal();
     else if (ph === 'judged' && !qs.ended && !st.config.players.every((p) => qs.locked.includes(p.id))) act.resume();
     else if (ph === 'reveal') (A.isPlaying() ? A.pause() : A.play().catch(() => {}));
   } else if (cmd === 'next') {
     if (ph === 'reveal') act.next();
-    else if (['playing', 'who', 'judged', 'tjudge'].includes(ph)) doReveal();
+    else if (['playing', 'who', 'judged'].includes(ph)) doReveal();
   }
 }
 
@@ -1104,17 +1015,4 @@ $app.addEventListener('change', (e) => {
   const v = rangeLive(e);
   if (v) rangeCommit(...v);
 });
-// 長押しで答え確認（一斉回答モード）
-const showPeek = (el, on) => {
-  const s = curSong();
-  el.classList.toggle('on', on);
-  el.innerHTML = on ? `${esc(s.title)}<br><span class="sub">${esc(s.artist)}</span>` : '長押しで答えを確認（司会だけ見てね）';
-};
-$app.addEventListener('pointerdown', (e) => { const el = e.target.closest('[data-peek]'); if (el) { e.preventDefault(); showPeek(el, true); } });
-['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => $app.addEventListener(t, (e) => {
-  const el = e.target.closest?.('[data-peek]');
-  if (el) showPeek(el, false);
-}, true));
-$app.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-peek]')) e.preventDefault(); });
-
 init();
