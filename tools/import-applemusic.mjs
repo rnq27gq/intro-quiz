@@ -19,6 +19,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke', 'pl2000', 'pl2010', 'pl2020'];
 export const LATEST_SRC = ['top2026'];
 const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020 };
+// 年別プレイリスト（tools/applemusic-playlists.mjs）: yYYYY =「邦楽 ヒッツ：YYYY年」、topYYYY =「YYYY年トップソング100：日本」
+const hitYearOf = (src) => (/^y\d{4}$/.test(src) ? +src.slice(1) : 0);
+const isClassic = (src) => CLASSIC_SRC.includes(src) || !!hitYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src));
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
 export function cleanTitle(t) {
@@ -98,7 +101,10 @@ for (const s of byId.values()) {
   const dec = s.src.map((x) => DECADE[x]).find(Boolean);
   let yearApprox = false;
   if (dec && !(year >= dec && year < dec + 10)) { year = dec + 5; yearApprox = true; } // リマスター等で年がずれている
-  const classic = s.src.some((x) => CLASSIC_SRC.includes(x));
+  // 年別ヒッツはその年のヒット。発売日がヒット年より後（リマスター・ベスト盤）や大きく前なら、ヒット年にする
+  const hit = Math.min(...s.src.map(hitYearOf).filter(Boolean));
+  if (Number.isFinite(hit) && !(year >= hit - 2 && year <= hit)) { year = hit; yearApprox = false; }
+  const classic = s.src.some(isClassic);
   out.push({
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
     artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],

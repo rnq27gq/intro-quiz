@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224a';
-import * as G from './game.js?v=20261224a';
-import { judge, judgeSpoken } from './match.js?v=20261224a';
-import * as S from './store.js?v=20261224a';
-import * as V from './voice.js?v=20261224a';
+import * as A from './audio.js?v=20261224b';
+import * as G from './game.js?v=20261224b';
+import { judge, judgeSpoken } from './match.js?v=20261224b';
+import * as S from './store.js?v=20261224b';
+import * as V from './voice.js?v=20261224b';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -105,8 +105,8 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">${c.answerMode === 'buzz' ? '「はい！」→ストップ→答えを入力して自動判定。外れたら続きから' : `${c.togetherSec}秒流して「せーの」で全員回答。司会が正解者を選ぶ`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
     ${c.mode !== 'hits' ? `<div class="card"><h2>年代（世代に合わせて）</h2>
-      <div class="sub" style="margin:0 0 4px">から</div>${segBtns('setYearMin', c.yearMin || 0, [[0, '指定なし'], [1990, '1990'], [2000, '2000'], [2010, '2010'], [2020, '2020']])}
-      <div class="sub" style="margin:8px 0 4px">まで</div>${segBtns('setYearMax', c.yearMax || 0, [[1999, '1999'], [2009, '2009'], [2019, '2019'], [0, '今']])}
+      <div class="sub" style="margin:0 0 4px">から</div>${segBtns('setYearMin', c.yearMin || 0, [[0, '指定なし'], [1970, '1970'], [1980, '1980'], [1990, '1990'], [2000, '2000'], [2010, '2010'], [2020, '2020']])}
+      <div class="sub" style="margin:8px 0 4px">まで</div>${segBtns('setYearMax', c.yearMax || 0, [[1979, '1979'], [1989, '1989'], [1999, '1999'], [2009, '2009'], [2019, '2019'], [0, '今']])}
       <p class="sub" style="margin:6px 0 0">${yearLabel(c)}：${db.songs.filter((s) => s.pool && G.yearOk(s, c.yearMin, c.yearMax)).length}曲が対象</p></div>` : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'some', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}
       <p class="sub" style="margin:6px 0 0">${(st.config.fx ?? 'some') === 'off' ? 'いつも普通の音で出題' : `${(st.config.fx ?? 'some') === 'some' ? '4問に1問くらい' : '毎回'}、変な音で出題。正解すると +${G.FX_BONUS}点`}</p></div>
