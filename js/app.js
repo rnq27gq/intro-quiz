@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224k';
-import * as G from './game.js?v=20261224k';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224k';
-import * as S from './store.js?v=20261224k';
-import * as V from './voice.js?v=20261224k';
+import * as A from './audio.js?v=20261224l';
+import * as G from './game.js?v=20261224l';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224l';
+import * as S from './store.js?v=20261224l';
+import * as V from './voice.js?v=20261224l';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -115,7 +115,7 @@ function vSetup() {
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 2 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
-      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、全問その中から出ます（人ごとに均等）' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
     ${c.mode !== 'hits' ? vRange() : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'off', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}
@@ -247,7 +247,7 @@ function vPick() {
   const p = st.config.players[pk.idx];
   return `<div class="screen">
     <div class="top"><span class="sub">${pk.idx + 1} / ${st.config.players.length}人目</span><button class="small ghost" data-act="toSetup">戻る</button></div>
-    <div class="center"><div style="font-size:28px;font-weight:900">${esc(p.name)} さんの番</div><div class="sub">得意なアーティストを1〜3組えらんでね</div></div>
+    <div class="center"><div style="font-size:28px;font-weight:900">${esc(p.name)} さんの番</div><div class="sub">得意なアーティストを1〜3組えらんでね（問題は全部みんなが選んだアーティストから出ます）</div></div>
     <div id="pickChosen">${pickChosenHtml()}</div>
     <input type="search" id="pickQ" placeholder="🔍 アーティストを検索（ひらがなOK）" value="${esc(ui.pickQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
     <div class="alist" id="pickList">${pickListHtml()}</div>
@@ -537,6 +537,7 @@ function buildGame() {
   const rng = G.makeRng(st.seed);
   st.questions = G.buildQuestions(db, { ...qOpt(), count: c.count, players: c.players, picks: st.picks }, rng);
   if (!st.questions.length) { toast('出題できる曲がありません'); st.screen = 'setup'; render(); return; }
+  if (st.questions.length < c.count) toast(`選んだアーティストの曲が足りないので ${st.questions.length}問にします`);
   st.screen = 'play';
   st.q = 0;
   st.events = [];

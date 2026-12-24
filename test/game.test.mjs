@@ -59,14 +59,28 @@ function fakeDb() {
 const players = ['p1', 'p2', 'p3', 'p4', 'p5'].map((id) => ({ id, name: id }));
 const picks = { p1: ['A0', 'A1'], p2: ['A2'], p3: ['A3', 'A4', 'A5'], p4: ['A6'], p5: ['A6', 'A7'] };
 
-test('得意アーティストモード: 30問・持ち主20問(各4)・重複なし・持ち主連続なし', () => {
+test('得意アーティストモード: 全問が選んだアーティストの曲・人ごとにほぼ均等・重複なし・持ち主連続なし', () => {
   for (let seed = 1; seed <= 50; seed++) {
-    const q = buildQuestions(fakeDb(), { mode: 'artist', count: 30, players, picks }, makeRng(seed));
+    const db = fakeDb();
+    const q = buildQuestions(db, { mode: 'artist', count: 30, players, picks }, makeRng(seed));
     assert.equal(q.length, 30);
     assert.equal(new Set(q.map((x) => x.songId)).size, 30);
-    for (const p of players) assert.equal(q.filter((x) => x.owner === p.id).length, 4, `seed${seed} ${p.id}`);
-    for (let i = 1; i < q.length; i++) if (q[i].owner) assert.notEqual(q[i].owner, q[i - 1].owner, `seed${seed} 連続`);
+    assert.ok(q.every((x) => x.owner && picks[x.owner].includes(db.songs.find((s) => s.id === x.songId).artist)), `seed${seed} 全体の曲が混ざった`);
+    for (const p of players) assert.ok(q.filter((x) => x.owner === p.id).length >= 3, `seed${seed} ${p.id}`);
+    for (let i = 1; i < q.length; i++) assert.notEqual(q[i].owner, q[i - 1].owner, `seed${seed} 連続`);
   }
+});
+
+test('得意アーティストモード: 曲が足りなければ問題数を減らす・同じ人の中ではアーティストを交互に', () => {
+  const db = fakeDb();
+  const two = [{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }];
+  const q = buildQuestions(db, { mode: 'artist', count: 30, players: two, picks: { a: ['A0'], b: ['A1'] } }, makeRng(1));
+  assert.equal(q.length, 12); // 6曲 × 2組しかない
+  const mine = q.filter((x) => x.owner === 'a');
+  assert.equal(mine.length, 6);
+  const q2 = buildQuestions(db, { mode: 'artist', count: 4, players: [two[0]], picks: { a: ['A0', 'A1'] } }, makeRng(2));
+  const artists = q2.map((x) => db.songs.find((s) => s.id === x.songId).artist);
+  assert.deepEqual(new Set(artists).size, 2); // 4問で2組とも出る
 });
 
 test('持ち主の曲は選んだアーティストのもの', () => {
@@ -294,7 +308,7 @@ test('得意アーティスト「ボカロ（全般）」: オプションを入
   const two = [{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }];
   const q = buildQuestions(realDb, { mode: 'artist', count: 30, players: two, picks: { a: [VOCA_PICK], b: ['嵐'] }, includeVoca: true, maxPerArtist: 2 }, makeRng(3));
   const mine = q.filter((x) => x.owner === 'a').map((x) => realDb.songs.find((s) => s.id === x.songId));
-  assert.equal(mine.length, 10);
+  assert.equal(mine.length, 15); // 30問を2人で半分ずつ
   assert.ok(mine.every((s) => s.vocaloid));
 });
 

@@ -137,17 +137,34 @@ export function buildQuestions(db, opt, rng) {
     return shuffle(out, rng).map((s) => ({ songId: s.id, owner: null }));
   }
 
-  // artist（得意アーティスト）モード: 全体の2/3を各プレイヤーの選択から均等に、残りを全体プールから
-  // 本人が選んだアーティストには上限をかけない（上限は「残り」の曲に効く）
-  const perPlayer = players.length ? Math.floor((count * 2) / 3 / players.length) : 0;
-  const items = [];
-  // 候補が少ない人から先に確保（同じアーティストを選んだ人同士の取り合い対策）
+  // artist（得意アーティスト）モード: 全問を各プレイヤーが選んだアーティストから（全体の曲は混ぜない）
+  // 人ごとに1曲ずつ順番に取る（足りない人の分はほかの人で埋まる）。同じ人の中ではアーティストを交互に。
+  // 出題済みの曲は後回し。本人が選んだアーティストには同一アーティストの上限をかけない
+  const exclude = opt.exclude || new Set();
   const candsOf = (p) => { const names = new Set(picks[p.id] || []); return pool.filter((s) => isOwnedBy(s, names)); };
-  const order = shuffle(players, rng).map((p) => [p, candsOf(p)]).sort((a, b) => a[1].length - b[1].length);
-  for (const [p, cands] of order) {
-    pk.take(cands, perPlayer, { cap: false }).forEach((s) => items.push({ songId: s.id, owner: p.id }));
+  const queueOf = (p) => {
+    const byArtist = new Map();
+    for (const s of candsOf(p)) (byArtist.get(s.artist) || byArtist.set(s.artist, []).get(s.artist)).push(s);
+    const lists = shuffle([...byArtist.values()], rng).map((l) => [...shuffle(l.filter((s) => !exclude.has(s.id)), rng), ...shuffle(l.filter((s) => exclude.has(s.id)), rng)]);
+    const q = [];
+    for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) q.push(l[i]);
+    return q;
+  };
+  const queues = shuffle(players, rng).map((p) => ({ p, q: queueOf(p) }));
+  const used = new Set();
+  const items = [];
+  for (let progress = true; items.length < count && progress;) {
+    progress = false;
+    for (const x of queues) {
+      if (items.length >= count) break;
+      while (x.q.length && used.has(x.q[0].id)) x.q.shift(); // 同じアーティストを選んだ人同士で取り合った曲は飛ばす
+      const s = x.q.shift();
+      if (!s) continue;
+      used.add(s.id);
+      items.push({ songId: s.id, owner: x.p.id });
+      progress = true;
+    }
   }
-  pk.take(pool, count - items.length).forEach((s) => items.push({ songId: s.id, owner: null }));
   return spreadOwners(items, rng);
 }
 
