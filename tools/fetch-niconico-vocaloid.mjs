@@ -73,9 +73,16 @@ export function extractSongs(videos) {
 
 const BAD = /(remix|mix\b|inst|instrumental|karaoke|カラオケ|off vocal|live|ライブ|acoustic|cover|カバー|歌ってみた|music box|オルゴール|piano ver)/i;
 // 比べる前に版表記を落とす（「ヒバナ -Reloaded-」「〜」付き副題・feat.・括弧）
-const cleanTrack = (t) => String(t).replace(/\s*[(（\[［].*?[)）\]］]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+[-－][^-－]+[-－]?$/, '').replace(/\s*[~〜～].*?[~〜～]?$/, '').replace(/\s+feat\..*$/i, '').trim();
+const cleanTrack = (t) => String(t).replace(/\s*[(（\[［【].*?[)）\]］】]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+[-－][^-－]+[-－]?$/, '').replace(/\s*[~〜～].*?[~〜～]?$/, '').replace(/\s+feat\..*$/i, '').trim();
 // Apple Music 側の名義がタグと違うボカロP（ryo → supercell など）
-const ALIAS = { ryo: 'supercell', supercell: 'supercell', 'ryo(supercell)': 'supercell', kz: 'livetune', 'kz(livetune)': 'livetune', 'ハチ': '米津玄師', 'n-buna': 'ヨルシカ', 'バルーン': '須田景凪' };
+// ニコニコのタグ（カタカナ表記など） → Apple Music の名義
+const ALIAS = { ryo: 'supercell', ryosupercell: 'supercell', kz: 'livetune', kzlivetune: 'livetune', 'ハチ': '米津玄師', 'ナブナ': 'n-buna', 'ギガ': 'Giga', 'バルーン': 'バルーン', 'クワガタ': 'クワガタP', 'ピノキオ': 'ピノキオピー', 'ナユタン星人': 'ナユタン星人', 'じん': 'じん', 'ゆよゆっぺ': 'ゆよゆっぺ', 'トラボルタ': 'トラボルタ', 'ラマーズ': 'ラマーズP', 'ハヤシケイ': 'LIQ' };
+// タグにボカロPが無い有名曲（曲名 → Apple Music の名義）
+const SONG_ARTIST = { 'メルト': 'supercell', 'ワールドイズマイン': 'supercell', 'ブラック★ロックシューター': 'supercell', '恋は戦争': 'supercell' };
+// 曲データのアーティストの読み（DECO*27 → デコニーナ 等）。タグのカタカナ表記と名義を突き合わせるのに使う
+import { readFileSync } from 'node:fs';
+const YOMI = (() => { try { const db = JSON.parse(readFileSync(join(ROOT, 'data', 'songs.json'), 'utf8')); return new Map(db.songs.map((s) => [normalize(s.artist), normalize(s.artistYomi || '')])); } catch { return new Map(); } })();
+const stripP = (p) => p.replace(/(p|ｐ|ピー)$/i, '');
 // 歌っている人の欄にボカロの名前（feat. 初音ミク 等）があれば元の曲とみなす（歌ってみた等の人間のカバーには付かない）
 const VOICE_IN_ARTIST = /(初音ミク|hatsune miku|鏡音|巡音|gumi|megpoid|\bia\b|重音テト|kaito|meiko|flower|結月ゆかり|神威がくぽ|可不|音街ウナ)/i;
 
@@ -91,18 +98,26 @@ async function search(term, cache) {
 
 async function findTrack(song, cache) {
   const people = song.people.map((p) => normalize(p)).filter((p) => p.length >= 2);
-  const names = people.flatMap((p) => [p, ALIAS[p] && normalize(ALIAS[p])]).filter(Boolean);
-  const okArtist = (a) => { const na = normalize(a); return names.some((p) => na.includes(p) || p.includes(na.split(/[,&×]/)[0])) || VOICE_IN_ARTIST.test(a); };
-  const pick = (list, name) => list.find((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist));
+  const fixed = song.names.map((n) => SONG_ARTIST[n]).filter(Boolean).map(normalize);
+  const names = [...new Set([...fixed, ...people.flatMap((p) => [p, stripP(p), ALIAS[p] && normalize(ALIAS[p]), ALIAS[stripP(p)] && normalize(ALIAS[stripP(p)])])].filter((x) => x && x.length >= 2))];
+  // 歌っている人がタグのボカロP（名義・読み・末尾のPを外した形）と一致する時だけ元の曲とみなす
+  const okArtist = (a) => {
+    const parts = String(a).split(/\s*[,&×]\s*|\s+feat\.?\s+/i).map(normalize).filter(Boolean);
+    return parts.some((na) => { const y = YOMI.get(na); return names.some((p) => na === p || na.includes(p) || (p.length >= 3 && p.includes(na)) || (y && (y === p || y === stripP(p)))); });
+  };
+  // 同じ曲が複数あれば、歌唱欄にボカロの名前がある方（元のボカロ版）を優先
+  const pick = (list, name) => list.filter((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist))
+    .sort((x, y) => (VOICE_IN_ARTIST.test(y.artist + y.title) ? 1 : 0) - (VOICE_IN_ARTIST.test(x.artist + x.title) ? 1 : 0))[0];
   // 1. 曲名だけで  2. 見つからなければ「曲名＋ボカロP（タグの上位3つ）」で探し直す
   for (const name of song.names) {
     const hit = pick(await search(name, cache), name);
     if (hit) return { name, ...hit };
   }
-  const who = song.people.filter((p) => !song.names.includes(p)).slice(0, 3);
+  const who = [...song.names.map((n) => SONG_ARTIST[n]).filter(Boolean), ...song.people.filter((p) => !song.names.includes(p))].slice(0, 3);
   for (const name of song.names.slice(0, 2)) {
     for (const p of who) {
-      const hit = pick(await search(`${name} ${ALIAS[normalize(p)] || p}`, cache), name);
+      const q = ALIAS[normalize(p)] || ALIAS[stripP(normalize(p))] || p;
+      const hit = pick(await search(`${name} ${q}`, cache), name);
       if (hit) return { name, ...hit };
     }
   }
