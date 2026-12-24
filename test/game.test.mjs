@@ -240,3 +240,16 @@ test('得意アーティストの全件リスト: 年代で絞り込み・除外
   const old = artistList(realDb, { yearMin: 1970, yearMax: 1989 });
   assert.ok(old.length > 0 && old.length < all.length);
 });
+
+test('漢字の別名: 英字・かなの曲名に漢字で答えても正解（実データ）', () => {
+  const find = (t, a) => realDb.songs.find((s) => s.title === t && s.artist === a);
+  const hanabi = find('HANABI', 'Mr.Children');
+  assert.equal(judge(hanabi, { title: '花火' }).result, 'correct');
+  assert.equal(judgeSpoken(hanabi, ['花火']).result, 'correct');
+  assert.equal(judge(hanabi, { title: 'はなび' }).result, 'correct');
+  assert.equal(judge(hanabi, { title: '花見' }).result, 'wrong');
+  const s = realDb.songs.find((x) => x.title === 'TSUNAMI');
+  assert.equal(judge(s, { title: '津波' }).result, 'correct');
+  // 長音を落とした読みで別の漢字に当たらない（「ハニー」→「埴」など）
+  for (const x of realDb.songs) for (const a of x.titleAliases || []) assert.notEqual(a, '埴', x.title);
+});

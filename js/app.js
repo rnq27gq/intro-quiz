@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224f';
-import * as G from './game.js?v=20261224f';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224f';
-import * as S from './store.js?v=20261224f';
-import * as V from './voice.js?v=20261224f';
+import * as A from './audio.js?v=20261224g';
+import * as G from './game.js?v=20261224g';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224g';
+import * as S from './store.js?v=20261224g';
+import * as V from './voice.js?v=20261224g';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -869,7 +869,7 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
   const msg = {
     correct: `${heard}正解！`, // 得点者・点数は読まない（画面で）
     artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
-    wrong: `${heard}不正解。${pts}`,
+    wrong: '不正解', // 間違えた回答（聞き取った言葉）は読まない
   }[kind];
   setTimeout(() => { if (st.qs === qs && qs.phase === 'judged') say(msg); }, 600); // チャイムの後に
 }

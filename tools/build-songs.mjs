@@ -10,6 +10,7 @@ import { ARTISTS } from './src-artists.mjs';
 import { HITS_2026 } from './src-hits2026.mjs';
 import { EXTRA_SONGS, NEW_ARTISTS } from './src-artists-extra.mjs';
 import { normalize, isMatch } from '../js/match.js';
+import kuromoji from 'kuromoji';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, 'tools', 'itunes-cache.json');
@@ -153,6 +154,37 @@ function stableId(key) {
   for (const ch of key) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
   return 's' + h.toString(36);
 }
+// ---- 漢字の別名（「HANABI」に「花火」と答えても正解にする） ----
+// kuromoji の辞書（IPADIC）を読みから逆に引き、曲名の読みと同じ読みの普通名詞を別名に足す（よく使われる順に最大3つ）
+const kanjiByReading = await (async () => {
+  const tk = await new Promise((res, rej) => kuromoji.builder({ dicPath: join(ROOT, 'node_modules', 'kuromoji', 'dict') }).build((e, t) => (e ? rej(e) : res(t))));
+  const tid = tk.token_info_dictionary;
+  const map = new Map();
+  let empty = 0;
+  for (let id = 0; id < tid.dictionary.buffer.length; id += 10) { // 1項目 10バイト（左ID・右ID・コスト・素性の位置）
+    const f = tid.getFeatures(String(id));
+    if (!f) { if (++empty > 100) break; continue; }
+    empty = 0;
+    const [surface, pos, pos2, , , , , , reading] = f.split(',');
+    if (pos !== '名詞' || pos2 === '固有名詞' || !/[一-鿿]/.test(surface) || !reading || reading === '*') continue;
+    const cost = tid.dictionary.getShort(id + 4);
+    if (!map.has(reading)) map.set(reading, new Map());
+    const m = map.get(reading);
+    if (!m.has(surface) || m.get(surface) > cost) m.set(surface, cost);
+  }
+  return map;
+})();
+function kanjiAliases(s) {
+  // 読みは長音「ー」も含めて完全一致で引く（normalize は「ー」を消すので「ハニー」が「埴(ハニ)」に当たってしまう）
+  const reading = String(s.titleYomi || s.title).replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s　]/g, '');
+  if (!/^[ァ-ヺー]+$/.test(reading)) return [];
+  const m = kanjiByReading.get(reading);
+  if (!m) return [];
+  const have = new Set([s.title, ...(s.titleAliases || [])].map(normalize));
+  return [...m.entries()].sort((a, b) => a[1] - b[1]).map(([w]) => w).filter((w) => !have.has(normalize(w))).slice(0, 3);
+}
+let kanjiAdded = 0;
+
 const out = [];
 let n = 0;
 for (const [key, s] of list2) {
@@ -161,6 +193,8 @@ for (const [key, s] of list2) {
   if (!s.titleYomi && !/^[぀-ヿー\s]+$/.test(s.title)) console.warn('読みなし(カナ以外):', s.title);
   s.id = stableId(key); // データを作り直しても変わらないID（「知らない曲」記録用）
   n++;
+  const ka = kanjiAliases(s);
+  if (ka.length) { s.titleAliases = [...(s.titleAliases || []), ...ka]; kanjiAdded++; }
   out.push({ ...s, preview: c.preview, artwork: c.artwork, key });
 }
 const idByKey = Object.fromEntries(out.map((s) => [s.key, s.id]));
@@ -170,5 +204,6 @@ const artistsOut = artists
 for (const s of out) delete s.key;
 
 await writeFile(OUT, JSON.stringify({ builtAt: new Date().toISOString(), artists: artistsOut, songs: out }, null, 0));
+console.log(`漢字の別名を足した曲: ${kanjiAdded}曲`);
 console.log(`\n出力: ${out.length}曲 / アーティスト${artistsOut.length}組 / 最新ヒット${out.filter((s) => s.hit2026).length}曲`);
 if (fail.length) console.log(`\n解決失敗 ${fail.length}件:\n` + fail.join('\n'));
