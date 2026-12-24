@@ -72,23 +72,39 @@ export function extractSongs(videos) {
 }
 
 const BAD = /(remix|mix\b|inst|instrumental|karaoke|カラオケ|off vocal|live|ライブ|acoustic|cover|カバー|歌ってみた|music box|オルゴール|piano ver)/i;
-const cleanTrack = (t) => String(t).replace(/\s*[(（\[［].*?[)）\]］]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+feat\..*$/i, '').trim();
+// 比べる前に版表記を落とす（「ヒバナ -Reloaded-」「〜」付き副題・feat.・括弧）
+const cleanTrack = (t) => String(t).replace(/\s*[(（\[［].*?[)）\]］]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+[-－][^-－]+[-－]?$/, '').replace(/\s*[~〜～].*?[~〜～]?$/, '').replace(/\s+feat\..*$/i, '').trim();
+// Apple Music 側の名義がタグと違うボカロP（ryo → supercell など）
+const ALIAS = { ryo: 'supercell', supercell: 'supercell', 'ryo(supercell)': 'supercell', kz: 'livetune', 'kz(livetune)': 'livetune', 'ハチ': '米津玄師', 'n-buna': 'ヨルシカ', 'バルーン': '須田景凪' };
+// 歌っている人の欄にボカロの名前（feat. 初音ミク 等）があれば元の曲とみなす（歌ってみた等の人間のカバーには付かない）
+const VOICE_IN_ARTIST = /(初音ミク|hatsune miku|鏡音|巡音|gumi|megpoid|\bia\b|重音テト|kaito|meiko|flower|結月ゆかり|神威がくぽ|可不|音街ウナ)/i;
 
 /** iTunes で同じ曲名・ボカロPの曲を探す */
+async function search(term, cache) {
+  if (!(term in cache)) {
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=50`);
+    cache[term] = res.ok ? (await res.json()).results.map((r) => ({ id: r.trackId, title: r.trackName, artist: r.artistName, preview: !!r.previewUrl })) : null;
+    await sleep(3200); // iTunes は約20回/分まで
+  }
+  return cache[term] || [];
+}
+
 async function findTrack(song, cache) {
+  const people = song.people.map((p) => normalize(p)).filter((p) => p.length >= 2);
+  const names = people.flatMap((p) => [p, ALIAS[p] && normalize(ALIAS[p])]).filter(Boolean);
+  const okArtist = (a) => { const na = normalize(a); return names.some((p) => na.includes(p) || p.includes(na.split(/[,&×]/)[0])) || VOICE_IN_ARTIST.test(a); };
+  const pick = (list, name) => list.find((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist));
+  // 1. 曲名だけで  2. 見つからなければ「曲名＋ボカロP（タグの上位3つ）」で探し直す
   for (const name of song.names) {
-    const key = name;
-    if (!(key in cache)) {
-      const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&country=JP&entity=song&limit=50`);
-      cache[key] = res.ok ? (await res.json()).results.map((r) => ({ id: r.trackId, title: r.trackName, artist: r.artistName, preview: !!r.previewUrl })) : null;
-      await sleep(3200); // iTunes は約20回/分まで
-    }
-    const people = song.people.map(normalize).filter((p) => p.length >= 2);
-    const n = normalize(name);
-    const hit = (cache[key] || []).find((r) => r.preview && !BAD.test(r.title)
-      && normalize(cleanTrack(r.title)) === n
-      && people.some((p) => normalize(r.artist).includes(p) || p.includes(normalize(r.artist).split(/[,&×]/)[0])));
+    const hit = pick(await search(name, cache), name);
     if (hit) return { name, ...hit };
+  }
+  const who = song.people.filter((p) => !song.names.includes(p)).slice(0, 3);
+  for (const name of song.names.slice(0, 2)) {
+    for (const p of who) {
+      const hit = pick(await search(`${name} ${ALIAS[normalize(p)] || p}`, cache), name);
+      if (hit) return { name, ...hit };
+    }
   }
   return null;
 }
