@@ -110,9 +110,12 @@ const appleGroups = new Map();
 let appleAdded = 0, appleDup = 0;
 for (const ap of apple) {
   const [key, key2] = appleKeys(ap);
-  const exist = songs.get(key) || songs.get(key2);
-  if (exist) { // 手書きと重複: 年間トップ100入りなら最新ヒット扱いに
+  // 表記違いの同じアーティスト（「レディー・ガガ」と「Lady Gaga」など）は、読みで見つけた側の名前でも重複を確かめる
+  const owner0 = artistIndex.get(normalize(ap.artist)) || artistIndex.get(normalize(mainArtist(ap.artist)));
+  const exist = songs.get(key) || songs.get(key2) || (owner0 && songs.get(keyOf(owner0.name, ap.title)));
+  if (exist) { // 手書き・ほかの版と重複: 年間トップ100入りなら最新ヒット扱いに、紅白で歌われた年はまとめる
     if (ap.latest) exist.hit2026 = true;
+    if (ap.kohaku?.length) exist.kohaku = [...new Set([...(exist.kohaku || []), ...ap.kohaku])].sort();
     appleDup++;
     continue;
   }
@@ -123,6 +126,7 @@ for (const ap of apple) {
     artist: owner ? owner.name : ap.artist, artistYomi: owner ? owner.yomi : ap.artistYomi,
     artistAliases: owner ? owner.aliases : ap.artistAliases, genre: owner ? owner.genre : ap.genre,
     year: ap.year, yearApprox: ap.yearApprox || undefined, pool: true, hit2026: !!ap.latest,
+    kohaku: ap.kohaku?.length ? ap.kohaku : undefined,
   };
   songs.set(key, s);
   cache[key] = { preview: ap.preview, artwork: ap.artwork };

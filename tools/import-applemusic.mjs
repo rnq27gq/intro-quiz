@@ -18,10 +18,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 定番（年代不問）と最新（Apple Music「2026年トップソング100：日本」）の区分
 export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke', 'pl2000', 'pl2010', 'pl2020'];
 export const LATEST_SRC = ['top2026'];
-const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020 };
+const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020, drama10s: 2010, idol10s: 2010, love10s: 2010, movie10s: 2010 };
 // 年別プレイリスト（tools/applemusic-playlists.mjs）: yYYYY =「邦楽 ヒッツ：YYYY年」、topYYYY =「YYYY年トップソング100：日本」
-const hitYearOf = (src) => (/^y\d{4}$/.test(src) ? +src.slice(1) : 0);
-const isClassic = (src) => CLASSIC_SRC.includes(src) || !!hitYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src));
+// ジャンル別の年別ヒッツ: rockYYYY / animeYYYY / hiphopYYYY。紅白: kNN（第NN回 = 1949+NN 年）
+const hitYearOf = (src) => { const m = src.match(/^(?:y|rock|anime|hiphop)(\d{4})$/); return m ? +m[1] : 0; };
+const kohakuYearOf = (src) => (/^k\d+$/.test(src) ? 1949 + +src.slice(1) : 0);
+const isClassic = (src) => CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src));
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
 export function cleanTitle(t) {
@@ -109,6 +111,7 @@ for (const s of byId.values()) {
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
     artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
     genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
+    kohaku: [...new Set(s.src.map(kohakuYearOf).filter(Boolean))].sort(),
     preview: c.preview, artwork: c.artwork,
   });
 }
