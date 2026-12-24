@@ -13,6 +13,9 @@ const SRC = join(ROOT, 'tools', 'src-applemusic.tsv');
 const CACHE = join(ROOT, 'tools', 'applemusic-lookup-cache.json');
 const OUT = join(ROOT, 'tools', 'applemusic.json');
 const REVIEW = process.argv.includes('--review');
+// 知名度の精査結果（tools/check-popularity.mjs が作る）。keep: false の曲は普段の出題に入れない
+let POPULARITY = {};
+try { POPULARITY = JSON.parse(await readFile(join(ROOT, 'tools', 'popularity.json'), 'utf8')); } catch {}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 定番（年代不問）と最新（Apple Music「2026年トップソング100：日本」）の区分
@@ -107,12 +110,14 @@ for (const s of byId.values()) {
   // 年別ヒッツはその年のヒット。発売日がヒット年より後（リマスター・ベスト盤）や大きく前なら、ヒット年にする
   const hit = Math.min(...s.src.map(hitYearOf).filter(Boolean));
   if (Number.isFinite(hit) && !(year >= hit - 2 && year <= hit)) { year = hit; yearApprox = false; }
-  const classic = s.src.some(isClassic);
+  const niche = POPULARITY[s.id]?.keep === false;
+  const classic = !niche && s.src.some(isClassic);
   out.push({
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
     artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
     genre: s.src.every(isVoc) ? 'ボカロ' : mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
     vocaloid: s.src.some(isVoc),
+    niche: niche || undefined,
     kohaku: [...new Set(s.src.map(kohakuYearOf).filter(Boolean))].sort(),
     preview: c.preview, artwork: c.artwork,
   });

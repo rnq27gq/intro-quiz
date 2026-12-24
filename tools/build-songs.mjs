@@ -110,6 +110,7 @@ for (const a of artists) for (const n of [a.name, a.yomi, ...a.aliases]) if (n) 
 const appleGroups = new Map();
 // ボカロだけの曲は、同じ曲名の別バージョン（歌ってみた等）を1曲にまとめる（先に出てきた方を残す）
 const vocTitles = new Set();
+let nicheSkipped = 0;
 let appleAdded = 0, appleDup = 0;
 for (const ap of apple) {
   const [key, key2] = appleKeys(ap);
@@ -124,6 +125,8 @@ for (const ap of apple) {
     appleDup++;
     continue;
   }
+  // 知名度の精査で外した曲（tools/popularity.json）は出力しない（ボカロとしても入っている曲は除く）
+  if (ap.niche && !ap.vocaloid) { nicheSkipped++; continue; }
   if (ap.vocaloid && !ap.classic && !ap.latest) {
     const t = normalize(ap.title);
     if (vocTitles.has(t)) { appleDup++; continue; }
@@ -155,7 +158,7 @@ for (const g of appleGroups.values()) {
   const genre = Object.entries(g.genres.reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1])[0][0];
   artists.push({ name: g.name, yomi: g.yomi, aliases: g.aliases, genre, keys: g.keys });
 }
-console.log(`Apple Music 由来: 追加 ${appleAdded}曲 / 手書きと重複 ${appleDup}曲`);
+console.log(`Apple Music 由来: 追加 ${appleAdded}曲 / 手書きと重複 ${appleDup}曲 / 知名度の精査で外した ${nicheSkipped}曲`);
 const list2 = [...songs.entries()];
 
 // ---- 出力 ----

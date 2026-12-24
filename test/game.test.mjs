@@ -318,3 +318,13 @@ test('版の番号: index.html と js/app.js の ?v= がそろっている（ず
   const vs = new Set([...html.matchAll(/\?v=([0-9a-z]+)/g), ...app.matchAll(/\.js\?v=([0-9a-z]+)/g)].map((m) => m[1]));
   assert.equal(vs.size, 1, [...vs].join(', '));
 });
+
+// ---- 知名度の精査ツール ----
+test('知名度の精査: 曲名の比較と、根拠が強い元', async () => {
+  const { baseTitle, strongSrc } = await import('../tools/check-popularity.mjs');
+  assert.equal(baseTitle('ヒバナ -Reloaded-'), baseTitle('ヒバナ'));
+  assert.equal(baseTitle('モザイクロール (feat. GUMI)'), baseTitle('モザイクロール'));
+  assert.equal(baseTitle('Lemon - Single'), 'lemon');
+  for (const x of ['top2024', 'k77', 'y2005', 'heisei', 'karaoke', '90s']) assert.ok(strongSrc(x), x);
+  for (const x of ['y2019', 'rock2023', 'anime2022', 'idol10s', 'vocbest']) assert.ok(!strongSrc(x), x);
+});
