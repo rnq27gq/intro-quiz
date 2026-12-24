@@ -27,7 +27,7 @@ export function shuffle(arr, rng) {
 
 /** 選択肢として各プレイヤーに提示するアーティスト（ランダムn組） */
 export function artistChoices(db, rng, n = 8, yearMin = 0, yearMax = 0, excludeArtists = new Set()) {
-  const ok = db.artists.filter((a) => !excludeArtists.has(a.name) && a.songIds.some((id) => yearOk(byId(db, id), yearMin, yearMax)));
+  const ok = db.artists.filter((a) => !excludeArtists.has(a.name) && a.songIds.some((id) => { const s = byId(db, id); return s?.pool && yearOk(s, yearMin, yearMax); }));
   return shuffle(ok, rng).slice(0, n).map((a) => a.name);
 }
 
@@ -41,11 +41,12 @@ export function byId(db, id) {
 export const yearOk = (s, yearMin = 0, yearMax = 0) => !!s && (!yearMin || s.year >= yearMin) && (!yearMax || s.year <= yearMax);
 
 /** モードごとの出題候補（除外アーティストは含めない） */
-export function candidates(db, { mode, yearMin = 0, yearMax = 0, kohakuMin = 0, kohakuMax = 0, excludeArtists } = {}) {
+export function candidates(db, { mode, yearMin = 0, yearMax = 0, kohakuMin = 0, kohakuMax = 0, excludeArtists, includeVoca = false } = {}) {
   const exA = excludeArtists || new Set();
   const base = mode === 'hits' ? db.songs.filter((s) => s.hit2026)
     : mode === 'kohaku' ? db.songs.filter((s) => kohakuOk(s, kohakuMin, kohakuMax))
-    : db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
+    // 得意アーティスト・ミックス: 普段の曲（pool）。追加オプション「ボカロ曲を出題候補に入れる」でボカロ曲も
+    : db.songs.filter((s) => (s.pool || (includeVoca && s.vocaloid)) && yearOk(s, yearMin, yearMax));
   return base.filter((s) => !exA.has(s.artist));
 }
 
@@ -58,11 +59,11 @@ export const kohakuEdition = (year) => year - 1949;
  * 得意アーティストの選択肢（全件）。年代の範囲に曲があるアーティストを、曲の多い順に
  * @returns [{name, yomi, n}]
  */
-export function artistList(db, { yearMin = 0, yearMax = 0, excludeArtists } = {}) {
+export function artistList(db, { yearMin = 0, yearMax = 0, excludeArtists, includeVoca = false } = {}) {
   const exA = excludeArtists || new Set();
   return db.artists
     .filter((a) => !exA.has(a.name))
-    .map((a) => ({ name: a.name, yomi: a.yomi || '', n: a.songIds.filter((id) => yearOk(byId(db, id), yearMin, yearMax)).length }))
+    .map((a) => ({ name: a.name, yomi: a.yomi || '', n: a.songIds.filter((id) => { const s = byId(db, id); return (s?.pool || (includeVoca && s?.vocaloid)) && yearOk(s, yearMin, yearMax); }).length })) // ボカロだけの曲は、オプションを入れた時だけ数える
     .filter((a) => a.n > 0)
     .sort((a, b) => b.n - a.n || a.yomi.localeCompare(b.yomi, 'ja'));
 }
@@ -188,8 +189,10 @@ export function spreadOwners(items, rng) {
 export function makeChoices(db, song, rng, n = 4) {
   const seen = new Set([norm(song.title)]);
   const score = (s) => (s.genre === song.genre ? 0 : 10) + Math.min(Math.abs(s.year - song.year), 30) / 3 + rng() * 6;
+  // はずれの選択肢は同じ種類の曲から（普段の曲にボカロだけの曲を混ぜない・ボカロの問題はボカロ曲から）
+  const secret = song.vocaloid && !song.pool;
   const cands = db.songs
-    .filter((s) => s.id !== song.id && s.artist !== song.artist)
+    .filter((s) => s.id !== song.id && s.artist !== song.artist && (secret ? s.vocaloid : s.pool || s.hit2026))
     .map((s) => [score(s), s])
     .sort((a, b) => a[0] - b[0]);
   const out = [song.title];

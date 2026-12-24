@@ -233,7 +233,7 @@ test('紅白モード: 指定の開催年に紅白で歌われた曲だけ', () 
 
 test('得意アーティストの全件リスト: 年代で絞り込み・除外・曲の多い順', () => {
   const all = artistList(realDb);
-  assert.equal(all.length, realDb.artists.length);
+  assert.equal(all.length, realDb.artists.filter((a) => a.songIds.some((id) => realDb.songs.find((s) => s.id === id)?.pool)).length); // ボカロだけのアーティストは除く
   for (let i = 1; i < all.length; i++) assert.ok(all[i - 1].n >= all[i].n);
   const exA = new Set([all[0].name]);
   assert.ok(!artistList(realDb, { excludeArtists: exA }).some((a) => a.name === all[0].name));
@@ -252,4 +252,36 @@ test('漢字の別名: 英字・かなの曲名に漢字で答えても正解（
   assert.equal(judge(s, { title: '津波' }).result, 'correct');
   // 長音を落とした読みで別の漢字に当たらない（「ハニー」→「埴」など）
   for (const x of realDb.songs) for (const a of x.titleAliases || []) assert.notEqual(a, '埴', x.title);
+});
+
+test('ボカロ曲: ふだんは出ない（出題・4択・アーティスト一覧）。追加オプションで候補に入る', () => {
+  const vocOnly = new Set(realDb.songs.filter((s) => s.vocaloid && !s.pool).map((s) => s.id));
+  assert.ok(vocOnly.size > 100);
+  for (const mode of ['artist', 'mix', 'hits', 'kohaku']) {
+    for (let seed = 1; seed <= 5; seed++) {
+      const q = buildQuestions(realDb, { mode, count: 30, players, picks: {} }, makeRng(seed));
+      assert.ok(q.every((x) => !vocOnly.has(x.songId)), `${mode} seed${seed}`);
+    }
+  }
+  // オプションを入れると、ミックス・得意アーティストの候補に入る（2026トップ100・紅白には入らない）
+  assert.equal(candidates(realDb, { mode: 'mix', includeVoca: true }).filter((s) => vocOnly.has(s.id)).length, vocOnly.size);
+  assert.equal(candidates(realDb, { mode: 'hits', includeVoca: true }).filter((s) => vocOnly.has(s.id)).length, 0);
+  assert.equal(candidates(realDb, { mode: 'kohaku', includeVoca: true }).filter((s) => vocOnly.has(s.id)).length, 0);
+  let seen = 0;
+  for (let seed = 1; seed <= 5; seed++) seen += buildQuestions(realDb, { mode: 'mix', count: 30, includeVoca: true, yearMin: 2008 }, makeRng(seed)).filter((x) => vocOnly.has(x.songId)).length;
+  assert.ok(seen > 0, 'ミックスにボカロ曲が混ざる');
+  // 4択のはずれ: 普段の曲 → ボカロだけの曲を含まない / ボカロの曲 → ボカロ曲から
+  const vocTitles = new Set(realDb.songs.filter((s) => vocOnly.has(s.id)).map((s) => s.title));
+  const normal = realDb.songs.find((s) => s.pool && !s.vocaloid);
+  for (let seed = 1; seed <= 20; seed++) assert.ok(makeChoices(realDb, normal, makeRng(seed)).every((t) => t === normal.title || !vocTitles.has(t) || realDb.songs.some((s) => s.title === t && s.pool)));
+  const voc = realDb.songs.find((s) => vocOnly.has(s.id));
+  const vc = makeChoices(realDb, voc, makeRng(2));
+  assert.equal(vc.length, 4);
+  assert.ok(vc.every((t) => realDb.songs.some((s) => s.title === t && s.vocaloid)));
+  // 得意アーティストの一覧: ボカロだけのボカロPは、オプションを入れた時だけ出る
+  const vocOnlyArtists = realDb.artists.filter((a) => a.songIds.every((id) => vocOnly.has(id)));
+  assert.ok(vocOnlyArtists.length > 0);
+  const off = new Set(artistList(realDb).map((a) => a.name));
+  const on = new Set(artistList(realDb, { includeVoca: true }).map((a) => a.name));
+  assert.ok(vocOnlyArtists.every((a) => !off.has(a.name) && on.has(a.name)));
 });

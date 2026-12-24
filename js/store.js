@@ -30,3 +30,4 @@ export const loadExclude = () => new Set(Object.keys(REC).flatMap((k) => [...loa
 const EXA = 'introquiz.exArtists.v1';
 export const loadExArtists = () => { try { return new Set(JSON.parse(localStorage.getItem(EXA)) || []); } catch { return new Set(); } };
 export const saveExArtists = (set) => localStorage.setItem(EXA, JSON.stringify([...set]));
+

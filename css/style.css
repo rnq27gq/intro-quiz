@@ -161,3 +161,12 @@ input[type=search] {
 button.aitem { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 46px; padding: 8px 12px; }
 button.aitem small { color: var(--sub); font-size: 13px; }
 button.aitem.sel small { color: #fff; }
+
+/* 追加オプション（ふだんは閉じている） */
+details.extra summary { cursor: pointer; font-weight: 700; color: var(--sub); list-style: none; }
+details.extra summary::-webkit-details-marker { display: none; }
+details.extra summary::after { content: ' ▸'; }
+details.extra[open] summary::after { content: ' ▾'; }
+label.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 16px; color: var(--text); }
+label.check input { width: 24px; height: 24px; accent-color: var(--blue); }
+label.check small { flex-basis: 100%; color: var(--sub); font-size: 13px; padding-left: 32px; }

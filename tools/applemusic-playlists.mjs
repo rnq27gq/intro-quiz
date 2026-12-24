@@ -103,4 +103,12 @@ export const PLAYLISTS = [
   ['k75', '第75回NHK紅白歌合戦', 'pl.110755f44420479abec9bfa8d6cbf7a3'],
   ['k76', '第76回NHK紅白歌合戦', 'pl.f7f115e5fd654da49c21b6b4b1816506'],
   ['k77', '第77回NHK紅白歌合戦', 'pl.6debed91bc6f43ccb8dc7d060a845f96'],
+  // ボカロ（vocXXX）: 隠しモード「ボカロ」専用。普段の出題（pool）には入れない
+  ['vocbest', 'ボーカロイド ベスト', 'pl.4a530db4d222486b8e1baaa0d4cb22dc'],
+  ['vocstd', '定番！ボカロ名曲選！（Nipponophone）', 'pl.ad191a00779948fea3ea257fc92dcaf5'],
+  ['vocjoy', 'ボーカロイド カラオケヒットソング（JOYSOUND）', 'pl.abf64bf4a67142fdaba5418f6c80095d'],
+  ['vocintro', 'はじめての ボーカロイド', 'pl.658f46749b984588ab0f7498184a1c85'],
+  ['voclove', 'ラブソング：ボーカロイド', 'pl.58bea4eae60042c2a7302ff2c550e057'],
+  ['vocwa', 'ボーカロイド：和風曲', 'pl.a1311c58a5784c36b643f24266526655'],
+  ['vocrinlen', 'ボーカロイド：鏡音リン・レン', 'pl.b6f0f5a3591149dfa19e647dc4bbb2b3'],
 ];

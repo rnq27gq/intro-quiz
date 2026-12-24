@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224g';
-import * as G from './game.js?v=20261224g';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224g';
-import * as S from './store.js?v=20261224g';
-import * as V from './voice.js?v=20261224g';
+import * as A from './audio.js?v=20261224i';
+import * as G from './game.js?v=20261224i';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224i';
+import * as S from './store.js?v=20261224i';
+import * as V from './voice.js?v=20261224i';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -107,7 +107,7 @@ function vSetup() {
   const nHit = db.songs.filter((s) => s.hit2026).length;
   return `<div class="screen">
     <div class="top"><h1>🎵 ドライブ曲当てクイズ</h1></div>
-    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.length}</b> 曲（アーティスト ${db.artists.length} 組・2026年間トップ ${nHit} 曲）</div>
+    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.filter((s) => s.pool || s.hit2026 || s.kohaku).length}</b> 曲（アーティスト ${db.artists.length} 組・2026年間トップ ${nHit} 曲${c.includeVoca ? `＋ボカロ ${db.songs.filter((s) => s.vocaloid && !s.pool).length} 曲` : ''}）</div>
     ${resumeData ? `<button class="mid big" data-act="resume">▶ 中断したゲームを再開（${resumeData.screen === 'play' ? `${resumeData.q + 1}/${resumeData.questions.length}問目` : 'アーティスト選択中'}）</button>` : ''}
     <div class="card"><h2>プレイヤー（${c.players.length}人）</h2>
       <div class="grid2">${c.players.map((p, i) => `<input type="text" data-name="${i}" value="${esc(p.name)}" placeholder="プレイヤー${i + 1}" maxlength="8">`).join('')}</div>
@@ -134,12 +134,13 @@ function vSetup() {
       <p class="sub" style="margin:6px 0 0">車のハンドルやイヤホンの ⏯ ボタンでもストップ／再開、⏭ で正解発表・次の問題へ</p></div>
     <button class="primary big" data-act="start">ゲーム開始</button>
     <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点<br>ラスト${G.DOUBLE_LAST}問は2倍</p>
+    ${vExtra()}
     ${vRecords()}
   </div>`;
 }
 
 const maxPer = () => st.config.maxPerArtist ?? 2;
-const qOpt = () => { const c = st.config; return { mode: c.mode, yearMin: c.yearMin, yearMax: c.yearMax, kohakuMin: c.kohakuMin || 0, kohakuMax: c.kohakuMax || 0, maxPerArtist: maxPer(), excludeArtists: S.loadExArtists(), exclude: S.loadExclude() }; };
+const qOpt = () => { const c = st.config; return { mode: c.mode, yearMin: c.yearMin, yearMax: c.yearMax, kohakuMin: c.kohakuMin || 0, kohakuMax: c.kohakuMax || 0, includeVoca: !!c.includeVoca, maxPerArtist: maxPer(), excludeArtists: S.loadExArtists(), exclude: S.loadExclude() }; };
 
 // ---------------- 範囲スライダー（年代 / 紅白の開催年） ----------------
 function rangeCfg() {
@@ -217,6 +218,15 @@ function vArtistLimit() {
     <p class="sub" style="margin:6px 0 0">${exA.size ? `${exA.size}組を除外中` : '数字はこのモードでの曲数'}</p></div>`;
 }
 
+/** 追加オプション（ふだんは閉じておく） */
+function vExtra() {
+  const c = st.config;
+  const nVoc = db.songs.filter((s) => s.vocaloid && !s.pool).length;
+  return `<details class="card extra" id="extra" ${ui.extraOpen || c.includeVoca ? 'open' : ''}><summary>⚙ 追加オプション</summary>
+    <label class="check"><input type="checkbox" id="optVoca" ${c.includeVoca ? 'checked' : ''}> ボカロ曲を出題候補に入れる<small>有名なボーカロイド曲 ${nVoc}曲（得意アーティスト・ミックスで出題。ボカロPも得意アーティストに選べる）</small></label>
+  </details>`;
+}
+
 /** 出題の記録（次のゲームで除外）とリセット・アプリ更新 */
 function vRecords() {
   const ids = new Set(db.songs.map((s) => s.id));
@@ -249,7 +259,7 @@ function pickChosenHtml() {
 /** 全アーティスト（年代の範囲に曲がある・除外以外）を曲の多い順に。検索語があれば名前・読みで絞り込み */
 function pickListHtml() {
   const c = st.config;
-  const all = G.artistList(db, { yearMin: c.yearMin, yearMax: c.yearMax, excludeArtists: S.loadExArtists() });
+  const all = G.artistList(db, { yearMin: c.yearMin, yearMax: c.yearMax, excludeArtists: S.loadExArtists(), includeVoca: !!c.includeVoca });
   const q = normalize(ui.pickQ);
   const list = q ? all.filter((a) => normalize(a.name).includes(q) || normalize(a.yomi).includes(q)) : all;
   const ch = st.pick.chosen;
@@ -1010,12 +1020,15 @@ $app.addEventListener('keydown', (e) => {
   if (e.target.id === 'inTitle') { e.preventDefault(); document.getElementById('inArtist')?.focus(); }
   else if (e.target.id === 'inArtist') { e.preventDefault(); act.submit(); }
 });
+// 追加オプションの開け閉めを描き直しても保つ
+$app.addEventListener('toggle', (e) => { if (e.target.id === 'extra') ui.extraOpen = e.target.open; }, true);
 // 範囲スライダー・アーティスト検索
 $app.addEventListener('input', (e) => {
   if (e.target.id === 'rMin' || e.target.id === 'rMax') rangeLive(e);
   else if (e.target.id === 'pickQ') { ui.pickQ = e.target.value; updatePick(); }
 });
 $app.addEventListener('change', (e) => {
+  if (e.target.id === 'optVoca') { syncNames(); st.config.includeVoca = e.target.checked; ui.extraOpen = true; render(); return; }
   if (e.target.id !== 'rMin' && e.target.id !== 'rMax') return;
   const v = rangeLive(e);
   if (v) rangeCommit(...v);

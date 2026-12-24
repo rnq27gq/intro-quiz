@@ -108,6 +108,8 @@ await writeFile(CACHE, JSON.stringify(cache, null, 1));
 const artistIndex = new Map();
 for (const a of artists) for (const n of [a.name, a.yomi, ...a.aliases]) if (n) artistIndex.set(normalize(n), a);
 const appleGroups = new Map();
+// ボカロだけの曲は、同じ曲名の別バージョン（歌ってみた等）を1曲にまとめる（先に出てきた方を残す）
+const vocTitles = new Set();
 let appleAdded = 0, appleDup = 0;
 for (const ap of apple) {
   const [key, key2] = appleKeys(ap);
@@ -117,8 +119,15 @@ for (const ap of apple) {
   if (exist) { // 手書き・ほかの版と重複: 年間トップ100入りなら最新ヒット扱いに、紅白で歌われた年はまとめる
     if (ap.latest) exist.hit2026 = true;
     if (ap.kohaku?.length) exist.kohaku = [...new Set([...(exist.kohaku || []), ...ap.kohaku])].sort();
+    if (ap.vocaloid) exist.vocaloid = true;
+    if (ap.classic || ap.latest) exist.pool = true;
     appleDup++;
     continue;
+  }
+  if (ap.vocaloid && !ap.classic && !ap.latest) {
+    const t = normalize(ap.title);
+    if (vocTitles.has(t)) { appleDup++; continue; }
+    vocTitles.add(t);
   }
   const main = mainArtist(ap.artist);
   const owner = artistIndex.get(normalize(ap.artist)) || artistIndex.get(normalize(main));
@@ -126,7 +135,8 @@ for (const ap of apple) {
     id: '', title: ap.title, titleYomi: ap.titleYomi, titleAliases: ap.titleAliases,
     artist: owner ? owner.name : ap.artist, artistYomi: owner ? owner.yomi : ap.artistYomi,
     artistAliases: owner ? owner.aliases : ap.artistAliases, genre: owner ? owner.genre : ap.genre,
-    year: ap.year, yearApprox: ap.yearApprox || undefined, pool: true, hit2026: !!ap.latest,
+    year: ap.year, yearApprox: ap.yearApprox || undefined, pool: !!(ap.classic || ap.latest), hit2026: !!ap.latest,
+    vocaloid: ap.vocaloid || undefined,
     kohaku: ap.kohaku?.length ? ap.kohaku : undefined,
   };
   songs.set(key, s);

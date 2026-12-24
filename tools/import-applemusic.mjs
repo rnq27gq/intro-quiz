@@ -22,6 +22,7 @@ const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 20
 // 年別プレイリスト（tools/applemusic-playlists.mjs）: yYYYY =「邦楽 ヒッツ：YYYY年」、topYYYY =「YYYY年トップソング100：日本」
 // ジャンル別の年別ヒッツ: rockYYYY / animeYYYY / hiphopYYYY。紅白: kNN（第NN回 = 1949+NN 年）
 const hitYearOf = (src) => { const m = src.match(/^(?:y|rock|anime|hiphop)(\d{4})$/); return m ? +m[1] : 0; };
+const isVoc = (src) => /^voc/.test(src); // ボカロ（隠しモード専用。定番・最新には入れない）
 const kohakuYearOf = (src) => (/^k\d+$/.test(src) ? 1949 + +src.slice(1) : 0);
 const isClassic = (src) => CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src));
 
@@ -110,7 +111,8 @@ for (const s of byId.values()) {
   out.push({
     amId: s.id, title, titleYomi: TITLE_YOMI[title] ?? yomi(title), titleAliases: [],
     artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
-    genre: mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
+    genre: s.src.every(isVoc) ? 'ボカロ' : mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
+    vocaloid: s.src.some(isVoc),
     kohaku: [...new Set(s.src.map(kohakuYearOf).filter(Boolean))].sort(),
     preview: c.preview, artwork: c.artwork,
   });
