@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, isMatch, judge } from '../js/match.js';
-import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts } from '../js/game.js';
+import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts, pickFx, FX_RATE } from '../js/game.js';
 
 // ---- 判定 ----
 const lemon = { title: 'Lemon', titleYomi: 'レモン', titleAliases: [], artist: '米津玄師', artistYomi: 'ヨネヅケンシ', artistAliases: ['米津'] };
@@ -204,4 +204,18 @@ test('ヒント2はアーティスト頭文字だけ（曲名の文字数は出�
   assert.equal(h.length, 2);
   assert.equal(h[1], 'アーティスト頭文字「米」');
   assert.ok(!h.join('').includes('文字数') && !/\d+文字/.test(h.join('')));
+});
+
+test('変な音問題: 設定ごとの出方と得点', () => {
+  const rng = makeRng(3);
+  assert.equal(pickFx('off', rng), null);
+  for (let i = 0; i < 50; i++) assert.ok(['fast', 'slow', 'reverse'].includes(pickFx('always', rng)));
+  let n = 0;
+  for (let i = 0; i < 4000; i++) if (pickFx('some', rng)) n++;
+  assert.ok(Math.abs(n / 4000 - FX_RATE) < 0.03, `ときどき ${n / 4000}`);
+  const base = { kind: 'correct', level: 0, qIndex: 0, count: 30 };
+  assert.equal(calcPoints({ ...base }), 3);
+  assert.equal(calcPoints({ ...base, fx: 'reverse' }), 4); // +1
+  assert.equal(calcPoints({ ...base, fx: 'fast', qIndex: 29 }), 8); // ラスト5問は2倍
+  assert.equal(calcPoints({ ...base, kind: 'artist', fx: 'fast' }), 1); // アーティストだけは対象外
 });

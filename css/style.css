@@ -124,3 +124,13 @@ button.chip { min-height: 38px; padding: 6px 10px; font-size: 14px; border-radiu
 button.chip small { color: var(--sub); font-size: 12px; }
 button.chip.ex { background: #3a1e22; border-color: var(--ng); color: #ffb3b3; text-decoration: line-through; }
 button.mic.wait { background: var(--panel2); border-color: var(--blue); }
+
+/* 変な音問題 */
+.fxbadge { text-align: center; font-weight: 900; font-size: 20px; color: #2a1e00; background: var(--mid); border-radius: 12px; padding: 8px; }
+
+/* 音の診断 */
+details.diag { background: var(--panel2); border-radius: 12px; padding: 10px; font-size: 14px; }
+details.diag summary { cursor: pointer; font-weight: 700; }
+details.diag table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+details.diag th, details.diag td { border-bottom: 1px solid var(--line); padding: 3px 2px; text-align: center; }
+details.diag td.bad { color: var(--ng); font-weight: 900; }

@@ -206,12 +206,31 @@ export const isDouble = (qIndex, count) => qIndex >= count - DOUBLE_LAST;
  * 得点
  * kind: 'correct' | 'artist' | 'wrong'
  */
-export function calcPoints({ kind, level, qIndex, count, owner, playerId, wrongPenalty }) {
+export function calcPoints({ kind, level, qIndex, count, owner, playerId, wrongPenalty, fx = null }) {
   if (kind === 'wrong') return wrongPenalty ? -1 : 0;
   const mul = isDouble(qIndex, count) ? 2 : 1;
   if (kind === 'artist') return 1 * mul;
   const steal = owner && owner !== playerId ? 1 : 0;
-  return (LEVEL_POINTS[Math.min(level, 3)] + steal) * mul;
+  const bonus = fx ? FX_BONUS : 0; // 変な音問題の正解は +1
+  return (LEVEL_POINTS[Math.min(level, 3)] + steal + bonus) * mul;
+}
+
+// ---- 変な音問題 ----
+export const FX = { fast: { label: '早回し', rate: 1.5 }, slow: { label: 'スロー', rate: 0.7 }, reverse: { label: '逆再生', rate: 1 } };
+export const FX_BONUS = 1;
+export const FX_RATE = 0.25; // 「ときどき」で変な音になる割合
+
+/**
+ * この問題を変な音にするか
+ * @param setting 'off' | 'some'（ときどき） | 'always'（毎回）
+ * @returns 'fast' | 'slow' | 'reverse' | null
+ */
+export function pickFx(setting, rng) {
+  if (!setting || setting === 'off') return null;
+  const roll = rng();
+  if (setting === 'some' && roll >= FX_RATE) return null;
+  const kinds = Object.keys(FX);
+  return kinds[Math.floor(rng() * kinds.length)];
 }
 
 export function totals(players, events) {
