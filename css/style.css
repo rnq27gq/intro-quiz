@@ -134,3 +134,32 @@ details.diag summary { cursor: pointer; font-weight: 700; }
 details.diag table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
 details.diag th, details.diag td { border-bottom: 1px solid var(--line); padding: 3px 2px; text-align: center; }
 details.diag td.bad { color: var(--ng); font-weight: 900; }
+
+/* 範囲スライダー（つまみ2つ） */
+.rangebox { position: relative; height: 44px; margin: 4px 0; }
+.rtrack { position: absolute; left: 15px; right: 15px; top: 19px; height: 6px; background: var(--panel2); border-radius: 3px; }
+.rtrack i { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: var(--blue); border-radius: 3px; }
+.rangebox input[type=range] {
+  position: absolute; left: 0; top: 0; width: 100%; height: 44px; margin: 0; padding: 0;
+  background: none; pointer-events: none; -webkit-appearance: none; appearance: none; z-index: 2;
+}
+.rangebox input[type=range]::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.rangebox input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: auto; width: 30px; height: 30px; margin-top: 7px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--blue); box-shadow: 0 1px 4px #0008; cursor: pointer;
+}
+.rangebox input[type=range]::-moz-range-track { background: transparent; }
+.rangebox input[type=range]::-moz-range-thumb { pointer-events: auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); cursor: pointer; }
+.rlabel { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rlabel b { font-size: 18px; }
+.rlabel span { color: var(--sub); font-size: 14px; white-space: nowrap; }
+
+/* 得意アーティスト: 全件リスト＋検索 */
+input[type=search] {
+  font: inherit; font-size: 18px; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; width: 100%; -webkit-user-select: text; user-select: text;
+}
+.alist { flex: 1; min-height: 160px; max-height: 52dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; -webkit-overflow-scrolling: touch; }
+button.aitem { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 46px; padding: 8px 12px; }
+button.aitem small { color: var(--sub); font-size: 13px; }
+button.aitem.sel small { color: #fff; }

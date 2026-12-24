@@ -1,15 +1,15 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224b';
-import * as G from './game.js?v=20261224b';
-import { judge, judgeSpoken } from './match.js?v=20261224b';
-import * as S from './store.js?v=20261224b';
-import * as V from './voice.js?v=20261224b';
+import * as A from './audio.js?v=20261224c';
+import * as G from './game.js?v=20261224c';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224c';
+import * as S from './store.js?v=20261224c';
+import * as V from './voice.js?v=20261224c';
 
 const $app = document.getElementById('app');
 let db = null;
 let st = null; // 永続化する状態
 let resumeData = null; // 中断データ
-const ui = { menu: false, count: null, sel: new Set(), inputDeadline: 0, toastTimer: 0, voice: 'idle', fastAt: 0 };
+const ui = { menu: false, count: null, sel: new Set(), inputDeadline: 0, toastTimer: 0, voice: 'idle', fastAt: 0, pickQ: '', yLo: 1965, yHi: 2026, kLo: 2009, kHi: 2026 };
 let ticker = null;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +27,7 @@ const say = (text) => (useSpeak() ? V.speak(text) : Promise.resolve());
 // 読み上げ用: 読み（カタカナ）があればそちらを使う（漢字や英字の誤読を避ける）
 const sayTitle = (s) => s.titleYomi || s.title;
 const sayArtist = (s) => s.artistYomi || s.artist;
-const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス' };
+const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス', kohaku: '紅白歌合戦' };
 
 function toast(msg) {
   document.querySelector('.toast')?.remove();
@@ -45,7 +45,7 @@ function defaultConfig() {
   const n = names.length >= 2 ? names.length : 5;
   return {
     players: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, name: names[i] || '' })),
-    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10, speak: true, voice: true, maxPerArtist: 2, hints: true, sfx: true, fx: 'some',
+    mode: 'artist', answerMode: 'buzz', count: 30, yearMin: 0, yearMax: 0, wrongPenalty: false, togetherSec: 10, speak: true, voice: true, maxPerArtist: 2, hints: true, sfx: true, fx: 'some', kohakuMin: 0, kohakuMax: 0,
   };
 }
 function freshState(config) {
@@ -59,6 +59,10 @@ async function init() {
     $app.innerHTML = '<p class="loading">曲データを読み込めませんでした。電波の良い所で再読み込みしてください。</p>';
     return;
   }
+  // スライダーの端（データから）
+  ui.yHi = Math.max(...db.songs.map((s) => s.year));
+  const ky = db.songs.flatMap((s) => s.kohaku || []);
+  if (ky.length) { ui.kLo = Math.min(...ky); ui.kHi = Math.max(...ky); }
   const saved = S.loadState();
   if (saved && ['pick', 'play'].includes(saved.screen)) resumeData = saved;
   st = freshState(saved?.config);
@@ -73,6 +77,7 @@ async function init() {
 function render() {
   const fn = { setup: vSetup, pick: vPick, play: vPlay, result: vResult }[st.screen];
   $app.innerHTML = fn() + (ui.menu ? vMenu() : '');
+  rangeLive();
   const f = $app.querySelector('[autofocus]');
   if (f) setTimeout(() => f.focus(), 30);
   syncTicker();
@@ -100,14 +105,11 @@ function vSetup() {
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 2 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
-      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、その曲が多めに出ます' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
     <div class="card"><h2>回答方式</h2>${segBtns('setAns', c.answerMode, [['buzz', '早押し＋入力判定'], ['together', '一斉回答']])}
       <p class="sub" style="margin:6px 0 0">${c.answerMode === 'buzz' ? '「はい！」→ストップ→答えを入力して自動判定。外れたら続きから' : `${c.togetherSec}秒流して「せーの」で全員回答。司会が正解者を選ぶ`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
-    ${c.mode !== 'hits' ? `<div class="card"><h2>年代（世代に合わせて）</h2>
-      <div class="sub" style="margin:0 0 4px">から</div>${segBtns('setYearMin', c.yearMin || 0, [[0, '指定なし'], [1970, '1970'], [1980, '1980'], [1990, '1990'], [2000, '2000'], [2010, '2010'], [2020, '2020']])}
-      <div class="sub" style="margin:8px 0 4px">まで</div>${segBtns('setYearMax', c.yearMax || 0, [[1979, '1979'], [1989, '1989'], [1999, '1999'], [2009, '2009'], [2019, '2019'], [0, '今']])}
-      <p class="sub" style="margin:6px 0 0">${yearLabel(c)}：${db.songs.filter((s) => s.pool && G.yearOk(s, c.yearMin, c.yearMax)).length}曲が対象</p></div>` : ''}
+    ${c.mode !== 'hits' ? vRange() : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'some', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}
       <p class="sub" style="margin:6px 0 0">${(st.config.fx ?? 'some') === 'off' ? 'いつも普通の音で出題' : `${(st.config.fx ?? 'some') === 'some' ? '4問に1問くらい' : '毎回'}、変な音で出題。正解すると +${G.FX_BONUS}点`}</p></div>
     ${vArtistLimit()}
@@ -131,7 +133,66 @@ function vSetup() {
 }
 
 const maxPer = () => st.config.maxPerArtist ?? 2;
-const qOpt = () => { const c = st.config; return { mode: c.mode, yearMin: c.yearMin, yearMax: c.yearMax, maxPerArtist: maxPer(), excludeArtists: S.loadExArtists(), exclude: S.loadExclude() }; };
+const qOpt = () => { const c = st.config; return { mode: c.mode, yearMin: c.yearMin, yearMax: c.yearMax, kohakuMin: c.kohakuMin || 0, kohakuMax: c.kohakuMax || 0, maxPerArtist: maxPer(), excludeArtists: S.loadExArtists(), exclude: S.loadExclude() }; };
+
+// ---------------- 範囲スライダー（年代 / 紅白の開催年） ----------------
+function rangeCfg() {
+  const c = st.config;
+  if (c.mode === 'kohaku') return { kind: 'kohaku', title: '紅白の開催年', lo: ui.kLo, hi: ui.kHi, a: c.kohakuMin || ui.kLo, b: c.kohakuMax || ui.kHi };
+  return { kind: 'year', title: '年代（世代に合わせて）', lo: ui.yLo, hi: ui.yHi, a: c.yearMin || ui.yLo, b: c.yearMax || ui.yHi };
+}
+/** スライダーの値 → 設定値（端は「指定なし」= 0） */
+const rangeVals = (r, a, b) => [a <= r.lo ? 0 : a, b >= r.hi ? 0 : b];
+function rangeText(r, a, b) {
+  if (r.kind === 'kohaku') {
+    const k = (y) => `${y}年（第${G.kohakuEdition(y)}回）`;
+    return a === b ? k(a) : `${k(a)} 〜 ${k(b)}`;
+  }
+  if (a <= r.lo && b >= r.hi) return '全年代';
+  return `${a <= r.lo ? '' : a + '年'} 〜 ${b >= r.hi ? '今' : b + '年'}`;
+}
+function rangeCount(r, a, b) {
+  const [x, y] = rangeVals(r, a, b);
+  const o = { ...qOpt(), excludeArtists: new Set() };
+  if (r.kind === 'kohaku') { o.kohakuMin = x; o.kohakuMax = y; } else { o.yearMin = x; o.yearMax = y; }
+  return G.candidates(db, o).length;
+}
+function vRange() {
+  const r = rangeCfg();
+  const presets = r.kind === 'kohaku'
+    ? [[r.hi, r.hi, `今年（第${G.kohakuEdition(r.hi)}回）`], [r.hi - 4, r.hi, '直近5回'], [r.lo, r.hi, '全部']]
+    : [[r.lo, r.hi, '全年代'], [r.lo, 1989, '〜1989'], [1990, 2009, '1990〜2009'], [2010, r.hi, '2010〜']];
+  return `<div class="card"><h2>${r.title}</h2>
+    <div class="rangebox">
+      <div class="rtrack"><i id="rFill"></i></div>
+      <input type="range" id="rMin" min="${r.lo}" max="${r.hi}" step="1" value="${r.a}" aria-label="下限">
+      <input type="range" id="rMax" min="${r.lo}" max="${r.hi}" step="1" value="${r.b}" aria-label="上限">
+    </div>
+    <div class="rlabel"><b id="rText">${rangeText(r, r.a, r.b)}</b><span id="rCount">${rangeCount(r, r.a, r.b)}曲が対象</span></div>
+    <div class="seg" style="margin-top:8px">${presets.map(([a, b, l]) => `<button class="small ${r.a === Math.max(a, r.lo) && r.b === Math.min(b, r.hi) ? 'sel' : ''}" data-act="rangePreset" data-a="${Math.max(a, r.lo)}" data-b="${Math.min(b, r.hi)}">${l}</button>`).join('')}</div>
+  </div>`;
+}
+/** つまみを動かしている間は表示だけ更新（離したら設定に保存して描き直す） */
+function rangeLive(e) {
+  const mn = document.getElementById('rMin'), mx = document.getElementById('rMax');
+  if (!mn || !mx) return null;
+  const r = rangeCfg();
+  let a = +mn.value, b = +mx.value;
+  if (a > b) { if (e?.target === mn) mn.value = a = b; else mx.value = b = a; }
+  const pct = (v) => ((v - r.lo) / (r.hi - r.lo)) * 100;
+  const fill = document.getElementById('rFill');
+  if (fill) { fill.style.left = pct(a) + '%'; fill.style.right = 100 - pct(b) + '%'; }
+  mn.style.zIndex = a >= r.hi - (r.hi - r.lo) * 0.1 ? 3 : 2; // 右端に重なった時も左のつまみをつかめるように
+  const t = document.getElementById('rText'); if (t) t.textContent = rangeText(r, a, b);
+  const n = document.getElementById('rCount'); if (n) n.textContent = `${rangeCount(r, a, b)}曲が対象`;
+  return [r, a, b];
+}
+function rangeCommit(r, a, b) {
+  syncNames();
+  const [x, y] = rangeVals(r, a, b);
+  if (r.kind === 'kohaku') { st.config.kohakuMin = x; st.config.kohakuMax = y; } else { st.config.yearMin = x; st.config.yearMax = y; }
+  render();
+}
 
 /** 同じアーティストの上限・除外アーティスト */
 function vArtistLimit() {
@@ -168,12 +229,38 @@ function vPick() {
   const p = st.config.players[pk.idx];
   return `<div class="screen">
     <div class="top"><span class="sub">${pk.idx + 1} / ${st.config.players.length}人目</span><button class="small ghost" data-act="toSetup">戻る</button></div>
-    <div class="center"><div style="font-size:28px;font-weight:900">${esc(p.name)} さんの番</div><div class="sub">得意なアーティストを2〜3組えらんでね</div></div>
-    <div class="grid2">${pk.options.map((name) => `<button data-act="pickArtist" data-v="${esc(name)}" class="${pk.chosen.includes(name) ? 'sel' : ''}">${esc(name)}</button>`).join('')}</div>
-    <button class="small" data-act="reroll">🎲 引き直す</button>
-    <div class="grow"></div>
-    <button class="primary big" data-act="pickDone" ${pk.chosen.length ? '' : 'disabled'}>決定（${pk.chosen.length}組）</button>
+    <div class="center"><div style="font-size:28px;font-weight:900">${esc(p.name)} さんの番</div><div class="sub">得意なアーティストを1〜3組えらんでね</div></div>
+    <div id="pickChosen">${pickChosenHtml()}</div>
+    <input type="search" id="pickQ" placeholder="🔍 アーティストを検索（ひらがなOK）" value="${esc(ui.pickQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <div class="alist" id="pickList">${pickListHtml()}</div>
+    <button class="primary big" id="pickDoneBtn" data-act="pickDone" ${pk.chosen.length ? '' : 'disabled'}>決定（${pk.chosen.length}組）</button>
   </div>`;
+}
+function pickChosenHtml() {
+  const ch = st.pick.chosen;
+  return `<div class="chips">${ch.length ? ch.map((n) => `<button class="chip sel" data-act="pickArtist" data-v="${esc(n)}">✓ ${esc(n)} ✕</button>`).join('') : '<span class="sub">まだ選んでいません</span>'}</div>`;
+}
+/** 全アーティスト（年代の範囲に曲がある・除外以外）を曲の多い順に。検索語があれば名前・読みで絞り込み */
+function pickListHtml() {
+  const c = st.config;
+  const all = G.artistList(db, { yearMin: c.yearMin, yearMax: c.yearMax, excludeArtists: S.loadExArtists() });
+  const q = normalize(ui.pickQ);
+  const list = q ? all.filter((a) => normalize(a.name).includes(q) || normalize(a.yomi).includes(q)) : all;
+  const ch = st.pick.chosen;
+  if (!list.length) return '<p class="sub center">見つかりません</p>';
+  return list.map((a) => `<button class="aitem ${ch.includes(a.name) ? 'sel' : ''}" data-act="pickArtist" data-v="${esc(a.name)}"><span>${esc(a.name)}</span><small>${a.n}曲</small></button>`).join('')
+    + `<p class="sub center">${list.length}組${q ? '' : '（曲の多い順）'}</p>`;
+}
+/** 選択・検索のたびに一覧と決定ボタンだけ描き直す（検索欄のキーボードを閉じない） */
+function updatePick() {
+  const pk = st.pick;
+  const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  set('pickChosen', pickChosenHtml());
+  const scroll = document.getElementById('pickList')?.scrollTop;
+  set('pickList', pickListHtml());
+  const l = document.getElementById('pickList'); if (l && scroll != null) l.scrollTop = scroll;
+  const b = document.getElementById('pickDoneBtn');
+  if (b) { b.disabled = !pk.chosen.length; b.textContent = `決定（${pk.chosen.length}組）`; }
 }
 
 function hintsHtml(level) {
@@ -297,6 +384,7 @@ function vPlay() {
         ${s.artwork ? `<img src="${esc(s.artwork)}" alt="">` : ''}
         <div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}（${s.yearApprox ? Math.floor(s.year / 10) * 10 + '年代' : s.year}）</div>
         ${q.owner ? `<p class="center" style="margin:8px 0 0">★ ${esc(pname(q.owner))} さんの得意アーティスト</p>` : ''}
+        ${s.kohaku?.length ? `<p class="center sub" style="margin:6px 0 0">🎤 紅白で歌唱：${s.kohaku.map((y) => `${y}年（第${G.kohakuEdition(y)}回）`).join('・')}</p>` : ''}
       </div>
       <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点${w.steal ? '（横取り）' : ''}`).join('<br>') : '正解者なし'}</div>
       ${qs.answers.some((a) => !a.oral) ? `<div class="card log">${qs.answers.filter((a) => !a.oral).map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}`).join('<br>')}</div>` : ''}
@@ -574,9 +662,6 @@ const act = {
   setMode: (d) => { syncNames(); st.config.mode = d.v; render(); },
   setAns: (d) => { syncNames(); st.config.answerMode = d.v; render(); },
   setCount: (d) => { syncNames(); st.config.count = +d.v; render(); },
-  // 範囲が逆転したらもう一方を「指定なし」に戻す
-  setYearMin: (d) => { syncNames(); const c = st.config; c.yearMin = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMax = 0; render(); },
-  setYearMax: (d) => { syncNames(); const c = st.config; c.yearMax = +d.v; if (c.yearMax && c.yearMin > c.yearMax) c.yearMin = 0; render(); },
   setPenalty: (d) => { syncNames(); st.config.wrongPenalty = d.v === '1'; render(); },
   setSpeak: (d) => { syncNames(); st.config.speak = d.v === '1'; if (st.config.speak) { V.unlockSpeech(); V.speak('読み上げをオンにしました'); } render(); },
   setMaxPer: (d) => { syncNames(); st.config.maxPerArtist = +d.v; render(); },
@@ -605,6 +690,7 @@ const act = {
     if (st.q >= st.questions.length) { st.screen = 'result'; S.clearState(); render(); return; }
     newQ();
   },
+  rangePreset: (d) => rangeCommit(rangeCfg(), +d.a, +d.b),
   setFx: (d) => { syncNames(); st.config.fx = d.v; render(); },
   setHints: (d) => { syncNames(); st.config.hints = d.v === '1'; render(); },
   setSfx: (d) => { syncNames(); st.config.sfx = d.v === '1'; A.setSfx(st.config.sfx); render(); },
@@ -637,7 +723,8 @@ const act = {
     st = { ...freshState(st.config), seed: Date.now() };
     if (st.config.mode === 'artist') {
       st.screen = 'pick';
-      st.pick = { idx: 0, options: G.artistChoices(db, G.makeRng(st.seed), 8, st.config.yearMin, st.config.yearMax, S.loadExArtists()), chosen: [] };
+      st.pick = { idx: 0, chosen: [] };
+      ui.pickQ = '';
       save();
       render();
     } else buildGame();
@@ -650,14 +737,14 @@ const act = {
     if (i >= 0) ch.splice(i, 1);
     else if (ch.length < 3) ch.push(d.v);
     else toast('3組までです');
-    render();
+    updatePick();
   },
-  reroll: () => { st.pick.options = G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin, st.config.yearMax, S.loadExArtists()); st.pick.chosen = []; render(); },
   pickDone: () => {
     const p = st.config.players[st.pick.idx];
     st.picks[p.id] = [...st.pick.chosen];
     if (st.pick.idx + 1 < st.config.players.length) {
-      st.pick = { idx: st.pick.idx + 1, options: G.artistChoices(db, G.makeRng(Date.now()), 8, st.config.yearMin, st.config.yearMax, S.loadExArtists()), chosen: [] };
+      st.pick = { idx: st.pick.idx + 1, chosen: [] };
+      ui.pickQ = '';
       save();
       render();
     } else buildGame();
@@ -1006,6 +1093,16 @@ $app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.isComposing) return;
   if (e.target.id === 'inTitle') { e.preventDefault(); document.getElementById('inArtist')?.focus(); }
   else if (e.target.id === 'inArtist') { e.preventDefault(); act.submit(); }
+});
+// 範囲スライダー・アーティスト検索
+$app.addEventListener('input', (e) => {
+  if (e.target.id === 'rMin' || e.target.id === 'rMax') rangeLive(e);
+  else if (e.target.id === 'pickQ') { ui.pickQ = e.target.value; updatePick(); }
+});
+$app.addEventListener('change', (e) => {
+  if (e.target.id !== 'rMin' && e.target.id !== 'rMax') return;
+  const v = rangeLive(e);
+  if (v) rangeCommit(...v);
 });
 // 長押しで答え確認（一斉回答モード）
 const showPeek = (el, on) => {

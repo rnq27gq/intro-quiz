@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, isMatch, judge } from '../js/match.js';
-import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts, pickFx, FX_RATE } from '../js/game.js';
+import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts, pickFx, FX_RATE, artistList, candidates } from '../js/game.js';
 
 // ---- 判定 ----
 const lemon = { title: 'Lemon', titleYomi: 'レモン', titleAliases: [], artist: '米津玄師', artistYomi: 'ヨネヅケンシ', artistAliases: ['米津'] };
@@ -218,4 +218,25 @@ test('変な音問題: 設定ごとの出方と得点', () => {
   assert.equal(calcPoints({ ...base, fx: 'reverse' }), 4); // +1
   assert.equal(calcPoints({ ...base, fx: 'fast', qIndex: 29 }), 8); // ラスト5問は2倍
   assert.equal(calcPoints({ ...base, kind: 'artist', fx: 'fast' }), 1); // アーティストだけは対象外
+});
+
+test('紅白モード: 指定の開催年に紅白で歌われた曲だけ', () => {
+  const q = buildQuestions(realDb, { mode: 'kohaku', count: 30, kohakuMin: 2024, kohakuMax: 2026, maxPerArtist: 2 }, makeRng(4));
+  assert.equal(q.length, 30);
+  for (const x of q) {
+    const s = realDb.songs.find((t) => t.id === x.songId);
+    assert.ok(s.kohaku.some((y) => y >= 2024 && y <= 2026), s.title);
+  }
+  const only2026 = candidates(realDb, { mode: 'kohaku', kohakuMin: 2026, kohakuMax: 2026 });
+  assert.ok(only2026.length >= 40 && only2026.every((s) => s.kohaku.includes(2026)));
+});
+
+test('得意アーティストの全件リスト: 年代で絞り込み・除外・曲の多い順', () => {
+  const all = artistList(realDb);
+  assert.equal(all.length, realDb.artists.length);
+  for (let i = 1; i < all.length; i++) assert.ok(all[i - 1].n >= all[i].n);
+  const exA = new Set([all[0].name]);
+  assert.ok(!artistList(realDb, { excludeArtists: exA }).some((a) => a.name === all[0].name));
+  const old = artistList(realDb, { yearMin: 1970, yearMax: 1989 });
+  assert.ok(old.length > 0 && old.length < all.length);
 });

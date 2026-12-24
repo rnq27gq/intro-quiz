@@ -41,10 +41,30 @@ export function byId(db, id) {
 export const yearOk = (s, yearMin = 0, yearMax = 0) => !!s && (!yearMin || s.year >= yearMin) && (!yearMax || s.year <= yearMax);
 
 /** モードごとの出題候補（除外アーティストは含めない） */
-export function candidates(db, { mode, yearMin = 0, yearMax = 0, excludeArtists } = {}) {
+export function candidates(db, { mode, yearMin = 0, yearMax = 0, kohakuMin = 0, kohakuMax = 0, excludeArtists } = {}) {
   const exA = excludeArtists || new Set();
-  const base = mode === 'hits' ? db.songs.filter((s) => s.hit2026) : db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
+  const base = mode === 'hits' ? db.songs.filter((s) => s.hit2026)
+    : mode === 'kohaku' ? db.songs.filter((s) => kohakuOk(s, kohakuMin, kohakuMax))
+    : db.songs.filter((s) => s.pool && yearOk(s, yearMin, yearMax));
   return base.filter((s) => !exA.has(s.artist));
+}
+
+/** NHK紅白歌合戦で、指定の開催年の範囲（0 は指定なし）に歌われたか */
+export const kohakuOk = (s, min = 0, max = 0) => !!s?.kohaku?.some((y) => (!min || y >= min) && (!max || y <= max));
+/** 紅白の開催年 → 第何回 */
+export const kohakuEdition = (year) => year - 1949;
+
+/**
+ * 得意アーティストの選択肢（全件）。年代の範囲に曲があるアーティストを、曲の多い順に
+ * @returns [{name, yomi, n}]
+ */
+export function artistList(db, { yearMin = 0, yearMax = 0, excludeArtists } = {}) {
+  const exA = excludeArtists || new Set();
+  return db.artists
+    .filter((a) => !exA.has(a.name))
+    .map((a) => ({ name: a.name, yomi: a.yomi || '', n: a.songIds.filter((id) => yearOk(byId(db, id), yearMin, yearMax)).length }))
+    .filter((a) => a.n > 0)
+    .sort((a, b) => b.n - a.n || a.yomi.localeCompare(b.yomi, 'ja'));
 }
 
 /**
@@ -86,7 +106,7 @@ export function buildQuestions(db, opt, rng) {
   const pk = picker(rng, opt);
   const pool = candidates(db, opt);
 
-  if (mode === 'hits') {
+  if (mode === 'hits' || mode === 'kohaku') {
     return pk.take(pool, count).map((s) => ({ songId: s.id, owner: null }));
   }
 
