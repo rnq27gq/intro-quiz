@@ -59,13 +59,20 @@ export const kohakuEdition = (year) => year - 1949;
  * 得意アーティストの選択肢（全件）。年代の範囲に曲があるアーティストを、曲の多い順に
  * @returns [{name, yomi, n}]
  */
+/** 得意アーティストの選択肢「ボカロ（全般）」: 選ぶとボカロ曲全体がその人の得意曲になる（ボカロ曲を候補に入れた時だけ） */
+export const VOCA_PICK = 'ボカロ（全般）';
+const isOwnedBy = (s, names) => names.has(s.artist) || (names.has(VOCA_PICK) && !!s.vocaloid);
+
 export function artistList(db, { yearMin = 0, yearMax = 0, excludeArtists, includeVoca = false } = {}) {
   const exA = excludeArtists || new Set();
-  return db.artists
+  const voca = includeVoca
+    ? [{ name: VOCA_PICK, yomi: 'ボカロ ボーカロイド ハツネミク 初音ミク', n: db.songs.filter((s) => s.vocaloid && yearOk(s, yearMin, yearMax)).length, voca: true }].filter((a) => a.n > 0)
+    : [];
+  return voca.concat(db.artists
     .filter((a) => !exA.has(a.name))
     .map((a) => ({ name: a.name, yomi: a.yomi || '', n: a.songIds.filter((id) => { const s = byId(db, id); return (s?.pool || (includeVoca && s?.vocaloid)) && yearOk(s, yearMin, yearMax); }).length })) // ボカロだけの曲は、オプションを入れた時だけ数える
     .filter((a) => a.n > 0)
-    .sort((a, b) => b.n - a.n || a.yomi.localeCompare(b.yomi, 'ja'));
+    .sort((a, b) => b.n - a.n || a.yomi.localeCompare(b.yomi, 'ja')));
 }
 
 /**
@@ -135,7 +142,7 @@ export function buildQuestions(db, opt, rng) {
   const perPlayer = players.length ? Math.floor((count * 2) / 3 / players.length) : 0;
   const items = [];
   // 候補が少ない人から先に確保（同じアーティストを選んだ人同士の取り合い対策）
-  const candsOf = (p) => { const names = new Set(picks[p.id] || []); return pool.filter((s) => names.has(s.artist)); };
+  const candsOf = (p) => { const names = new Set(picks[p.id] || []); return pool.filter((s) => isOwnedBy(s, names)); };
   const order = shuffle(players, rng).map((p) => [p, candsOf(p)]).sort((a, b) => a[1].length - b[1].length);
   for (const [p, cands] of order) {
     pk.take(cands, perPlayer, { cap: false }).forEach((s) => items.push({ songId: s.id, owner: p.id }));

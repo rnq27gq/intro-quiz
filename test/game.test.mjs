@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, isMatch, judge } from '../js/match.js';
-import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts, pickFx, FX_RATE, artistList, candidates } from '../js/game.js';
+import { buildQuestions, makeChoices, makeRng, calcPoints, hintLevel, totals, spreadOwners, replaceArtists, artistChoices, hintTexts, pickFx, FX_RATE, artistList, candidates, VOCA_PICK } from '../js/game.js';
 
 // ---- 判定 ----
 const lemon = { title: 'Lemon', titleYomi: 'レモン', titleAliases: [], artist: '米津玄師', artistYomi: 'ヨネヅケンシ', artistAliases: ['米津'] };
@@ -284,4 +284,16 @@ test('ボカロ曲: ふだんは出ない（出題・4択・アーティスト�
   const off = new Set(artistList(realDb).map((a) => a.name));
   const on = new Set(artistList(realDb, { includeVoca: true }).map((a) => a.name));
   assert.ok(vocOnlyArtists.every((a) => !off.has(a.name) && on.has(a.name)));
+});
+
+test('得意アーティスト「ボカロ（全般）」: オプションを入れた時だけ選べて、選ぶとボカロ曲が得意曲になる', () => {
+  assert.ok(!artistList(realDb).some((a) => a.name === VOCA_PICK));
+  const on = artistList(realDb, { includeVoca: true });
+  assert.equal(on[0].name, VOCA_PICK); // 先頭に出る
+  assert.equal(on[0].n, realDb.songs.filter((s) => s.vocaloid).length);
+  const two = [{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }];
+  const q = buildQuestions(realDb, { mode: 'artist', count: 30, players: two, picks: { a: [VOCA_PICK], b: ['嵐'] }, includeVoca: true, maxPerArtist: 2 }, makeRng(3));
+  const mine = q.filter((x) => x.owner === 'a').map((x) => realDb.songs.find((s) => s.id === x.songId));
+  assert.equal(mine.length, 10);
+  assert.ok(mine.every((s) => s.vocaloid));
 });

@@ -170,3 +170,5 @@ details.extra[open] summary::after { content: ' ▾'; }
 label.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 16px; color: var(--text); }
 label.check input { width: 24px; height: 24px; accent-color: var(--blue); }
 label.check small { flex-basis: 100%; color: var(--sub); font-size: 13px; padding-left: 32px; }
+button.aitem.voca { border-color: #36c6c0; background: #12302f; }
+button.aitem.voca.sel { background: var(--blue); border-color: var(--blue); }

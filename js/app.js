@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224i';
-import * as G from './game.js?v=20261224i';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224i';
-import * as S from './store.js?v=20261224i';
-import * as V from './voice.js?v=20261224i';
+import * as A from './audio.js?v=20261224j';
+import * as G from './game.js?v=20261224j';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261224j';
+import * as S from './store.js?v=20261224j';
+import * as V from './voice.js?v=20261224j';
 
 const $app = document.getElementById('app');
 let db = null;
@@ -264,7 +264,7 @@ function pickListHtml() {
   const list = q ? all.filter((a) => normalize(a.name).includes(q) || normalize(a.yomi).includes(q)) : all;
   const ch = st.pick.chosen;
   if (!list.length) return '<p class="sub center">見つかりません</p>';
-  return list.map((a) => `<button class="aitem ${ch.includes(a.name) ? 'sel' : ''}" data-act="pickArtist" data-v="${esc(a.name)}"><span>${esc(a.name)}</span><small>${a.n}曲</small></button>`).join('')
+  return list.map((a) => `<button class="aitem ${a.voca ? 'voca' : ''} ${ch.includes(a.name) ? 'sel' : ''}" data-act="pickArtist" data-v="${esc(a.name)}"><span>${a.voca ? '🎤 ' : ''}${esc(a.name)}${a.voca ? '<small style="display:block">初音ミクなどボカロ曲ぜんぶ</small>' : ''}</span><small>${a.n}曲</small></button>`).join('')
     + `<p class="sub center">${list.length}組${q ? '' : '（曲の多い順）'}</p>`;
 }
 /** 選択・検索のたびに一覧と決定ボタンだけ描き直す（検索欄のキーボードを閉じない） */
@@ -374,7 +374,7 @@ function vPlay() {
       <div class="card reveal">
         ${s.artwork ? `<img src="${esc(s.artwork)}" alt="">` : ''}
         <div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}（${s.yearApprox ? Math.floor(s.year / 10) * 10 + '年代' : s.year}）</div>
-        ${q.owner ? `<p class="center" style="margin:8px 0 0">★ ${esc(pname(q.owner))} さんの得意アーティスト</p>` : ''}
+        ${q.owner ? `<p class="center" style="margin:8px 0 0">★ ${esc(pname(q.owner))} さんの得意${s.vocaloid && !st.picks[q.owner]?.includes(s.artist) && st.picks[q.owner]?.includes(G.VOCA_PICK) ? '（ボカロ）' : 'アーティスト'}</p>` : ''}
         ${s.kohaku?.length ? `<p class="center sub" style="margin:6px 0 0">🎤 紅白で歌唱：${s.kohaku.map((y) => `${y}年（第${G.kohakuEdition(y)}回）`).join('・')}</p>` : ''}
       </div>
       <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点`).join('<br>') : '正解者なし'}</div>
