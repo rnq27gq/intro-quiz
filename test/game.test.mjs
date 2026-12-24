@@ -107,18 +107,18 @@ test('4択: 4つ・正解1つ・重複なし', () => {
 });
 
 // ---- 得点 ----
-test('得点: 段階・横取り・ラスト5問2倍・△・お手つき', () => {
-  const base = { qIndex: 0, count: 30, owner: null, playerId: 'p1', wrongPenalty: false };
+test('得点: 段階・ラスト5問2倍・△（横取り・お手つき減点はなし）', () => {
+  const base = { qIndex: 0, count: 30, owner: null, playerId: 'p1' };
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0 }), 3);
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 1 }), 2);
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 3 }), 1);
-  assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, owner: 'p2' }), 4); // 横取り
-  assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, owner: 'p1' }), 3); // 本人
+  assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, owner: 'p2' }), 3); // 他人の得意曲でも同じ点
+  assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, owner: 'p1' }), 3);
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, qIndex: 25 }), 6); // 2倍
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, qIndex: 24 }), 3);
   assert.equal(calcPoints({ ...base, kind: 'artist', level: 0 }), 1);
   assert.equal(calcPoints({ ...base, kind: 'wrong', level: 0 }), 0);
-  assert.equal(calcPoints({ ...base, kind: 'wrong', level: 0, wrongPenalty: true }), -1);
+  assert.equal(calcPoints({ ...base, kind: 'wrong', level: 0, wrongPenalty: true }), 0); // 古い設定が残っていても減点しない
   assert.deepEqual(totals(players.slice(0, 2), [{ playerId: 'p1', delta: 3 }, { playerId: 'p1', delta: -1 }, { playerId: 'p2', delta: 2 }]), { p1: 2, p2: 2 });
 });
 

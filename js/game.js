@@ -226,13 +226,12 @@ export const isDouble = (qIndex, count) => qIndex >= count - DOUBLE_LAST;
  * 得点
  * kind: 'correct' | 'artist' | 'wrong'
  */
-export function calcPoints({ kind, level, qIndex, count, owner, playerId, wrongPenalty, fx = null }) {
-  if (kind === 'wrong') return wrongPenalty ? -1 : 0;
+export function calcPoints({ kind, level, qIndex, count, fx = null }) {
+  if (kind === 'wrong') return 0; // お手つき減点はなし
   const mul = isDouble(qIndex, count) ? 2 : 1;
   if (kind === 'artist') return 1 * mul;
-  const steal = owner && owner !== playerId ? 1 : 0;
-  const bonus = fx ? FX_BONUS : 0; // 変な音問題の正解は +1
-  return (LEVEL_POINTS[Math.min(level, 3)] + steal + bonus) * mul;
+  const bonus = fx ? FX_BONUS : 0; // 変な音問題の正解は +1（横取りボーナスはなし）
+  return (LEVEL_POINTS[Math.min(level, 3)] + bonus) * mul;
 }
 
 // ---- 変な音問題 ----
