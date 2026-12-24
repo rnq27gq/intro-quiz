@@ -1,0 +1,124 @@
+// ボカロ曲を「ニコニコ動画の再生数」で選ぶ。
+//  1. ニコニコ動画 スナップショット検索API v2（公式・キー不要）で、タグ「VOCALOID」・再生数 MIN_VIEWS 以上の動画を全部取る
+//  2. 元の曲（オリジナル曲）の動画だけに絞り、タグから曲名を取り出す（ニコカラ・カバー・演奏してみた・メドレー等は除く）
+//  3. iTunes Search API で同じ曲名・タグにあるボカロPの曲を探し（歌ってみた等のカバーは取らない）、試聴できる曲だけ
+//     tools/src-applemusic.tsv に 'nicoYYYY'（YYYY = ニコニコ動画の投稿年）として書く。元のボカロの行は入れ替える
+// 使い方: node tools/fetch-niconico-vocaloid.mjs   （プロキシ環境の Node は NODE_USE_ENV_PROXY=1 を付ける）
+// 結果の一覧（再生数・投稿年・見つかった曲）は tools/niconico-vocaloid.json
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { normalize } from '../js/match.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const TSV = join(ROOT, 'tools', 'src-applemusic.tsv');
+const CACHE = join(ROOT, 'tools', 'niconico-itunes-cache.json');
+const OUT = join(ROOT, 'tools', 'niconico-vocaloid.json');
+export const MIN_VIEWS = 1000000; // ニコニコ動画で100万再生以上（「VOCALOID伝説入り」相当）
+const FROM = '2007-08-31T00:00:00+09:00'; // 初音ミク発売日
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const UA = 'intro-quiz-app';
+
+// ボカロ（歌声）の名前は曲名でもボカロPでもない
+const VOICES = /^(vocaloid|初音ミク|鏡音リン|鏡音レン|鏡音リン・レン|巡音ルカ|gumi|メグッポイド|ia|重音テト|kaito|meiko|flower|v_flower|v4flower|結月ゆかり|神威がくぽ|one|心華|fukase|mayu|音街ウナ|歌愛ユキ|初音ミクv3|初音ミクappend|鏡音|lily|蒼姫ラピス|猫村いろは|seeu|cul|ずんだもん|可不|知声|裏命|星界|v_flower|vflower|kafu)$/i;
+const NONORIG = /(ニコカラ|演奏してみた|歌ってみた|踊ってみた|弾いてみた|叩いてみた|メドレー|english|原創|mmd|アレンジ|remix|リミックス|ラジオ音源|カラオケ|mad|カバー|cover|utau|手描き|手書き|自己解釈|つくってみた|作ってみた|off ?vocal|on ?vocal|full ?ver|完全版|ライブ|live)/i;
+const META = /オリジナル|入り$|リンク$|配信中|pv|^mv$|名曲|収録曲|文化財|歌ってみろ|絵師|動画|うp主|作者|^音楽$|ニコニコ|^ボカロ|vocaloid/i;
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const tagBase = (t) => decode(t).replace(/_/g, ' ').replace(/[（(][^（()）]*[）)]$/, '').trim();
+
+/** ニコニコ動画の検索APIから、ボカロタグで再生数 MIN_VIEWS 以上の動画を全部 */
+async function fetchVideos() {
+  const all = [];
+  for (let offset = 0; ; offset += 100) {
+    const q = new URLSearchParams({
+      q: 'VOCALOID', targets: 'tagsExact', fields: 'contentId,title,viewCounter,startTime,tags',
+      'filters[viewCounter][gte]': String(MIN_VIEWS), 'filters[startTime][gte]': FROM,
+      _sort: '-viewCounter', _limit: '100', _offset: String(offset), _context: UA,
+    });
+    const res = await fetch(`https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search?${q}`, { headers: { 'User-Agent': UA } });
+    if (!res.ok) throw new Error('niconico ' + res.status);
+    const j = await res.json();
+    all.push(...j.data);
+    console.log(`ニコニコ動画 ${all.length}/${j.meta.totalCount}`);
+    if (all.length >= j.meta.totalCount || !j.data.length) break;
+    await sleep(1000);
+  }
+  return all;
+}
+
+/** 元の曲の動画だけにして、曲名の候補（タグのうちタイトルに出てくるもの・珍しい順）を付ける */
+export function extractSongs(videos) {
+  const freq = {};
+  for (const d of videos) for (const t of new Set(d.tags.split(' '))) freq[t] = (freq[t] || 0) + 1;
+  const isOrig = (d) => d.tags.split(' ').some((t) => /オリジナル曲/.test(t) || /^VOCALOID(伝説|神話|殿堂)入り$/.test(t)) || /オリジナル/.test(d.title);
+  const songs = [];
+  for (const d of videos) {
+    const title = decode(d.title);
+    if (NONORIG.test(title) || !isOrig(d)) continue;
+    const nt = normalize(title);
+    const tags = d.tags.split(' ').filter(Boolean);
+    const cands = tags
+      .map((t) => ({ t, base: tagBase(t) }))
+      .filter((c) => c.base && !VOICES.test(c.base) && !META.test(c.base) && normalize(c.base) && nt.includes(normalize(c.base)))
+      .sort((a, b) => (freq[a.t] - freq[b.t]) || (normalize(b.base).length - normalize(a.base).length));
+    if (!cands.length) continue;
+    songs.push({
+      video: d.contentId, views: d.viewCounter, year: +d.startTime.slice(0, 4), title,
+      names: [...new Set(cands.map((c) => c.base))], // 曲名の候補
+      people: [...new Set(tags.map(tagBase).filter((t) => t && !VOICES.test(t) && !META.test(t)))], // ボカロPの候補（タグ）
+    });
+  }
+  return songs;
+}
+
+const BAD = /(remix|mix\b|inst|instrumental|karaoke|カラオケ|off vocal|live|ライブ|acoustic|cover|カバー|歌ってみた|music box|オルゴール|piano ver)/i;
+const cleanTrack = (t) => String(t).replace(/\s*[(（\[［].*?[)）\]］]/g, '').replace(/\s+-\s+.*$/, '').replace(/\s+feat\..*$/i, '').trim();
+
+/** iTunes で同じ曲名・ボカロPの曲を探す */
+async function findTrack(song, cache) {
+  for (const name of song.names) {
+    const key = name;
+    if (!(key in cache)) {
+      const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(name)}&country=JP&entity=song&limit=50`);
+      cache[key] = res.ok ? (await res.json()).results.map((r) => ({ id: r.trackId, title: r.trackName, artist: r.artistName, preview: !!r.previewUrl })) : null;
+      await sleep(3200); // iTunes は約20回/分まで
+    }
+    const people = song.people.map(normalize).filter((p) => p.length >= 2);
+    const n = normalize(name);
+    const hit = (cache[key] || []).find((r) => r.preview && !BAD.test(r.title)
+      && normalize(cleanTrack(r.title)) === n
+      && people.some((p) => normalize(r.artist).includes(p) || p.includes(normalize(r.artist).split(/[,&×]/)[0])));
+    if (hit) return { name, ...hit };
+  }
+  return null;
+}
+
+async function main() {
+  const videos = await fetchVideos();
+  const songs = extractSongs(videos);
+  let cache = {};
+  try { cache = JSON.parse(await readFile(CACHE, 'utf8')); } catch {}
+  const found = [], miss = [];
+  const seen = new Set();
+  let i = 0;
+  for (const s of songs) {
+    i++;
+    const t = await findTrack(s, cache);
+    if (i % 20 === 0) { console.log(`iTunes ${i}/${songs.length}`); await writeFile(CACHE, JSON.stringify(cache)); }
+    if (!t) { miss.push(s); continue; }
+    const k = normalize(t.name);
+    if (seen.has(k)) continue; // 同じ曲の別動画
+    seen.add(k);
+    found.push({ ...s, track: t });
+  }
+  await writeFile(CACHE, JSON.stringify(cache));
+  await writeFile(OUT, JSON.stringify({ minViews: MIN_VIEWS, found: found.map((f) => ({ song: f.track.name, artist: f.track.artist, views: f.views, year: f.year, video: f.video, trackId: f.track.id })), miss: miss.map((m) => ({ title: m.title, views: m.views, year: m.year, names: m.names })) }, null, 1));
+  // 取り込み用の行（元のボカロの行 voc*/nico* は入れ替える）
+  const clean = (x) => String(x).replace(/[\t\r\n]+/g, ' ').trim();
+  const rows = (await readFile(TSV, 'utf8')).trim().split(/\r?\n/).filter((l) => !/^(voc|nico)/.test(l));
+  rows.push(...found.map((f) => [`nico${f.year}`, f.track.id, clean(f.track.title), clean(f.track.artist)].join('\t')));
+  await writeFile(TSV, rows.join('\n') + '\n');
+  console.log(`ニコニコ動画 ${videos.length}本 → 元の曲 ${songs.length}曲 → Apple Music で見つかった ${found.length}曲（見つからない ${miss.length}曲）`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

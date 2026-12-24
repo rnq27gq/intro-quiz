@@ -24,10 +24,10 @@ export const LATEST_SRC = ['top2026'];
 const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020, drama10s: 2010, idol10s: 2010, love10s: 2010, movie10s: 2010 };
 // 年別プレイリスト（tools/applemusic-playlists.mjs）: yYYYY =「邦楽 ヒッツ：YYYY年」、topYYYY =「YYYY年トップソング100：日本」
 // ジャンル別の年別ヒッツ: rockYYYY / animeYYYY / hiphopYYYY。紅白: kNN（第NN回 = 1949+NN 年）
-const hitYearOf = (src) => { const m = src.match(/^(?:y|rock|anime|hiphop)(\d{4})$/); return m ? +m[1] : 0; };
-const isVoc = (src) => /^voc/.test(src); // ボカロ（隠しモード専用。定番・最新には入れない）
+const hitYearOf = (src) => { const m = src.match(/^(?:y|rock|anime|hiphop|nico)(\d{4})$/); return m ? +m[1] : 0; };
+const isVoc = (src) => /^(voc|nico)/.test(src); // ボカロ（追加オプションで入れた時だけ出題。定番・最新には入れない）。nicoYYYY = ニコニコ動画で100万再生以上・YYYY年投稿
 const kohakuYearOf = (src) => (/^k\d+$/.test(src) ? 1949 + +src.slice(1) : 0);
-const isClassic = (src) => CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src));
+const isClassic = (src) => !isVoc(src) && (CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src)));
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
 export function cleanTitle(t) {

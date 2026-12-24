@@ -23,7 +23,7 @@ export const TOP_N = 10;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return d; } };
 
-export const isVoc = (x) => /^voc/.test(x);
+export const isVoc = (x) => /^(voc|nico)/.test(x);
 export const strongSrc = (x) => /^(top\d{4}|k\d+|90s|00s|10s|heisei|karaoke|pl20\d0)$/.test(x) || (/^y\d{4}$/.test(x) && +x.slice(1) <= 2012);
 const mainArtist = (a) => normalize(String(a).split(/\s*[,×]\s*|\s+&\s+|\s+feat\.?\s+/i)[0]);
 /** 曲名の比較用（版表記・括弧を落とす） */
