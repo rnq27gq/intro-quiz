@@ -88,9 +88,13 @@ const VOICE_IN_ARTIST = /(初音ミク|hatsune miku|鏡音|巡音|gumi|megpoid|\
 
 /** iTunes で同じ曲名・ボカロPの曲を探す */
 async function search(term, cache) {
-  if (!(term in cache)) {
-    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=50`);
-    cache[term] = res.ok ? (await res.json()).results.map((r) => ({ id: r.trackId, title: r.trackName, artist: r.artistName, preview: !!r.previewUrl })) : null;
+  if (!cache[term]) {
+    // 回数制限（403/429）で断られたら待ってやり直す。断られた結果は保存しない
+    for (let i = 0; i < 4 && !cache[term]; i++) {
+      const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=JP&entity=song&limit=50`).catch(() => null);
+      if (res?.ok) cache[term] = (await res.json()).results.map((r) => ({ id: r.trackId, title: r.trackName, artist: r.artistName, preview: !!r.previewUrl }));
+      else { delete cache[term]; await sleep(60000); }
+    }
     await sleep(3200); // iTunes は約20回/分まで
   }
   return cache[term] || [];
