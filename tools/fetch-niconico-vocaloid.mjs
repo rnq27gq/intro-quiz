@@ -109,19 +109,22 @@ async function findTrack(song, cache) {
   const pick = (list, name) => list.filter((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist))
     .sort((x, y) => (VOICE_IN_ARTIST.test(y.artist + y.title) ? 1 : 0) - (VOICE_IN_ARTIST.test(x.artist + x.title) ? 1 : 0))[0];
   // 1. 曲名だけで  2. 見つからなければ「曲名＋ボカロP（タグの上位3つ）」で探し直す
+  // 1. 曲名だけで（見つかってもボカロ版でなければ、2. でボカロ版を探して替える）
+  let first = null;
   for (const name of song.names) {
     const hit = pick(await search(name, cache), name);
-    if (hit) return { name, ...hit };
+    if (hit && VOICE_IN_ARTIST.test(hit.artist + hit.title)) return { name, ...hit };
+    if (hit && !first) first = { name, ...hit };
   }
   const who = [...song.names.map((n) => SONG_ARTIST[n]).filter(Boolean), ...song.people.filter((p) => !song.names.includes(p))].slice(0, 3);
   for (const name of song.names.slice(0, 2)) {
     for (const p of who) {
       const q = ALIAS[normalize(p)] || ALIAS[stripP(normalize(p))] || p;
       const hit = pick(await search(`${name} ${q}`, cache), name);
-      if (hit) return { name, ...hit };
+      if (hit && (!first || VOICE_IN_ARTIST.test(hit.artist + hit.title))) return { name, ...hit };
     }
   }
-  return null;
+  return first;
 }
 
 async function main() {
