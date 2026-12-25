@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261225b';
-import * as G from './game.js?v=20261225b';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261225b';
-import * as S from './store.js?v=20261225b';
-import * as V from './voice.js?v=20261225b';
+import * as A from './audio.js?v=20261225a';
+import * as G from './game.js?v=20261225a';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261225a';
+import * as S from './store.js?v=20261225a';
+import * as V from './voice.js?v=20261225a';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -342,7 +342,7 @@ function vPlay() {
       <div class="center"><div style="font-size:26px;font-weight:900">${esc(pname(qs.judging))} さんの回答</div><div class="sub">残り <b id="itimer" style="color:var(--mid);font-size:20px">20</b> 秒（ひらがなでOK・多少の誤字OK）</div></div>
       ${useVoice() ? vMic() : ''}
       <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" ${useVoice() ? '' : 'autofocus'}></label>
-      <label class="field">アーティスト（分かれば・アーティストだけ正解は、最後まで誰も曲名を当てなければ1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+      <label class="field">アーティスト（分かれば・アーティストだけ正解は1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
       <button class="primary big" data-act="submit">回答する</button>
       <button class="small" data-act="cancelInput">キャンセル（回答者を選び直す）</button>
     </div>`;
@@ -356,7 +356,7 @@ function vPlay() {
     return `<div class="screen">${header()}${vScores(locked)}
       <div class="verdict ${cls}">${mark}</div>
       <div class="center" style="font-size:24px;font-weight:800">${esc(pname(a.pid))} さん ${label}</div>
-      <div class="center">${a.pending ? `<span class="pts">曲名が出なければ <b>+${a.delta}</b> 点</span>` : a.delta > 0 ? `<span class="pts"><b>+${a.delta}</b> 点</span>` : a.delta < 0 ? `<span class="pts"><b style="color:var(--ng)">${a.delta}</b> 点</span>` : ''}</div>
+      <div class="center">${a.delta > 0 ? `<span class="pts"><b>+${a.delta}</b> 点</span>` : a.delta < 0 ? `<span class="pts"><b style="color:var(--ng)">${a.delta}</b> 点</span>` : ''}</div>
       <div class="card log">入力：曲名「${esc(a.title) || '—'}」／アーティスト「${esc(a.artist) || '—'}」</div>
       <div class="grow"></div>
       ${a.result === 'correct'
@@ -371,7 +371,6 @@ function vPlay() {
   if (ph === 'reveal') {
     const q = curQ();
     const winners = qs.winners || [];
-    const artistWin = qs.answers.find((a) => a.result === 'artist' && a.evId);
     const last = st.q + 1 >= st.questions.length;
     return `<div class="screen">${header()}${vScores()}
       <div class="card reveal">
@@ -381,8 +380,8 @@ function vPlay() {
         ${s.kohaku?.length ? `<p class="center sub" style="margin:6px 0 0">🎤 紅白で歌唱：${s.kohaku.map((y) => `${y}年（第${G.kohakuEdition(y)}回）`).join('・')}</p>` : ''}
         ${last ? '' : `<div class="center" style="margin-top:10px"><button class="small" data-act="banArtist">🚫 ${esc(s.artist)} を今後出さない</button></div>`}
       </div>
-      <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点`).join('<br>') : artistWin ? `△ ${esc(pname(artistWin.pid))} +${artistWin.delta}点（アーティスト）` : '正解者なし'}</div>
-      ${qs.answers.length ? `<div class="card log">${qs.answers.map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}${a.voided ? '（曲名が当たったのでアーティスト点はなし）' : ''}`).join('<br>')}</div>` : ''}
+      <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点`).join('<br>') : '正解者なし'}</div>
+      ${qs.answers.length ? `<div class="card log">${qs.answers.map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}`).join('<br>')}</div>` : ''}
       <div class="grow"></div>
       <button class="primary big" data-act="next">${last ? '結果発表 🏆' : '次の問題へ'}</button>
     </div>`;
@@ -605,20 +604,7 @@ function scoreAnswer(a, kind) {
   const delta = G.calcPoints({ kind, level, qIndex: st.q, count: st.questions.length, fx: st.qs.fx });
   a.result = kind;
   a.delta = delta;
-  a.voided = false;
-  // アーティストだけ正解の点は保留。正解発表までに誰も曲名を当てなければ付く（settleArtist）
-  a.pending = kind === 'artist' && delta > 0;
-  a.evId = delta && !a.pending ? addEvent({ playerId: a.pid, delta, reason: kind }) : null;
-}
-
-/** 正解発表のとき: 保留中のアーティスト点を、曲名の正解者がいれば無効に、いなければ付ける */
-function settleArtist(qs) {
-  for (const a of qs.answers) {
-    if (!a.pending) continue;
-    a.pending = false;
-    if (qs.winners.length) a.voided = true;
-    else a.evId = addEvent({ playerId: a.pid, delta: a.delta, reason: 'artist' });
-  }
+  a.evId = delta ? addEvent({ playerId: a.pid, delta, reason: kind }) : null;
 }
 
 function recomputeQ() {
@@ -893,9 +879,10 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
   render();
   const s = curSong();
   const heard = voice && title ? `${title}。` : '';
+  const pts = a.delta > 0 ? `${a.delta}点。` : a.delta < 0 ? `マイナス${-a.delta}点。` : '';
   const msg = {
     correct: `${heard}正解！`, // 得点者・点数は読まない（画面で）
-    artist: `${heard}アーティストだけ正解。アーティストは、${sayArtist(s)}。曲名が出なければ1点。曲名はまだ誰でも答えられます`,
+    artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
     wrong: '不正解', // 間違えた回答（聞き取った言葉）は読まない
   }[kind];
   setTimeout(() => { if (st.qs === qs && qs.phase === 'judged') say(msg); }, 600); // チャイムの後に
@@ -942,7 +929,6 @@ function doReveal() {
   A.pause();
   qs.phase = 'reveal';
   recomputeQ();
-  settleArtist(qs);
   S.addRecord('played', curQ().songId);
   if (!qs.winners.length) S.addRecord('unknown', curQ().songId);
   save();
