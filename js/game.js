@@ -253,10 +253,13 @@ export const isDouble = (qIndex, count) => qIndex >= count - DOUBLE_LAST;
  * 得点
  * kind: 'correct' | 'artist' | 'wrong'
  */
+/** 曲名の正解が1点になる時間帯（3つ目のヒント以降） */
+export const isOnePointZone = (level) => LEVEL_POINTS[Math.min(level, LEVEL_POINTS.length - 1)] === 1;
+
 export function calcPoints({ kind, level, qIndex, count, fx = null }) {
   if (kind === 'wrong') return 0; // お手つき減点はなし
   const mul = isDouble(qIndex, count) ? 2 : 1;
-  if (kind === 'artist') return 1 * mul;
+  if (kind === 'artist') return isOnePointZone(level) ? 1 * mul : 0; // アーティストだけ正解は、曲名が1点になってから（1点ゾーン）だけ1点
   const bonus = fx ? FX_BONUS : 0; // 変な音問題の正解は +1（横取りボーナスはなし）
   return (LEVEL_POINTS[Math.min(level, 3)] + bonus) * mul;
 }

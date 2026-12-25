@@ -130,7 +130,11 @@ test('得点: 段階・ラスト5問2倍・△（横取り・お手つき減点�
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, owner: 'p1' }), 3);
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, qIndex: 25 }), 6); // 2倍
   assert.equal(calcPoints({ ...base, kind: 'correct', level: 0, qIndex: 24 }), 3);
-  assert.equal(calcPoints({ ...base, kind: 'artist', level: 0 }), 1);
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 0 }), 0); // アーティストだけは1点ゾーンから
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 1 }), 0);
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 2 }), 1);
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 3 }), 1);
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 2, qIndex: 25 }), 2); // 2倍
   assert.equal(calcPoints({ ...base, kind: 'wrong', level: 0 }), 0);
   assert.equal(calcPoints({ ...base, kind: 'wrong', level: 0, wrongPenalty: true }), 0); // 古い設定が残っていても減点しない
   assert.deepEqual(totals(players.slice(0, 2), [{ playerId: 'p1', delta: 3 }, { playerId: 'p1', delta: -1 }, { playerId: 'p2', delta: 2 }]), { p1: 2, p2: 2 });
@@ -231,7 +235,7 @@ test('変な音問題: 設定ごとの出方と得点', () => {
   assert.equal(calcPoints({ ...base }), 3);
   assert.equal(calcPoints({ ...base, fx: 'reverse' }), 4); // +1
   assert.equal(calcPoints({ ...base, fx: 'fast', qIndex: 29 }), 8); // ラスト5問は2倍
-  assert.equal(calcPoints({ ...base, kind: 'artist', fx: 'fast' }), 1); // アーティストだけは対象外
+  assert.equal(calcPoints({ ...base, kind: 'artist', level: 2, fx: 'fast' }), 1); // アーティストだけは対象外
 });
 
 test('紅白モード: 指定の開催年に紅白で歌われた曲だけ', () => {

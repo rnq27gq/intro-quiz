@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261225a';
-import * as G from './game.js?v=20261225a';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261225a';
-import * as S from './store.js?v=20261225a';
-import * as V from './voice.js?v=20261225a';
+import * as A from './audio.js?v=20261225c';
+import * as G from './game.js?v=20261225c';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261225c';
+import * as S from './store.js?v=20261225c';
+import * as V from './voice.js?v=20261225c';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -134,7 +134,7 @@ function vSetup() {
       ${V.canListen() ? segBtns('setVoice', c.voice !== false ? 1 : 0, [[1, 'あり'], [0, 'なし（キーボード）']]) : '<p class="sub">このブラウザは音声認識に対応していません（キーボードのマイクボタンで音声入力できます）</p>'}
       <p class="sub" style="margin:6px 0 0">車のハンドルやイヤホンの ⏯ ボタンでもストップ／再開、⏭ で正解発表・次の問題へ</p></div>
     <button class="primary big" data-act="start">ゲーム開始</button>
-    <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点<br>ラスト${G.DOUBLE_LAST}問は2倍</p>
+    <p class="sub center">点数: 〜8秒 3点 / 〜15秒 2点 / それ以降 1点（1点ゾーン）<br>アーティストだけ正解は1点ゾーンで1点・ラスト${G.DOUBLE_LAST}問は2倍</p>
     ${vExtra()}
     ${vRecords()}
   </div>`;
@@ -342,7 +342,7 @@ function vPlay() {
       <div class="center"><div style="font-size:26px;font-weight:900">${esc(pname(qs.judging))} さんの回答</div><div class="sub">残り <b id="itimer" style="color:var(--mid);font-size:20px">20</b> 秒（ひらがなでOK・多少の誤字OK）</div></div>
       ${useVoice() ? vMic() : ''}
       <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" ${useVoice() ? '' : 'autofocus'}></label>
-      <label class="field">アーティスト（分かれば・アーティストだけ正解は1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+      <label class="field">アーティスト（分かれば・アーティストだけ正解は1点ゾーンで1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
       <button class="primary big" data-act="submit">回答する</button>
       <button class="small" data-act="cancelInput">キャンセル（回答者を選び直す）</button>
     </div>`;
@@ -352,12 +352,13 @@ function vPlay() {
     const allLocked = st.config.players.every((p) => locked.has(p.id));
     const cls = { correct: 'ok', artist: 'mid', wrong: 'ng' }[a.result];
     const mark = { correct: '◯', artist: '△', wrong: '✕' }[a.result];
-    const label = { correct: '正解！', artist: 'アーティストだけ正解', wrong: '不正解…' }[a.result];
+    const early = a.result === 'artist' && !a.delta; // 1点ゾーン前のアーティストだけ正解（0点・伏せる）
+    const label = { correct: '正解！', artist: early ? 'アーティストだけ正解（1点ゾーン前なので0点）' : 'アーティストだけ正解', wrong: '不正解…' }[a.result];
     return `<div class="screen">${header()}${vScores(locked)}
       <div class="verdict ${cls}">${mark}</div>
       <div class="center" style="font-size:24px;font-weight:800">${esc(pname(a.pid))} さん ${label}</div>
       <div class="center">${a.delta > 0 ? `<span class="pts"><b>+${a.delta}</b> 点</span>` : a.delta < 0 ? `<span class="pts"><b style="color:var(--ng)">${a.delta}</b> 点</span>` : ''}</div>
-      <div class="card log">入力：曲名「${esc(a.title) || '—'}」／アーティスト「${esc(a.artist) || '—'}」</div>
+      <div class="card log">入力：曲名「${esc(a.title) || '—'}」／アーティスト「${early ? '（正解発表まで伏せます）' : esc(a.artist) || '—'}」</div>
       <div class="grow"></div>
       ${a.result === 'correct'
         ? `<button class="ok big" data-act="reveal">正解発表へ</button>
@@ -405,7 +406,7 @@ function loadText() {
 
 function ptsText(level) {
   const p = (G.LEVEL_POINTS[level] + (st.qs?.fx ? G.FX_BONUS : 0)) * (G.isDouble(st.q, st.questions.length) ? 2 : 1);
-  return `いま当てたら <b>${p}</b> 点${st.qs?.fx ? `<span class="sub">（${G.FX[st.qs.fx].label}）</span>` : ''}`;
+  return `いま当てたら <b>${p}</b> 点${st.qs?.fx ? `<span class="sub">（${G.FX[st.qs.fx].label}）</span>` : ''}${G.isOnePointZone(level) ? '<span class="sub">（アーティストだけでも1点）</span>' : ''}`;
 }
 
 function vResult() {
@@ -610,7 +611,7 @@ function scoreAnswer(a, kind) {
 function recomputeQ() {
   const qs = st.qs;
   qs.locked = qs.answers.filter((a) => a.result !== 'correct').map((a) => a.pid);
-  qs.artistFound = qs.answers.some((a) => a.result === 'artist');
+  qs.artistFound = qs.answers.some((a) => a.result === 'artist' && a.delta > 0); // 1点ゾーン前のアーティスト正解（0点）は他の人に明かさない
   qs.winners = qs.answers.filter((a) => a.result === 'correct').map((a) => ({ pid: a.pid, delta: a.delta }));
 }
 
@@ -882,7 +883,7 @@ function submitAnswer(result, { title = '', artist = '', voice = false } = {}) {
   const pts = a.delta > 0 ? `${a.delta}点。` : a.delta < 0 ? `マイナス${-a.delta}点。` : '';
   const msg = {
     correct: `${heard}正解！`, // 得点者・点数は読まない（画面で）
-    artist: `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます`,
+    artist: a.delta ? `${heard}アーティストだけ正解。${pts}アーティストは、${sayArtist(s)}。曲名はまだ誰でも答えられます` : 'アーティストは正解。でも1点ゾーンの前なので0点。曲名はまだ誰でも答えられます',
     wrong: '不正解', // 間違えた回答（聞き取った言葉）は読まない
   }[kind];
   setTimeout(() => { if (st.qs === qs && qs.phase === 'judged') say(msg); }, 600); // チャイムの後に
