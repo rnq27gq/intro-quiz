@@ -1,10 +1,11 @@
-// ボカロ曲を「ニコニコ動画の再生数」で選ぶ。
+// ボカロ曲を「ニコニコ動画・YouTube の再生数」で選ぶ。
 //  1. ニコニコ動画 スナップショット検索API v2（公式・キー不要）で、タグ「VOCALOID」・再生数 MIN_VIEWS 以上の動画を全部取る
 //  2. 元の曲（オリジナル曲）の動画だけに絞り、タグから曲名を取り出す（ニコカラ・カバー・演奏してみた・メドレー等は除く）
 //  3. iTunes Search API で同じ曲名・タグにあるボカロPの曲を探し（歌ってみた等のカバーは取らない）、試聴できる曲だけ
 //     tools/src-applemusic.tsv に 'nicoYYYY'（YYYY = ニコニコ動画の投稿年）として書く。元のボカロの行は入れ替える
 // 使い方: node tools/fetch-niconico-vocaloid.mjs   （プロキシ環境の Node は NODE_USE_ENV_PROXY=1 を付ける）
 // 結果の一覧（再生数・投稿年・見つかった曲）は tools/niconico-vocaloid.json
+// 入れる基準: ニコニコ動画 NICO_VIEWS 以上 または YouTube（tools/youtube-vocaloid.json があれば）YT_VIEWS 以上
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -14,7 +15,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TSV = join(ROOT, 'tools', 'src-applemusic.tsv');
 const CACHE = join(ROOT, 'tools', 'niconico-itunes-cache.json');
 const OUT = join(ROOT, 'tools', 'niconico-vocaloid.json');
-export const MIN_VIEWS = 1000000; // ニコニコ動画で100万再生以上（「VOCALOID伝説入り」相当）
+export const MIN_VIEWS = 1000000; // 候補として取る下限（YouTube で基準を満たせば入る曲もここから拾う）
+export const NICO_VIEWS = 2500000; // ニコニコ動画でこれ以上なら入れる
+export const YT_VIEWS = 10000000; // または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる（仮）
+const YT = join(ROOT, 'tools', 'youtube-vocaloid.json'); // tools/fetch-youtube-vocaloid.mjs の結果
 const FROM = '2007-08-31T00:00:00+09:00'; // 初音ミク発売日
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = 'intro-quiz-app';
@@ -136,9 +140,28 @@ async function findTrack(song, cache) {
   return first;
 }
 
+/** 曲の YouTube 再生数（同じ曲名がタイトルにあり、チャンネル名がタグのボカロPと合う動画のうち最大） */
+export function youtubeViews(song, ytVideos) {
+  const names = song.names.map(normalize).filter((n) => n.length >= 2);
+  const people = [...song.people, ...song.names.map((n) => SONG_ARTIST[n]).filter(Boolean)].map(normalize).filter((p) => p.length >= 2)
+    .flatMap((p) => [p, stripP(p), ALIAS[p] && normalize(ALIAS[p]), ALIAS[stripP(p)] && normalize(ALIAS[stripP(p)])]).filter((x) => x && x.length >= 2);
+  let best = 0;
+  for (const v of ytVideos) {
+    const t = normalize(v.title), ch = normalize(v.channel);
+    if (NONORIG.test(v.title) || !names.some((n) => t.includes(n))) continue;
+    if (!people.some((p) => ch.includes(p) || (ch.length >= 3 && p.includes(ch)) || YOMI.get(ch) === p)) continue;
+    best = Math.max(best, v.views);
+  }
+  return best;
+}
+
 async function main() {
   const videos = await fetchVideos();
-  const songs = extractSongs(videos);
+  let ytVideos = [];
+  try { ytVideos = JSON.parse(await readFile(YT, 'utf8')).videos; console.log(`YouTube の動画 ${ytVideos.length}本`); } catch { console.log('YouTube の再生数なし（ニコニコ動画だけで選ぶ）'); }
+  const songs = extractSongs(videos)
+    .map((s) => ({ ...s, yt: ytVideos.length ? youtubeViews(s, ytVideos) : 0 }))
+    .filter((s) => s.views >= NICO_VIEWS || s.yt >= YT_VIEWS);
   let cache = {};
   try { cache = JSON.parse(await readFile(CACHE, 'utf8')); } catch {}
   const found = [], miss = [];
@@ -155,7 +178,7 @@ async function main() {
     found.push({ ...s, track: t });
   }
   await writeFile(CACHE, JSON.stringify(cache));
-  await writeFile(OUT, JSON.stringify({ minViews: MIN_VIEWS, found: found.map((f) => ({ song: f.track.name, artist: f.track.artist, views: f.views, year: f.year, video: f.video, trackId: f.track.id })), miss: miss.map((m) => ({ title: m.title, views: m.views, year: m.year, names: m.names })) }, null, 1));
+  await writeFile(OUT, JSON.stringify({ nicoViews: NICO_VIEWS, ytViews: YT_VIEWS, found: found.map((f) => ({ song: f.track.name, artist: f.track.artist, views: f.views, yt: f.yt || undefined, year: f.year, video: f.video, trackId: f.track.id })), miss: miss.map((m) => ({ title: m.title, views: m.views, yt: m.yt || undefined, year: m.year, names: m.names })) }, null, 1));
   // 取り込み用の行（元のボカロの行 voc*/nico* は入れ替える）
   const clean = (x) => String(x).replace(/[\t\r\n]+/g, ' ').trim();
   const rows = (await readFile(TSV, 'utf8')).trim().split(/\r?\n/).filter((l) => !/^(voc|nico)/.test(l));
