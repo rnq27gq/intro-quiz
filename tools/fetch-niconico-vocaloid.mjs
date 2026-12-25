@@ -24,14 +24,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = 'intro-quiz-app';
 
 // ボカロ（歌声）の名前は曲名でもボカロPでもない
-const VOICES = /^(vocaloid|初音ミク|鏡音リン|鏡音レン|鏡音リン・レン|巡音ルカ|gumi|メグッポイド|ia|重音テト|kaito|meiko|flower|v_flower|v4flower|結月ゆかり|神威がくぽ|one|心華|fukase|mayu|音街ウナ|歌愛ユキ|初音ミクv3|初音ミクappend|鏡音|lily|蒼姫ラピス|猫村いろは|seeu|cul|ずんだもん|可不|知声|裏命|星界|v_flower|vflower|kafu)$/i;
+const VOICES = /^(vocaloid|初音ミク|鏡音リン|鏡音レン|鏡音リン・レン|巡音ルカ|gumi|メグッポイド|ia|重音テト|kaito|meiko|flower|v_flower|v4flower|結月ゆかり|神威がくぽ|one|心華|fukase|mayu|音街ウナ|歌愛ユキ|初音ミクv3|初音ミクappend|鏡音|lily|蒼姫ラピス|猫村いろは|seeu|cul|ずんだもん|可不|知声|裏命|星界|v_flower|vflower|kafu|重音テトsv|初音ミクnt|初音ミクv4x|鏡音リンレン|gumi(english)?|可不\(kafu\)|星界\(sekai\)|足立レイ|小春六花|夏色花梨|花隈千冬|ia(rocks)?)$/i;
 const NONORIG = /(ニコカラ|演奏してみた|歌ってみた|踊ってみた|弾いてみた|叩いてみた|メドレー|english|原創|mmd|アレンジ|remix|リミックス|ラジオ音源|カラオケ|mad|カバー|cover|utau|手描き|手書き|自己解釈|つくってみた|作ってみた|off ?vocal|on ?vocal|full ?ver|完全版|ライブ|live)/i;
 const META = /オリジナル|入り$|リンク$|配信中|pv|^mv$|名曲|収録曲|文化財|歌ってみろ|絵師|動画|うp主|作者|^音楽$|ニコニコ|^ボカロ|vocaloid/i;
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const tagBase = (t) => decode(t).replace(/_/g, ' ').replace(/[（(][^（()）]*[）)]$/, '').trim();
 
 /** ニコニコ動画の検索APIから、ボカロタグで再生数 MIN_VIEWS 以上の動画を全部 */
-async function fetchVideos() {
+export async function fetchVideos() {
   const all = [];
   for (let offset = 0; ; offset += 100) {
     const q = new URLSearchParams({
@@ -147,8 +147,10 @@ export function youtubeViews(song, ytVideos) {
     .flatMap((p) => [p, stripP(p), ALIAS[p] && normalize(ALIAS[p]), ALIAS[stripP(p)] && normalize(ALIAS[stripP(p)])]).filter((x) => x && x.length >= 2);
   let best = 0;
   for (const v of ytVideos) {
-    const t = normalize(v.title), ch = normalize(v.channel);
-    if (NONORIG.test(v.title) || !names.some((n) => t.includes(n))) continue;
+    const title = decode(v.title), t = normalize(title), ch = normalize(decode(v.channel));
+    // ボカロP名（チャンネル名と同じもの）は曲名の候補にしない（「DECO*27 - モニタリング」を DECO*27 の別の曲と取り違えない）
+    // 曲名は一番目の候補（タイトルにあるタグのうち一番珍しいもの）だけで見る（「重音テトSV」等の共通のタグで取り違えない）
+    if (NONORIG.test(title) || !names.slice(0, 1).some((n) => t.includes(n) && !ch.includes(n) && !n.includes(ch))) continue;
     if (!people.some((p) => ch.includes(p) || (ch.length >= 3 && p.includes(ch)) || YOMI.get(ch) === p)) continue;
     best = Math.max(best, v.views);
   }
