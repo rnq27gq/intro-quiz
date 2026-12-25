@@ -16,8 +16,9 @@ const TSV = join(ROOT, 'tools', 'src-applemusic.tsv');
 const CACHE = join(ROOT, 'tools', 'niconico-itunes-cache.json');
 const OUT = join(ROOT, 'tools', 'niconico-vocaloid.json');
 export const MIN_VIEWS = 1000000; // 候補として取る下限（YouTube で基準を満たせば入る曲もここから拾う）
-export const NICO_VIEWS = 2500000; // ニコニコ動画でこれ以上なら入れる
-export const YT_VIEWS = 10000000; // または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる
+export const NICO_VIEWS = 3000000; // ニコニコ動画でこれ以上なら入れる
+export const USE_YOUTUBE = false; // YouTube の再生数は基準に使わない（2026-12 に外した。使うなら true）
+export const YT_VIEWS = 10000000; // USE_YOUTUBE のとき: または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる
 const YT = join(ROOT, 'tools', 'youtube-vocaloid.json'); // tools/fetch-youtube-vocaloid.mjs の結果
 const FROM = '2007-08-31T00:00:00+09:00'; // 初音ミク発売日
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -160,7 +161,8 @@ export function youtubeViews(song, ytVideos) {
 async function main() {
   const videos = await fetchVideos();
   let ytVideos = [];
-  try { ytVideos = JSON.parse(await readFile(YT, 'utf8')).videos; console.log(`YouTube の動画 ${ytVideos.length}本`); } catch { console.log('YouTube の再生数なし（ニコニコ動画だけで選ぶ）'); }
+  if (USE_YOUTUBE) try { ytVideos = JSON.parse(await readFile(YT, 'utf8')).videos; console.log(`YouTube の動画 ${ytVideos.length}本`); } catch { console.log('YouTube の再生数なし（ニコニコ動画だけで選ぶ）'); }
+  else console.log('ニコニコ動画の再生数だけで選ぶ');
   const songs = extractSongs(videos)
     .map((s) => ({ ...s, yt: ytVideos.length ? youtubeViews(s, ytVideos) : 0 }))
     .filter((s) => s.views >= NICO_VIEWS || s.yt >= YT_VIEWS);

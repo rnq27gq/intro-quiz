@@ -4,6 +4,7 @@
 // 使い方: node tools/build-songs.mjs        （キャッシュ済みはスキップ）
 //         node tools/build-songs.mjs --retry （失敗分だけ再検索）
 import { EN_TITLE_YOMI } from './title-yomi-en.mjs';
+import { EN_ARTIST_YOMI } from './artist-yomi-en.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -206,6 +207,7 @@ for (const [key, s] of list2) {
   if (!c?.preview) { fail.push(`${s.artist} / ${s.title}`); continue; }
   const enYomi = !s.titleYomi && EN_TITLE_YOMI[s.title];
   if (enYomi) s.titleYomi = enYomi; // 英字の曲名のカナ読み（「スピカ」で SPiCa を正解に）
+  if (!s.artistYomi && EN_ARTIST_YOMI[s.artist]) s.artistYomi = EN_ARTIST_YOMI[s.artist]; // 英字のアーティスト名のカナ読み
   if (!s.titleYomi && !/^[぀-ヿー\s]+$/.test(s.title)) console.warn('読みなし(カナ以外):', s.title);
   s.id = stableId(key); // データを作り直しても変わらないID（「知らない曲」記録用）
   n++;
@@ -215,7 +217,7 @@ for (const [key, s] of list2) {
 }
 const idByKey = Object.fromEntries(out.map((s) => [s.key, s.id]));
 const artistsOut = artists
-  .map((a) => ({ name: a.name, yomi: a.yomi, genre: a.genre, songIds: a.keys.map((k) => idByKey[k]).filter(Boolean) }))
+  .map((a) => ({ name: a.name, yomi: a.yomi || EN_ARTIST_YOMI[a.name] || '', genre: a.genre, songIds: a.keys.map((k) => idByKey[k]).filter(Boolean) }))
   .filter((a) => a.songIds.length >= 2);
 for (const s of out) delete s.key;
 
