@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261225c';
-import * as G from './game.js?v=20261225c';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261225c';
-import * as S from './store.js?v=20261225c';
-import * as V from './voice.js?v=20261225c';
+import * as A from './audio.js?v=20261225d';
+import * as G from './game.js?v=20261225d';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261225d';
+import * as S from './store.js?v=20261225d';
+import * as V from './voice.js?v=20261225d';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -338,11 +338,12 @@ function vPlay() {
     </div>`;
   }
   if (ph === 'input') {
+    const artistOk = G.isOnePointZone(G.hintLevel(qs.pos)); // アーティスト欄は1点ゾーン（15秒以降）だけ出す
     return `<div class="screen">${header()}
       <div class="center"><div style="font-size:26px;font-weight:900">${esc(pname(qs.judging))} さんの回答</div><div class="sub">残り <b id="itimer" style="color:var(--mid);font-size:20px">20</b> 秒（ひらがなでOK・多少の誤字OK）</div></div>
       ${useVoice() ? vMic() : ''}
-      <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" ${useVoice() ? '' : 'autofocus'}></label>
-      <label class="field">アーティスト（分かれば・アーティストだけ正解は1点ゾーンで1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+      <label class="field">曲名<input type="text" id="inTitle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="${artistOk ? 'next' : 'done'}" ${useVoice() ? '' : 'autofocus'}></label>
+      ${artistOk ? '<label class="field">アーティスト（分かれば・アーティストだけ正解でも1点）<input type="text" id="inArtist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>' : '<p class="sub center" style="margin:0">アーティストだけの回答は15秒以降（1点ゾーン）から</p>'}
       <button class="primary big" data-act="submit">回答する</button>
       <button class="small" data-act="cancelInput">キャンセル（回答者を選び直す）</button>
     </div>`;
@@ -1022,7 +1023,7 @@ $app.addEventListener('click', (e) => {
 });
 $app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.isComposing) return;
-  if (e.target.id === 'inTitle') { e.preventDefault(); document.getElementById('inArtist')?.focus(); }
+  if (e.target.id === 'inTitle') { e.preventDefault(); const ar = document.getElementById('inArtist'); ar ? ar.focus() : act.submit(); }
   else if (e.target.id === 'inArtist') { e.preventDefault(); act.submit(); }
 });
 // 追加オプションの開け閉めを描き直しても保つ
