@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261224l';
-import * as G from './game.js?v=20261224l';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261224l';
-import * as S from './store.js?v=20261224l';
-import * as V from './voice.js?v=20261224l';
+import * as A from './audio.js?v=20261225a';
+import * as G from './game.js?v=20261225a';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261225a';
+import * as S from './store.js?v=20261225a';
+import * as V from './voice.js?v=20261225a';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -378,11 +378,11 @@ function vPlay() {
         <div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}（${s.yearApprox ? Math.floor(s.year / 10) * 10 + '年代' : s.year}）</div>
         ${q.owner ? `<p class="center" style="margin:8px 0 0">★ ${esc(pname(q.owner))} さんの得意${s.vocaloid && !st.picks[q.owner]?.includes(s.artist) && st.picks[q.owner]?.includes(G.VOCA_PICK) ? '（ボカロ）' : 'アーティスト'}</p>` : ''}
         ${s.kohaku?.length ? `<p class="center sub" style="margin:6px 0 0">🎤 紅白で歌唱：${s.kohaku.map((y) => `${y}年（第${G.kohakuEdition(y)}回）`).join('・')}</p>` : ''}
+        ${last ? '' : `<div class="center" style="margin-top:10px"><button class="small" data-act="banArtist">🚫 ${esc(s.artist)} を今後出さない</button></div>`}
       </div>
       <div class="center" style="font-size:20px;font-weight:800">${winners.length ? winners.map((w) => `🎉 ${esc(pname(w.pid))} +${w.delta}点`).join('<br>') : '正解者なし'}</div>
       ${qs.answers.length ? `<div class="card log">${qs.answers.map((a) => `${esc(pname(a.pid))}: ${{ correct: '◯', artist: '△', wrong: '✕' }[a.result]} 「${esc(a.title || '—')}」${a.artist ? `／${esc(a.artist)}` : ''}`).join('<br>')}</div>` : ''}
       <div class="grow"></div>
-      ${last ? '' : `<button class="small" data-act="banArtist">🚫 ${esc(s.artist)} を今後出さない</button>`}
       <button class="primary big" data-act="next">${last ? '結果発表 🏆' : '次の問題へ'}</button>
     </div>`;
   }
@@ -630,6 +630,7 @@ const act = {
   // 正解発表画面から: このアーティストを除外して、残りの問題を差し替え
   banArtist: () => {
     const name = curSong().artist;
+    if (!confirm(`${name} を今後出さないようにしますか？\n（残りの問題からも外して差し替えます。トップ画面の「アーティストの偏り対策」で戻せます）`)) return;
     banAndReplace(name, st.q + 1);
   },
   // メニューから（曲名は伏せたまま）: 除外して、この曲もスキップ
