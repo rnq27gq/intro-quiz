@@ -5,7 +5,7 @@
 //     tools/src-applemusic.tsv に 'nicoYYYY'（YYYY = ニコニコ動画の投稿年）として書く。元のボカロの行は入れ替える
 // 使い方: node tools/fetch-niconico-vocaloid.mjs   （プロキシ環境の Node は NODE_USE_ENV_PROXY=1 を付ける）
 // 結果の一覧（再生数・投稿年・見つかった曲）は tools/niconico-vocaloid.json
-// 入れる基準: ニコニコ動画 NICO_VIEWS 以上 または YouTube（tools/youtube-vocaloid.json があれば）YT_VIEWS 以上
+// 入れる基準: ニコニコ動画 NICO_VIEWS_BY_YEAR（投稿年ごと）以上 または YouTube（tools/youtube-vocaloid.json があれば）YT_VIEWS 以上
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -16,8 +16,14 @@ const TSV = join(ROOT, 'tools', 'src-applemusic.tsv');
 const CACHE = join(ROOT, 'tools', 'niconico-itunes-cache.json');
 const OUT = join(ROOT, 'tools', 'niconico-vocaloid.json');
 export const MIN_VIEWS = 1000000; // 候補として取る下限（YouTube で基準を満たせば入る曲もここから拾う）
-export const NICO_VIEWS = 3000000; // ニコニコ動画でこれ以上なら入れる
-export const RECENT_FROM = 2021, RECENT_VIEWS = 5000000; // 2021年以降の投稿は、特に有名な曲（500万回以上）だけ
+// ニコニコ動画の再生数の基準（投稿年ごと）。いま20代後半の人が中高生だった 2010〜2014年を手厚く
+export const NICO_VIEWS_BY_YEAR = [
+  [2007, 3000000], // 〜2009年: 300万回以上
+  [2010, 2000000], // 2010〜2014年: 200万回以上
+  [2015, 4000000], // 2015〜2020年: 400万回以上
+  [2021, 5000000], // 2021年〜: 500万回以上
+];
+export const nicoMin = (year) => NICO_VIEWS_BY_YEAR.filter(([y]) => year >= y).at(-1)?.[1] ?? NICO_VIEWS_BY_YEAR[0][1];
 export const USE_YOUTUBE = false; // YouTube の再生数は基準に使わない（2026-12 に外した。使うなら true）
 export const YT_VIEWS = 10000000; // USE_YOUTUBE のとき: または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる
 const YT = join(ROOT, 'tools', 'youtube-vocaloid.json'); // tools/fetch-youtube-vocaloid.mjs の結果
@@ -166,7 +172,7 @@ async function main() {
   else console.log('ニコニコ動画の再生数だけで選ぶ');
   const songs = extractSongs(videos)
     .map((s) => ({ ...s, yt: ytVideos.length ? youtubeViews(s, ytVideos) : 0 }))
-    .filter((s) => s.views >= (s.year >= RECENT_FROM ? RECENT_VIEWS : NICO_VIEWS) || s.yt >= YT_VIEWS);
+    .filter((s) => s.views >= nicoMin(s.year) || s.yt >= YT_VIEWS);
   let cache = {};
   try { cache = JSON.parse(await readFile(CACHE, 'utf8')); } catch {}
   const found = [], miss = [];
@@ -183,7 +189,7 @@ async function main() {
     found.push({ ...s, track: t });
   }
   await writeFile(CACHE, JSON.stringify(cache));
-  await writeFile(OUT, JSON.stringify({ nicoViews: NICO_VIEWS, ytViews: YT_VIEWS, found: found.map((f) => ({ song: f.track.name, artist: f.track.artist, views: f.views, yt: f.yt || undefined, year: f.year, video: f.video, trackId: f.track.id })), miss: miss.map((m) => ({ title: m.title, views: m.views, yt: m.yt || undefined, year: m.year, names: m.names })) }, null, 1));
+  await writeFile(OUT, JSON.stringify({ nicoViewsByYear: NICO_VIEWS_BY_YEAR, ytViews: YT_VIEWS, found: found.map((f) => ({ song: f.track.name, artist: f.track.artist, views: f.views, yt: f.yt || undefined, year: f.year, video: f.video, trackId: f.track.id })), miss: miss.map((m) => ({ title: m.title, views: m.views, yt: m.yt || undefined, year: m.year, names: m.names })) }, null, 1));
   // 取り込み用の行（元のボカロの行 voc*/nico* は入れ替える）
   const clean = (x) => String(x).replace(/[\t\r\n]+/g, ' ').trim();
   const rows = (await readFile(TSV, 'utf8')).trim().split(/\r?\n/).filter((l) => !/^(voc|nico)/.test(l));

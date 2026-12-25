@@ -1,5 +1,22 @@
 {
- "nicoViews": 3000000,
+ "nicoViewsByYear": [
+  [
+   2007,
+   3000000
+  ],
+  [
+   2010,
+   2000000
+  ],
+  [
+   2015,
+   4000000
+  ],
+  [
+   2021,
+   5000000
+  ]
+ ],
  "ytViews": 10000000,
  "found": [
   {
@@ -1275,14 +1292,6 @@
    "trackId": 1443124364
   },
   {
-   "song": "ルマ",
-   "artist": "かいりきベア",
-   "views": 3985734,
-   "year": 2019,
-   "video": "sm35992766",
-   "trackId": 1588038277
-  },
-  {
    "song": "from Y to Y",
    "artist": "ジミーサムP",
    "views": 3980208,
@@ -1355,14 +1364,6 @@
    "trackId": 859129766
   },
   {
-   "song": "すきなことだけでいいです",
-   "artist": "ピノキオピー",
-   "views": 3864949,
-   "year": 2016,
-   "video": "sm28749432",
-   "trackId": 1554002150
-  },
-  {
    "song": "おこちゃま戦争",
    "artist": "ギガP feat. 鏡音リン、鏡音レン",
    "views": 3862254,
@@ -1393,14 +1394,6 @@
    "year": 2010,
    "video": "sm9797269",
    "trackId": 1336798053
-  },
-  {
-   "song": "快晴",
-   "artist": "Orangestar",
-   "views": 3785261,
-   "year": 2017,
-   "video": "sm31840221",
-   "trackId": 1515510153
   },
   {
    "song": "おちゃめ機能",
@@ -1443,14 +1436,6 @@
    "trackId": 1633940134
   },
   {
-   "song": "乱躁滅裂ガール",
-   "artist": "乱躁滅裂ガールズ (天音みほ・安齋由香里・星咲花那・堀越せな・美波わかな)",
-   "views": 3680663,
-   "year": 2016,
-   "video": "sm29782999",
-   "trackId": 1526768513
-  },
-  {
    "song": "ハジメテノオト",
    "artist": "malo",
    "views": 3673999,
@@ -1467,14 +1452,6 @@
    "trackId": 744957760
   },
   {
-   "song": "IMAWANOKIWA",
-   "artist": "いよわ",
-   "views": 3641881,
-   "year": 2019,
-   "video": "sm35933131",
-   "trackId": 1494623237
-  },
-  {
    "song": "ネトゲ廃人シュプレヒコール",
    "artist": "さつき が てんこもり",
    "views": 3640528,
@@ -1483,36 +1460,12 @@
    "trackId": 1676393711
   },
   {
-   "song": "スーサイドパレヱド",
-   "artist": "ユリイ・カノン",
-   "views": 3633852,
-   "year": 2017,
-   "video": "sm31592413",
-   "trackId": 1648875765
-  },
-  {
-   "song": "失敗作少女",
-   "artist": "かいりきベア",
-   "views": 3633762,
-   "year": 2015,
-   "video": "sm26885931",
-   "trackId": 1587639914
-  },
-  {
    "song": "オツキミリサイタル",
    "artist": "じん feat. IA",
    "views": 3633607,
    "year": 2013,
    "video": "sm21259575",
    "trackId": 1148682019
-  },
-  {
-   "song": "アカリがやってきたぞっ",
-   "artist": "GYARI(ココアシガレットP)",
-   "views": 3601360,
-   "year": 2018,
-   "video": "sm33897535",
-   "trackId": 1674496381
   },
   {
    "song": "リンちゃんなう",
@@ -1531,22 +1484,6 @@
    "trackId": 1019179105
   },
   {
-   "song": "グラーヴェ",
-   "artist": "niki",
-   "views": 3578732,
-   "year": 2017,
-   "video": "sm30960061",
-   "trackId": 1670329007
-  },
-  {
-   "song": "キレキャリオン",
-   "artist": "ポリスピカデリー",
-   "views": 3565293,
-   "year": 2016,
-   "video": "sm30228596",
-   "trackId": 1670280347
-  },
-  {
    "song": "Fire◎Flower",
    "artist": "halyosy",
    "views": 3560949,
@@ -1561,14 +1498,6 @@
    "year": 2010,
    "video": "sm12154467",
    "trackId": 1469172966
-  },
-  {
-   "song": "ちがう!!!",
-   "artist": "カルロス袴田(サイゼP), 初音ミク & 音街ウナ",
-   "views": 3509838,
-   "year": 2016,
-   "video": "sm30057669",
-   "trackId": 1198936356
   },
   {
    "song": "ハロ／ハワユ",
@@ -1603,14 +1532,6 @@
    "trackId": 1801642326
   },
   {
-   "song": "ねぇ、どろどろさん",
-   "artist": "YASUHIRO(康寛)",
-   "views": 3468897,
-   "year": 2018,
-   "video": "sm34145146",
-   "trackId": 1674473218
-  },
-  {
    "song": "リモコン",
    "artist": "Wonderful★opportunity!",
    "views": 3466065,
@@ -1625,14 +1546,6 @@
    "year": 2009,
    "video": "sm8933166",
    "trackId": 726897294
-  },
-  {
-   "song": "キライ・キライ・ジガヒダイ!",
-   "artist": "和田たけあき(くらげP)",
-   "views": 3442668,
-   "year": 2016,
-   "video": "sm29315733",
-   "trackId": 1353763155
   },
   {
    "song": "Q",
@@ -1659,44 +1572,12 @@
    "trackId": 726897275
   },
   {
-   "song": "ポジティブ☆ダンスタイム",
-   "artist": "キノシタ",
-   "views": 3393604,
-   "year": 2017,
-   "video": "sm32087162",
-   "trackId": 1521582469
-  },
-  {
-   "song": "撥条少女時計",
-   "artist": "Drop & 葉月ゆら",
-   "views": 3390975,
-   "year": 2018,
-   "video": "sm34294264",
-   "trackId": 1670329018
-  },
-  {
    "song": "カミサマネジマキ",
    "artist": "kemu",
    "views": 3389490,
    "year": 2012,
    "video": "sm18511216",
    "trackId": 1018699821
-  },
-  {
-   "song": "ラストリゾート",
-   "artist": "Ayase",
-   "views": 3384145,
-   "year": 2019,
-   "video": "sm35051597",
-   "trackId": 1487353910
-  },
-  {
-   "song": "マインドブランド",
-   "artist": "MARETU",
-   "views": 3372700,
-   "year": 2015,
-   "video": "sm26364502",
-   "trackId": 1019132537
   },
   {
    "song": "glow",
@@ -1707,44 +1588,12 @@
    "trackId": 1171884281
   },
   {
-   "song": "うみたがり",
-   "artist": "MARETU",
-   "views": 3343706,
-   "year": 2015,
-   "video": "sm26161338",
-   "trackId": 1019132178
-  },
-  {
-   "song": "キミノヨゾラ哨戒班",
-   "artist": "Orangestar",
-   "views": 3336102,
-   "year": 2015,
-   "video": "sm26969103",
-   "trackId": 1516093917
-  },
-  {
    "song": "再教育",
    "artist": "Neru",
    "views": 3335719,
    "year": 2012,
    "video": "sm18783356",
    "trackId": 981021090
-  },
-  {
-   "song": "ジャンキーナイトタウンオーケストラ",
-   "artist": "すりぃ",
-   "views": 3323888,
-   "year": 2019,
-   "video": "sm36109943",
-   "trackId": 1508329133
-  },
-  {
-   "song": "回る空うさぎ",
-   "artist": "Orangestar",
-   "views": 3263061,
-   "year": 2016,
-   "video": "sm30038738",
-   "trackId": 1194947577
   },
   {
    "song": "骸骨楽団とリリア",
@@ -1771,14 +1620,6 @@
    "trackId": 505368186
   },
   {
-   "song": "アウトサイダー",
-   "artist": "Eve feat.初音ミク",
-   "views": 3244653,
-   "year": 2018,
-   "video": "sm33009959",
-   "trackId": 1605548728
-  },
-  {
    "song": "好き!雪!本気マジック",
    "artist": "Mitchie M",
    "views": 3227015,
@@ -1801,14 +1642,6 @@
    "year": 2013,
    "video": "sm19856000",
    "trackId": 1364944330
-  },
-  {
-   "song": "メルティランドナイトメア",
-   "artist": "はるまきごはん",
-   "views": 3135367,
-   "year": 2018,
-   "video": "sm32748202",
-   "trackId": 1446473687
   },
   {
    "song": "WAVE",
@@ -1843,14 +1676,6 @@
    "trackId": 952119469
   },
   {
-   "song": "Ready Steady",
-   "artist": "Giga",
-   "views": 3077491,
-   "year": 2020,
-   "video": "sm37601066",
-   "trackId": 1534179479
-  },
-  {
    "song": "初音ミクの激唱",
    "artist": "Storyteller(GAiA×cosMo@暴走P)",
    "views": 3044890,
@@ -1867,22 +1692,6 @@
    "trackId": 747234851
   },
   {
-   "song": "頓珍漢の宴",
-   "artist": "ピノキオピー",
-   "views": 3039302,
-   "year": 2015,
-   "video": "sm25698086",
-   "trackId": 1588872837
-  },
-  {
-   "song": "おどりゃんせ",
-   "artist": "ユリイ・カノン & 初音ミク",
-   "views": 3033896,
-   "year": 2016,
-   "video": "sm29911405",
-   "trackId": 1178952740
-  },
-  {
    "song": "ミラクルペイント",
    "artist": "OSTER project",
    "views": 3022411,
@@ -1891,12 +1700,484 @@
    "trackId": 662012451
   },
   {
-   "song": "ロケットサイダー",
-   "artist": "ナユタン星人",
-   "views": 3015690,
-   "year": 2015,
-   "video": "sm26848673",
-   "trackId": 1072272338
+   "song": "キリトリセン",
+   "artist": "40mP feat.GUMI",
+   "views": 2990030,
+   "year": 2011,
+   "video": "sm13715524",
+   "trackId": 1018760687
+  },
+  {
+   "song": "バレリーコ",
+   "artist": "みきとP",
+   "views": 2945033,
+   "year": 2014,
+   "video": "sm24108252",
+   "trackId": 1521399734
+  },
+  {
+   "song": "コインロッカーベイビー",
+   "artist": "MARETU",
+   "views": 2933000,
+   "year": 2013,
+   "video": "sm19980280",
+   "trackId": 1096588601
+  },
+  {
+   "song": "敗北の少年",
+   "artist": "kemu",
+   "views": 2932044,
+   "year": 2013,
+   "video": "sm20797677",
+   "trackId": 1704087304
+  },
+  {
+   "song": "メカクシコード",
+   "artist": "じん",
+   "views": 2926897,
+   "year": 2011,
+   "video": "sm14595248",
+   "trackId": 1592522579
+  },
+  {
+   "song": "+♂",
+   "artist": "Giga",
+   "views": 2925006,
+   "year": 2014,
+   "video": "sm23134050",
+   "trackId": 1761155945
+  },
+  {
+   "song": "いかないで",
+   "artist": "想太",
+   "views": 2923971,
+   "year": 2013,
+   "video": "sm22001720",
+   "trackId": 1356008214
+  },
+  {
+   "song": "吉原ラメント",
+   "artist": "亜沙",
+   "views": 2918497,
+   "year": 2012,
+   "video": "sm18395392",
+   "trackId": 570906515
+  },
+  {
+   "song": "タイムマシン",
+   "artist": "1640mP",
+   "views": 2916629,
+   "year": 2010,
+   "video": "sm12098837",
+   "trackId": 555001972
+  },
+  {
+   "song": "一触即発☆禅ガール",
+   "artist": "れるりり",
+   "views": 2912625,
+   "year": 2013,
+   "video": "sm21283394",
+   "trackId": 1443124237
+  },
+  {
+   "song": "きょうもハレバレ",
+   "artist": "ふわりP",
+   "views": 2897272,
+   "year": 2013,
+   "video": "sm21336351",
+   "trackId": 981023610
+  },
+  {
+   "song": "EveR ∞ LastinG ∞ NighT",
+   "artist": "ひとしずく×やま△ feat.鏡音リン、鏡音レン",
+   "views": 2892000,
+   "year": 2014,
+   "video": "sm24438970",
+   "trackId": 1039225235
+  },
+  {
+   "song": "バビロン",
+   "artist": "トーマ",
+   "views": 2891907,
+   "year": 2011,
+   "video": "sm14332782",
+   "trackId": 1011651899
+  },
+  {
+   "song": "Happy Halloween",
+   "artist": "Junky",
+   "views": 2887068,
+   "year": 2014,
+   "video": "sm24657407",
+   "trackId": 1438493118
+  },
+  {
+   "song": "ポーカーフェイス",
+   "artist": "ゆちゃP",
+   "views": 2881172,
+   "year": 2010,
+   "video": "sm12894209",
+   "trackId": 539904141
+  },
+  {
+   "song": "Twilight ∞ nighT",
+   "artist": "ひとしずく×やま△ feat.鏡音リン、鏡音レン",
+   "views": 2831575,
+   "year": 2013,
+   "video": "sm20081073",
+   "trackId": 1039225082
+  },
+  {
+   "song": "幸せになれる隠しコマンドがあるらしい",
+   "artist": "うたたP",
+   "views": 2811270,
+   "year": 2013,
+   "video": "sm21249768",
+   "trackId": 980936420
+  },
+  {
+   "song": "指切り",
+   "artist": "すこっぷ",
+   "views": 2779722,
+   "year": 2010,
+   "video": "sm10533832",
+   "trackId": 1753841295
+  },
+  {
+   "song": "毒占欲",
+   "artist": "DECO*27",
+   "views": 2734019,
+   "year": 2014,
+   "video": "sm22783517",
+   "trackId": 1566319545
+  },
+  {
+   "song": "ジャバヲッキー・ジャバヲッカ",
+   "artist": "烏屋茶房",
+   "views": 2723299,
+   "year": 2011,
+   "video": "sm15155336",
+   "trackId": 489467974
+  },
+  {
+   "song": "心拍数♯0822",
+   "artist": "ジミーサムP × 蝶々P",
+   "views": 2693912,
+   "year": 2010,
+   "video": "sm11834233",
+   "trackId": 980968222
+  },
+  {
+   "song": "家に帰ると妻が必ず死んだふりをしています",
+   "artist": "ほぼ日P",
+   "views": 2651433,
+   "year": 2010,
+   "video": "sm11480547",
+   "trackId": 980624421
+  },
+  {
+   "song": "モノクロ∞ブルースカイ",
+   "artist": "のぼる↑",
+   "views": 2599204,
+   "year": 2010,
+   "video": "sm10150980",
+   "trackId": 1610956593
+  },
+  {
+   "song": "イドラのサーカス",
+   "artist": "Neru",
+   "views": 2594411,
+   "year": 2013,
+   "video": "sm20765934",
+   "trackId": 1801639563
+  },
+  {
+   "song": "過食性:アイドル症候群",
+   "artist": "スズム",
+   "views": 2580233,
+   "year": 2013,
+   "video": "sm19905283",
+   "trackId": 980973733
+  },
+  {
+   "song": "スキスキ絶頂症",
+   "artist": "koyori",
+   "views": 2563432,
+   "year": 2014,
+   "video": "sm22879165",
+   "trackId": 885684511
+  },
+  {
+   "song": "Nostalogic",
+   "artist": "yuukiss",
+   "views": 2559411,
+   "year": 2014,
+   "video": "sm24848610",
+   "trackId": 980656516
+  },
+  {
+   "song": "ドレミファロンド",
+   "artist": "40mP",
+   "views": 2536189,
+   "year": 2012,
+   "video": "sm16719809",
+   "trackId": 980990800
+  },
+  {
+   "song": "ヴェノマニア公の狂気",
+   "artist": "mothy_悪ノP feat.鏡音リン、鏡音レン",
+   "views": 2530600,
+   "year": 2010,
+   "video": "sm11519178",
+   "trackId": 1019179102
+  },
+  {
+   "song": "LUVORATORRRRRY!",
+   "artist": "REOL",
+   "views": 2511383,
+   "year": 2014,
+   "video": "sm22942867",
+   "trackId": 1290128847
+  },
+  {
+   "song": "恋愛勇者",
+   "artist": "Last Note.",
+   "views": 2503604,
+   "year": 2012,
+   "video": "sm16742993",
+   "trackId": 501617205
+  },
+  {
+   "song": "九龍レトロ",
+   "artist": "トーマ feat.GUMI",
+   "views": 2465569,
+   "year": 2012,
+   "video": "sm18821036",
+   "trackId": 602634163
+  },
+  {
+   "song": "放課後ストライド",
+   "artist": "Last Note.",
+   "views": 2461264,
+   "year": 2012,
+   "video": "sm19480453",
+   "trackId": 1062264963
+  },
+  {
+   "song": "ミルククラウン・オン・ソーネチカ",
+   "artist": "ユジー",
+   "views": 2432101,
+   "year": 2014,
+   "video": "sm23404002",
+   "trackId": 892267454
+  },
+  {
+   "song": "嗚呼、素晴らしきニャン生",
+   "artist": "Nem",
+   "views": 2396088,
+   "year": 2011,
+   "video": "sm14990051",
+   "trackId": 1027763994
+  },
+  {
+   "song": "人造エネミー",
+   "artist": "じん",
+   "views": 2378692,
+   "year": 2011,
+   "video": "sm13628080",
+   "trackId": 1592522566
+  },
+  {
+   "song": "雨き声残響",
+   "artist": "Orangestar",
+   "views": 2351690,
+   "year": 2014,
+   "video": "sm24626484",
+   "trackId": 972567891
+  },
+  {
+   "song": "テロル",
+   "artist": "Neru",
+   "views": 2321825,
+   "year": 2014,
+   "video": "sm23699554",
+   "trackId": 1801639574
+  },
+  {
+   "song": "とても痛い痛がりたい",
+   "artist": "EZFG",
+   "views": 2301975,
+   "year": 2012,
+   "video": "sm16658127",
+   "trackId": 859129767
+  },
+  {
+   "song": "告白予行練習",
+   "artist": "HoneyWorks",
+   "views": 2270049,
+   "year": 2012,
+   "video": "sm19218102",
+   "trackId": 1716468004
+  },
+  {
+   "song": "妄想スケッチ",
+   "artist": "40mP",
+   "views": 2264898,
+   "year": 2011,
+   "video": "sm13252011",
+   "trackId": 555001986
+  },
+  {
+   "song": "虎視眈々",
+   "artist": "梅とら",
+   "views": 2257960,
+   "year": 2013,
+   "video": "sm22110492",
+   "trackId": 1009280068
+  },
+  {
+   "song": "shake it!",
+   "artist": "emon(Tes.)",
+   "views": 2237526,
+   "year": 2012,
+   "video": "sm17608134",
+   "trackId": 1640643805
+  },
+  {
+   "song": "ケッペキショウ",
+   "artist": "すこっぷ",
+   "views": 2222896,
+   "year": 2012,
+   "video": "sm19595505",
+   "trackId": 1018699815
+  },
+  {
+   "song": "林檎売りの泡沫少女",
+   "artist": "yukkedoluce",
+   "views": 2203313,
+   "year": 2012,
+   "video": "sm19361252",
+   "trackId": 1806562213
+  },
+  {
+   "song": "キャットフード",
+   "artist": "doriko feat.初音ミク",
+   "views": 2169761,
+   "year": 2010,
+   "video": "sm12774972",
+   "trackId": 1148047015
+  },
+  {
+   "song": "命のユースティティア",
+   "artist": "Neru",
+   "views": 2151854,
+   "year": 2013,
+   "video": "sm21986604",
+   "trackId": 980269571
+  },
+  {
+   "song": "Black Board",
+   "artist": "すこっぷ × 蝶々P",
+   "views": 2150505,
+   "year": 2012,
+   "video": "sm17367688",
+   "trackId": 980968221
+  },
+  {
+   "song": "永遠に幸せになる方法、見つけました。",
+   "artist": "t.Komine (うたたP)",
+   "views": 2143860,
+   "year": 2012,
+   "video": "sm18726752",
+   "trackId": 567682253
+  },
+  {
+   "song": "マダラカルト",
+   "artist": "トーマ feat.GUMI",
+   "views": 2130650,
+   "year": 2012,
+   "video": "sm17754841",
+   "trackId": 580483343
+  },
+  {
+   "song": "ワンダーランドと羊の歌",
+   "artist": "ハチ",
+   "views": 2122314,
+   "year": 2010,
+   "video": "sm11264170",
+   "trackId": 1020098177
+  },
+  {
+   "song": "告白ライバル宣言",
+   "artist": "HoneyWorks",
+   "views": 2118382,
+   "year": 2014,
+   "video": "sm22885875",
+   "trackId": 1537332075
+  },
+  {
+   "song": "曖昧劣情Lover",
+   "artist": "koyori feat.flower",
+   "views": 2112635,
+   "year": 2014,
+   "video": "sm24237168",
+   "trackId": 919825874
+  },
+  {
+   "song": "drop pop candy",
+   "artist": "Giga/Reol, 鏡音リン & 巡音ルカ",
+   "views": 2101121,
+   "year": 2014,
+   "video": "sm24029703",
+   "trackId": 1694678765
+  },
+  {
+   "song": "Blackjack",
+   "artist": "ゆちゃP",
+   "views": 2092129,
+   "year": 2010,
+   "video": "sm12640192",
+   "trackId": 539904138
+  },
+  {
+   "song": "サリシノハラ",
+   "artist": "みきとP",
+   "views": 2054695,
+   "year": 2012,
+   "video": "sm19042393",
+   "trackId": 980989348
+  },
+  {
+   "song": "しかばねの踊り",
+   "artist": "きくお",
+   "views": 2044970,
+   "year": 2013,
+   "video": "sm21720548",
+   "trackId": 702825231
+  },
+  {
+   "song": "少女A",
+   "artist": "椎名もた & 鏡音リン",
+   "views": 2042608,
+   "year": 2013,
+   "video": "sm22061366",
+   "trackId": 1824636543
+  },
+  {
+   "song": "深海シティアンダーグラウンド",
+   "artist": "田中B",
+   "views": 2030108,
+   "year": 2011,
+   "video": "sm16238717",
+   "trackId": 842432592
+  },
+  {
+   "song": "しんでしまうとはなさけない！",
+   "artist": "Wonderful★opportunity!",
+   "views": 2004522,
+   "year": 2013,
+   "video": "sm20331479",
+   "trackId": 588633226
   }
  ],
  "miss": [
@@ -1984,15 +2265,6 @@
    ]
   },
   {
-   "title": "DECO*27 - チャンバラジョニー feat. 初音ミク",
-   "views": 3628416,
-   "year": 2015,
-   "names": [
-    "チャンバラジョニー",
-    "DECO*27"
-   ]
-  },
-  {
    "title": "【ボカロ8人】Crazy ∞ nighT【オリジナル】",
    "views": 3543732,
    "year": 2012,
@@ -2019,14 +2291,6 @@
    ]
   },
   {
-   "title": "スロウダウナー／初音ミク・GUMI",
-   "views": 3093400,
-   "year": 2018,
-   "names": [
-    "スロウダウナー"
-   ]
-  },
-  {
    "title": "【初音ミク】くるみ☆ぽんちお【オリジナル】",
    "views": 3079959,
    "year": 2009,
@@ -2040,6 +2304,55 @@
    "year": 2014,
    "names": [
     "神のまにまに"
+   ]
+  },
+  {
+   "title": "[初音ミク]　うそつき　[オリジナル]",
+   "views": 2955922,
+   "year": 2011,
+   "names": [
+    "うそつき"
+   ]
+  },
+  {
+   "title": "【鏡音レン】　愛惜ヒエラルキ　【オリジナル曲】",
+   "views": 2522273,
+   "year": 2012,
+   "names": [
+    "愛惜ヒエラルキ"
+   ]
+  },
+  {
+   "title": "【GUMI】被害妄想携帯女子（笑）【オリジナル】",
+   "views": 2232125,
+   "year": 2014,
+   "names": [
+    "被害妄想携帯女子"
+   ]
+  },
+  {
+   "title": "【VOCALOIDミュージカル】Alice in Musicland【オリジナル曲】 ",
+   "views": 2139652,
+   "year": 2011,
+   "names": [
+    "Alice in Musicland"
+   ]
+  },
+  {
+   "title": "【鏡音リン・レン】秘蜜〜黒の誓い〜【オリジナル】",
+   "views": 2099335,
+   "year": 2010,
+   "names": [
+    "秘蜜〜黒の誓い〜"
+   ]
+  },
+  {
+   "title": "【 鏡音リン 】　sister's noise　(FULL) 【とある科学の超電磁砲S】",
+   "views": 2018429,
+   "year": 2013,
+   "names": [
+    "sister's noise",
+    "とある科学の超電磁砲S"
    ]
   }
  ]

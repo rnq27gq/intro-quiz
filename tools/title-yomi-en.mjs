@@ -103,4 +103,5 @@ export const EN_TITLE_YOMI = {
   'glow': 'グロウ', 'BLUE BACK': 'ブルーバック', 'THE WORLDS': 'ザワールズ', 'WAVE': 'ウェーブ', 'RIP=RELEASE': 'リップリリース', 'Ready Steady': 'レディステディ', 'M.S.S.Planet': 'エムエスエスプラネット',
   'Ever ∞ Lasting ∞ Night': 'エバーラスティングナイト', 'Happy Halloween': 'ハッピーハロウィン', 'Twilight ∞ nighT': 'トワイライトナイト', 'KILLER B': 'キラービー', 'SPiCa': 'スピカ', 'CH4NGE': 'チェンジ',
   'No Logic': 'ノーロジック', 'Nostalogic': 'ノスタロジック', 'Surges': 'サージズ', 'Henceforth': 'ヘンスフォース', 'flos': 'フロス', 'EYE': 'アイ', 'p.h.': 'ピーエイチ', 'GETCHA!': 'ゲッチャ',
+  'LUVORATORRRRRY!': 'ラボラトリー', 'shake it!': 'シェイクイット', 'Black Board (Scop Arrange)': 'ブラックボード', 'drop pop candy': 'ドロップポップキャンディ', 'Blackjack': 'ブラックジャック',
 };

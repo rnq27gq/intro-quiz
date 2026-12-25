@@ -54,4 +54,5 @@ export const EN_ARTIST_YOMI = {
   'M & R': 'エムアンドアール', 'halyosy': 'ハルヨシ', 'daniwellP': 'ダニエルピー', 'YM': 'ワイエム', 'EZFG': 'イージーエフジー', 'GYARI': 'ギャリ', 'MIMI': 'ミミ', 'niki': 'ニキ', 'YASUHIRO': 'ヤスヒロ', 'keeno': 'キーノ',
   'M.S.S Project': 'エムエスエスプロジェクト', 'mathru': 'マスル', 'minato': 'ミナト', 'Storyteller': 'ストーリーテラー', 'r-906': 'アールキューマルロク', 'yukkedoluce': 'ユッケドルーチェ', 'Misumi': 'ミスミ',
   'SEVENTHLINKS': 'セブンスリンクス', 'LonePi': 'ロンピ', 'Guiano': 'ギアノ', 'Kai': 'カイ', 'Giga & KIRA': 'ギガアンドキラ', 'SLAVE.V-V-R': 'スレイブブイブイアール',
+  '765PRO ALLSTARS': 'ナムコプロオールスターズ', "μ's": 'ミューズ', '1640mP': 'イチロクヨンマルメートルピー', 'yuukiss': 'ユウキス', 'REOL': 'レオル', 'emon': 'エモン', 'Giga/Reol': 'ギガレオル', 'ゆちゃP': 'ユチャピー',
 };
