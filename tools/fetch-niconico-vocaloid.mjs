@@ -84,6 +84,8 @@ import { readFileSync } from 'node:fs';
 const YOMI = (() => { try { const db = JSON.parse(readFileSync(join(ROOT, 'data', 'songs.json'), 'utf8')); return new Map(db.songs.map((s) => [normalize(s.artist), normalize(s.artistYomi || '')])); } catch { return new Map(); } })();
 const stripP = (p) => p.replace(/(p|ｐ|ピー)$/i, '');
 // 歌っている人の欄にボカロの名前（feat. 初音ミク 等）があれば元の曲とみなす（歌ってみた等の人間のカバーには付かない）
+// プロセカのユニット等、ボカロPの曲を人間が歌い直した版の名義（元の曲ではないので選ばない）
+const COVER_ARTIST = /(25時、ナイトコードで。|Leo\/need|MORE MORE JUMP！|Vivid BAD SQUAD|ワンダーランズ×ショウタイム)/;
 const VOICE_IN_ARTIST = /(初音ミク|hatsune miku|鏡音|巡音|gumi|megpoid|\bia\b|重音テト|kaito|meiko|flower|結月ゆかり|神威がくぽ|可不|音街ウナ)/i;
 
 /** iTunes で同じ曲名・ボカロPの曲を探す */
@@ -100,7 +102,11 @@ async function search(term, cache) {
   return cache[term] || [];
 }
 
+// ボカロが歌った歌ってみた等でも、元が人間の歌手の曲（ボカロの元曲ではない）
+const NOT_VOCALOID = new Set(['粉雪', '名前のない怪物']);
+
 async function findTrack(song, cache) {
+  if (song.names.some((n) => NOT_VOCALOID.has(n))) return null;
   const people = song.people.map((p) => normalize(p)).filter((p) => p.length >= 2);
   const fixed = song.names.map((n) => SONG_ARTIST[n]).filter(Boolean).map(normalize);
   const names = [...new Set([...fixed, ...people.flatMap((p) => [p, stripP(p), ALIAS[p] && normalize(ALIAS[p]), ALIAS[stripP(p)] && normalize(ALIAS[stripP(p)])])].filter((x) => x && x.length >= 2))];
@@ -110,9 +116,8 @@ async function findTrack(song, cache) {
     return parts.some((na) => { const y = YOMI.get(na); return names.some((p) => na === p || na.includes(p) || (p.length >= 3 && p.includes(na)) || (y && (y === p || y === stripP(p)))); });
   };
   // 同じ曲が複数あれば、歌唱欄にボカロの名前がある方（元のボカロ版）を優先
-  const pick = (list, name) => list.filter((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist))
+  const pick = (list, name) => list.filter((r) => r.preview && !BAD.test(r.title) && normalize(cleanTrack(r.title)) === normalize(name) && okArtist(r.artist) && !COVER_ARTIST.test(r.artist))
     .sort((x, y) => (VOICE_IN_ARTIST.test(y.artist + y.title) ? 1 : 0) - (VOICE_IN_ARTIST.test(x.artist + x.title) ? 1 : 0))[0];
-  // 1. 曲名だけで  2. 見つからなければ「曲名＋ボカロP（タグの上位3つ）」で探し直す
   // 1. 曲名だけで（見つかってもボカロ版でなければ、2. でボカロ版を探して替える）
   let first = null;
   for (const name of song.names) {

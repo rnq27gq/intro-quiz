@@ -37,10 +37,18 @@ export function cleanTitle(t) {
     .replace(/\s+-\s*(original version|[A-Za-z][A-Za-z0-9 '’.,!?&-]*)\s*-?$/i, '')
     .replace(/\s+\d{2}ver\.$/i, '')
     .replace(/\s+feat\..*$/i, '')
-    .trim();
+    .trim()
+    // 「(feat. 初音ミク(CV:…))」のような二重かっこで閉じかっこだけ残ったものを消す
+    .replace(/\s*[\)）]+$/, (m, i, all) => ((all.match(/[\(（]/g) || []).length < (all.match(/[\)）]/g) || []).length ? '' : m));
   return TITLE_FIX[c] ?? c;
 }
 const cleanArtist = (a) => a.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+// ボカロ曲の名義から歌声（初音ミク等）と feat. 以降を外し、ボカロPの名前にそろえる（「DECO*27 & 初音ミク」→「DECO*27」）
+const VOICE = /^(初音ミク|鏡音リン|鏡音レン|巡音ルカ|重音テト|GUMI|IA|可不|音街ウナ|猫村いろは|雨衣|結月ゆかり|v flower|flower|KAITO|MEIKO|神威がくぽ|星界|裏命|知声|ずんだもん|足立レイ|歌愛ユキ)$/i;
+export function vocaArtist(a) {
+  const parts = a.replace(/\s+(feat|ft)\.?\s*.*$/i, '').split(/\s*(?:,|&|、)\s*/).map((x) => x.trim()).filter((x) => x && !VOICE.test(x));
+  return parts.join(' & ') || a;
+}
 
 const tokenizer = await new Promise((res, rej) =>
   kuromoji.builder({ dicPath: join(ROOT, 'node_modules', 'kuromoji', 'dict') }).build((e, t) => (e ? rej(e) : res(t))));
@@ -102,7 +110,7 @@ for (const s of byId.values()) {
   const c = cache[s.id];
   if (!c?.preview) { miss.push(`${s.rawTitle} / ${s.rawArtist}`); continue; }
   const title = cleanTitle(s.rawTitle);
-  const artist = cleanArtist(s.rawArtist);
+  const artist = s.src.every(isVoc) ? vocaArtist(cleanArtist(s.rawArtist)) : cleanArtist(s.rawArtist);
   let year = c.releaseDate ? +c.releaseDate.slice(0, 4) : 0;
   const dec = s.src.map((x) => DECADE[x]).find(Boolean);
   let yearApprox = false;
