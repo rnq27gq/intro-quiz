@@ -328,3 +328,12 @@ test('知名度の精査: 曲名の比較と、根拠が強い元', async () => 
   for (const x of ['top2024', 'k77', 'y2005', 'heisei', 'karaoke', '90s']) assert.ok(strongSrc(x), x);
   for (const x of ['y2019', 'rock2023', 'anime2022', 'idol10s', 'vocbest']) assert.ok(!strongSrc(x), x);
 });
+
+test('英字の曲名はカナ読みでも正解（SPiCa ← スピカ）、読みの無い英字の曲は出題対象に無い', () => {
+  const db = JSON.parse(readFileSync(new URL('../data/songs.json', import.meta.url)));
+  const spica = db.songs.find((s) => s.title === 'SPiCa');
+  assert.equal(judge(spica, { title: 'すぴか' }).result, 'correct');
+  assert.equal(judgeSpoken(spica, ['スピカ']).result, 'correct');
+  const noYomi = db.songs.filter((s) => (s.pool || s.vocaloid) && /[A-Za-z]/.test(s.title) && !s.titleYomi && !(s.titleAliases || []).some((a) => /^[ァ-ヿぁ-ゖー・\s]+$/.test(a)));
+  assert.deepEqual(noYomi.map((s) => s.title), []);
+});

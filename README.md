@@ -80,6 +80,7 @@
   - Apple Music のプレイリストから曲を足す: `tools/applemusic-playlists.mjs` に [区分, 名前, プレイリストID] を書き、`node tools/fetch-applemusic-playlists.mjs` で `tools/src-applemusic.tsv` に追記（「邦楽 ヒッツ：1970〜2025年」＝ yYYYY、「YYYY年トップソング100：日本」＝ topYYYY を取り込み済み）。プロキシ環境の Node は `NODE_USE_ENV_PROXY=1` を付ける
   - Apple Music: `tools/src-applemusic.tsv`（プレイリスト「1990/2000/2010年代 邦楽ベスト」「平成ヒッツ」「カラオケヒッツ」「2000/2010/2020年代 ベストヒットソング（Nipponophone）」＝定番、「2026年トップソング100：日本」＝「2026年間トップ100」モード）を `node tools/import-applemusic.mjs --review` で取り込む。試聴URLはIDで一括取得、読みは kuromoji で自動生成し、誤読は `tools/yomi-overrides.mjs` で手直し
 - 曲を手書きで追加するときは読み（カタカナ）を必ず付ける（ひらがな入力の判定に使う）
+- 英字の曲名のカナ読みは `tools/title-yomi-en.mjs`（読みの無い曲にだけ付く。英字の曲を足したら読みも足す。足りないとテストが落ちる）
 - JS/CSS を変更したら `index.html` と `js/app.js` の `?v=` の値を揃えて更新する（スマホに古いファイルが残らないように）
 - 依存: `npm install`（kuromoji。データ生成時のみ使用、アプリ本体はビルド不要）
 - テスト: `node --test test/game.test.mjs`

@@ -3,6 +3,7 @@
 //  2. Apple Music プレイリスト由来（tools/applemusic.json。先に import-applemusic.mjs を実行）を統合
 // 使い方: node tools/build-songs.mjs        （キャッシュ済みはスキップ）
 //         node tools/build-songs.mjs --retry （失敗分だけ再検索）
+import { EN_TITLE_YOMI } from './title-yomi-en.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -203,10 +204,12 @@ let n = 0;
 for (const [key, s] of list2) {
   const c = cache[key];
   if (!c?.preview) { fail.push(`${s.artist} / ${s.title}`); continue; }
+  const enYomi = !s.titleYomi && EN_TITLE_YOMI[s.title];
+  if (enYomi) s.titleYomi = enYomi; // 英字の曲名のカナ読み（「スピカ」で SPiCa を正解に）
   if (!s.titleYomi && !/^[぀-ヿー\s]+$/.test(s.title)) console.warn('読みなし(カナ以外):', s.title);
   s.id = stableId(key); // データを作り直しても変わらないID（「知らない曲」記録用）
   n++;
-  const ka = kanjiAliases(s);
+  const ka = enYomi ? [] : kanjiAliases(s); // 英語のカナ読みからは漢字の別名を作らない（EYE→アイ→愛 にしない）
   if (ka.length) { s.titleAliases = [...(s.titleAliases || []), ...ka]; kanjiAdded++; }
   out.push({ ...s, preview: c.preview, artwork: c.artwork, key });
 }
