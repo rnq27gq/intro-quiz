@@ -17,7 +17,7 @@ const CACHE = join(ROOT, 'tools', 'niconico-itunes-cache.json');
 const OUT = join(ROOT, 'tools', 'niconico-vocaloid.json');
 export const MIN_VIEWS = 1000000; // 候補として取る下限（YouTube で基準を満たせば入る曲もここから拾う）
 export const NICO_VIEWS = 2500000; // ニコニコ動画でこれ以上なら入れる
-export const YT_VIEWS = 10000000; // または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる（仮）
+export const YT_VIEWS = 10000000; // または YouTube（ボカロP本人のチャンネル）でこれ以上なら入れる
 const YT = join(ROOT, 'tools', 'youtube-vocaloid.json'); // tools/fetch-youtube-vocaloid.mjs の結果
 const FROM = '2007-08-31T00:00:00+09:00'; // 初音ミク発売日
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -110,7 +110,7 @@ async function search(term, cache) {
 const NOT_VOCALOID = new Set(['粉雪', '名前のない怪物']);
 
 async function findTrack(song, cache) {
-  if (song.names.some((n) => NOT_VOCALOID.has(n))) return null;
+  if (song.names.some((n) => NOT_VOCALOID.has(n) || /another story/i.test(n))) return null; // 別バージョン（金曜日のおはよう -another story- 等）
   const people = song.people.map((p) => normalize(p)).filter((p) => p.length >= 2);
   const fixed = song.names.map((n) => SONG_ARTIST[n]).filter(Boolean).map(normalize);
   const names = [...new Set([...fixed, ...people.flatMap((p) => [p, stripP(p), ALIAS[p] && normalize(ALIAS[p]), ALIAS[stripP(p)] && normalize(ALIAS[stripP(p)])])].filter((x) => x && x.length >= 2))];
