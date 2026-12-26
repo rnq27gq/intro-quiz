@@ -45,6 +45,7 @@ export function candidates(db, { mode, yearMin = 0, yearMax = 0, kohakuMin = 0, 
   const exA = excludeArtists || new Set();
   const base = mode === 'hits' ? db.songs.filter((s) => s.hit2026)
     : mode === 'kohaku' ? db.songs.filter((s) => kohakuOk(s, kohakuMin, kohakuMax))
+    : mode === 'anime' ? db.songs.filter((s) => s.anime && yearOk(s, yearMin, yearMax)) // アニソン: アニメの曲（年代の範囲で）
     // 得意アーティスト・ミックス: 普段の曲（pool）。追加オプション「ボカロ曲を出題候補に入れる」でボカロ曲も
     : db.songs.filter((s) => (s.pool || (includeVoca && s.vocaloid)) && yearOk(s, yearMin, yearMax));
   return base.filter((s) => !exA.has(s.artist));
@@ -118,7 +119,7 @@ export function buildQuestions(db, opt, rng) {
     return pk.take(pool, count).map((s) => ({ songId: s.id, owner: null }));
   }
 
-  if (mode === 'mix') {
+  if (mode === 'mix' || mode === 'anime') {
     // 年代ごとに順番に1曲ずつ（上限・出題済みは take 側で考慮）
     const byDecade = {};
     for (const s of pool) (byDecade[Math.floor(s.year / 10) * 10] ||= []).push(s);
@@ -213,10 +214,10 @@ export function spreadOwners(items, rng) {
 export function makeChoices(db, song, rng, n = 4) {
   const seen = new Set([norm(song.title)]);
   const score = (s) => (s.genre === song.genre ? 0 : 10) + Math.min(Math.abs(s.year - song.year), 30) / 3 + rng() * 6;
-  // はずれの選択肢は同じ種類の曲から（普段の曲にボカロだけの曲を混ぜない・ボカロの問題はボカロ曲から）
-  const secret = song.vocaloid && !song.pool;
+  // はずれの選択肢は同じ種類の曲から（普段の曲にボカロ・アニソンだけの曲を混ぜない・ボカロの問題はボカロ曲から・アニソンの問題はアニソンから）
+  const group = song.vocaloid && !song.pool ? (s) => s.vocaloid : song.anime && !song.pool ? (s) => s.anime : (s) => s.pool || s.hit2026;
   const cands = db.songs
-    .filter((s) => s.id !== song.id && s.artist !== song.artist && (secret ? s.vocaloid : s.pool || s.hit2026))
+    .filter((s) => s.id !== song.id && s.artist !== song.artist && group(s))
     .map((s) => [score(s), s])
     .sort((a, b) => a[0] - b[0]);
   const out = [song.title];

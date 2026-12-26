@@ -16,18 +16,23 @@ const REVIEW = process.argv.includes('--review');
 // 知名度の精査結果（tools/check-popularity.mjs が作る）。keep: false の曲は普段の出題に入れない
 let POPULARITY = {};
 try { POPULARITY = JSON.parse(await readFile(join(ROOT, 'tools', 'popularity.json'), 'utf8')); } catch {}
+// アニソンモードに入れるか（tools/check-popularity.mjs が書く）
+let ANIME_POP = {};
+try { ANIME_POP = JSON.parse(await readFile(join(ROOT, 'tools', 'anime-popularity.json'), 'utf8')); } catch {}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 定番（年代不問）と最新（Apple Music「2026年トップソング100：日本」）の区分
 export const CLASSIC_SRC = ['90s', '00s', '10s', 'heisei', 'karaoke', 'pl2000', 'pl2010', 'pl2020'];
 export const LATEST_SRC = ['top2026'];
-const DECADE = { '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020, drama10s: 2010, idol10s: 2010, love10s: 2010, movie10s: 2010 };
+const DECADE = { ani80s: 1980, ani90s: 1990, ani00s: 2000, ani10s: 2010, '90s': 1990, '00s': 2000, '10s': 2010, pl2000: 2000, pl2010: 2010, pl2020: 2020, drama10s: 2010, idol10s: 2010, love10s: 2010, movie10s: 2010 };
 // 年別プレイリスト（tools/applemusic-playlists.mjs）: yYYYY =「邦楽 ヒッツ：YYYY年」、topYYYY =「YYYY年トップソング100：日本」
 // ジャンル別の年別ヒッツ: rockYYYY / animeYYYY / hiphopYYYY。紅白: kNN（第NN回 = 1949+NN 年）
 const hitYearOf = (src) => { const m = src.match(/^(?:y|rock|anime|hiphop|nico)(\d{4})$/); return m ? +m[1] : 0; };
 const isVoc = (src) => /^(voc|nico)/.test(src); // ボカロ（追加オプションで入れた時だけ出題。定番・最新には入れない）。nicoYYYY = ニコニコ動画で100万再生以上・YYYY年投稿
 const kohakuYearOf = (src) => (/^k\d+$/.test(src) ? 1949 + +src.slice(1) : 0);
-const isClassic = (src) => !isVoc(src) && (CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src)));
+export const isAnime = (src) => /^ani/.test(src); // アニソン（animeYYYY = アニメ ヒッツ年別、aniXXX = アニソンのベスト・プレイリスト）
+const isAniOnly = (src) => /^ani(?!me\d)/.test(src); // アニソンモード用だけのプレイリスト（普段の出題には入れない）
+const isClassic = (src) => !isVoc(src) && !isAniOnly(src) && (CLASSIC_SRC.includes(src) || src in DECADE || !!hitYearOf(src) || !!kohakuYearOf(src) || (/^top\d{4}$/.test(src) && !LATEST_SRC.includes(src)));
 
 /** 表示用に曲名を整える（feat・リマスター・英訳サフィックス等を除去） */
 export function cleanTitle(t) {
@@ -125,6 +130,7 @@ for (const s of byId.values()) {
     artist: ARTIST_FIX[artist] ?? artist, artistYomi: ARTIST_YOMI[artist] ?? yomi(artist), artistAliases: ARTIST_ALIASES[artist] || [],
     genre: s.src.every(isVoc) ? 'ボカロ' : mapGenre(c.genre, s.src), year, yearApprox, classic, latest: s.src.some((x) => LATEST_SRC.includes(x)), src: s.src,
     vocaloid: s.src.some(isVoc),
+    anime: (s.src.some(isAnime) && ANIME_POP[s.id]?.keep) || undefined,
     niche: niche || undefined,
     kohaku: [...new Set(s.src.map(kohakuYearOf).filter(Boolean))].sort(),
     preview: c.preview, artwork: c.artwork,

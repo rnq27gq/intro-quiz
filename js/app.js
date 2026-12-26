@@ -28,7 +28,7 @@ const HINT_RATE = 1.45; // ヒントの読み上げは速め（曲を止めて�
 // 読み上げ用: 読み（カタカナ）があればそちらを使う（漢字や英字の誤読を避ける）
 const sayTitle = (s) => s.titleYomi || s.title;
 const sayArtist = (s) => s.artistYomi || s.artist;
-const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス', kohaku: '紅白歌合戦' };
+const MODES = { artist: '得意アーティスト', hits: '2026年間トップ100', mix: 'ミックス', kohaku: '紅白歌合戦', anime: 'アニソン' };
 
 function toast(msg) {
   document.querySelector('.toast')?.remove();
@@ -108,14 +108,14 @@ function vSetup() {
   const nHit = db.songs.filter((s) => s.hit2026).length;
   return `<div class="screen">
     <div class="top"><h1>🎵 ドライブ曲当てクイズ</h1></div>
-    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.filter((s) => s.pool || s.hit2026 || s.kohaku).length}</b> 曲（アーティスト ${db.artists.length} 組・2026年間トップ ${nHit} 曲${c.includeVoca ? `＋ボカロ ${db.songs.filter((s) => s.vocaloid && !s.pool).length} 曲` : ''}）</div>
+    <div class="sub">収録 <b style="color:var(--text);font-size:18px">${db.songs.filter((s) => s.pool || s.hit2026 || s.kohaku || s.anime).length}</b> 曲（アーティスト ${db.artists.length} 組・2026年間トップ ${nHit} 曲${c.includeVoca ? `＋ボカロ ${db.songs.filter((s) => s.vocaloid && !s.pool).length} 曲` : ''}）</div>
     ${resumeData ? `<button class="mid big" data-act="resume">▶ 中断したゲームを再開（${resumeData.screen === 'play' ? `${resumeData.q + 1}/${resumeData.questions.length}問目` : 'アーティスト選択中'}）</button>` : ''}
     <div class="card"><h2>プレイヤー（${c.players.length}人）</h2>
       <div class="grid2">${c.players.map((p, i) => `<input type="text" data-name="${i}" value="${esc(p.name)}" placeholder="プレイヤー${i + 1}" maxlength="8">`).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 2 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
-      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、全問その中から出ます（人ごとに均等）' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、全問その中から出ます（人ごとに均等）' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : c.mode === 'anime' ? `アニメの主題歌などから年代バランスよく出題（${db.songs.filter((s) => s.anime).length}曲）` : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
     ${c.mode !== 'hits' ? vRange() : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'off', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}

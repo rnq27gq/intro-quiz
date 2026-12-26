@@ -123,12 +123,14 @@ for (const ap of apple) {
     if (ap.latest) exist.hit2026 = true;
     if (ap.kohaku?.length) exist.kohaku = [...new Set([...(exist.kohaku || []), ...ap.kohaku])].sort();
     if (ap.vocaloid) exist.vocaloid = true;
+    if (ap.anime) exist.anime = true;
     if (ap.classic || ap.latest) exist.pool = true;
     appleDup++;
     continue;
   }
   // 知名度の精査で外した曲（tools/popularity.json）は出力しない（ボカロとしても入っている曲は除く）
-  if (ap.niche && !ap.vocaloid) { nicheSkipped++; continue; }
+  if (ap.niche && !ap.vocaloid && !ap.anime) { nicheSkipped++; continue; }
+  if (!ap.classic && !ap.latest && !ap.vocaloid && !ap.anime) { nicheSkipped++; continue; } // アニソンのプレイリストだけで知名度の根拠がない曲など
   if (ap.vocaloid && !ap.classic && !ap.latest) {
     const t = normalize(ap.title);
     if (vocTitles.has(t)) { appleDup++; continue; }
@@ -142,6 +144,7 @@ for (const ap of apple) {
     artistAliases: owner ? owner.aliases : ap.artistAliases, genre: owner ? owner.genre : ap.genre,
     year: ap.year, yearApprox: ap.yearApprox || undefined, pool: !!(ap.classic || ap.latest), hit2026: !!ap.latest,
     vocaloid: ap.vocaloid || undefined,
+    anime: ap.anime || undefined,
     kohaku: ap.kohaku?.length ? ap.kohaku : undefined,
   };
   songs.set(key, s);
@@ -205,6 +208,7 @@ let n = 0;
 for (const [key, s] of list2) {
   const c = cache[key];
   if (!c?.preview) { fail.push(`${s.artist} / ${s.title}`); continue; }
+  if (s.genre === 'アニソン' && (s.pool || s.vocaloid)) s.anime = true; // Apple Music のジャンルが「アニメ」の曲もアニソン
   const enYomi = !s.titleYomi && EN_TITLE_YOMI[s.title];
   if (enYomi) s.titleYomi = enYomi; // 英字の曲名のカナ読み（「スピカ」で SPiCa を正解に）
   if (!s.artistYomi && EN_ARTIST_YOMI[s.artist]) s.artistYomi = EN_ARTIST_YOMI[s.artist]; // 英字のアーティスト名のカナ読み

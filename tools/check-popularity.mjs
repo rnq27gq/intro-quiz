@@ -19,6 +19,8 @@ const APPLE = join(ROOT, 'tools', 'applemusic.json');
 const ID_CACHE = join(ROOT, 'tools', 'artist-id-cache.json');
 const TOP_CACHE = join(ROOT, 'tools', 'artist-top-cache.json');
 const OUT = join(ROOT, 'tools', 'popularity.json');
+const ANIME_OUT = join(ROOT, 'tools', 'anime-popularity.json');
+const SONGS = join(ROOT, 'data', 'songs.json');
 export const TOP_N = 10;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return d; } };
@@ -70,9 +72,28 @@ async function main() {
     toFetch.push(ap);
   }
 
+  // ---- アニソンモード（aniXXX / animeYYYY）: 「ライブラリに入っている」「アニソンのプレイリスト2つ以上」「アーティストのトップソング上位」のどれか ----
+  const isAni = (x) => /^ani/.test(x);
+  const songKey = (title, artist) => baseTitle(title) + '|' + mainArtist(artist);
+  let poolKeys = new Set();
+  try { poolKeys = new Set(JSON.parse(await readFile(SONGS, 'utf8')).songs.filter((x) => x.pool).map((x) => songKey(x.title, x.artist))); } catch {}
+  const animeAps = apple.filter((ap) => ap.src.some(isAni));
+  const aniLists = new Map();
+  for (const ap of animeAps) { const k = songKey(ap.title, ap.artist); const set = aniLists.get(k) || new Set(); ap.src.filter(isAni).forEach((x) => set.add(x)); aniLists.set(k, set); }
+  const animeDecide = {};
+  const animeFetch = [];
+  for (const ap of animeAps) {
+    const k = songKey(ap.title, ap.artist);
+    const libSrc = ap.src.some((x) => !/^ani(?!me\d)/.test(x) && !isVoc(x)) && decide[ap.amId]?.keep !== false;
+    if (poolKeys.has(k) || libSrc) animeDecide[ap.amId] = { keep: true, reason: 'ライブラリに入っている' };
+    else if (aniLists.get(k).size >= 2) animeDecide[ap.amId] = { keep: true, reason: `アニソンのプレイリスト ${aniLists.get(k).size}つ` };
+    else animeFetch.push(ap);
+  }
+  const fetchAll = [...new Map([...toFetch, ...animeFetch].map((a) => [a.amId, a])).values()];
+
   // アーティストID（iTunes lookup、150件ずつ）
   const ids = await readJson(ID_CACHE, {});
-  const need = toFetch.map((a) => a.amId).filter((id) => !(id in ids));
+  const need = fetchAll.map((a) => a.amId).filter((id) => !(id in ids));
   for (let i = 0; i < need.length; i += 150) {
     const chunk = need.slice(i, i + 150);
     const res = await fetch(`https://itunes.apple.com/lookup?id=${chunk.join(',')}&country=JP`);
@@ -86,7 +107,7 @@ async function main() {
 
   // トップソング（アーティストページ）
   const tops = await readJson(TOP_CACHE, {});
-  const artistIds = [...new Set(toFetch.map((a) => ids[a.amId]).filter(Boolean))].filter((id) => !(id in tops));
+  const artistIds = [...new Set(fetchAll.map((a) => ids[a.amId]).filter(Boolean))].filter((id) => !(id in tops));
   let done = 0;
   for (const id of artistIds) {
     try {
@@ -97,6 +118,22 @@ async function main() {
     await sleep(1200);
   }
   await writeFile(TOP_CACHE, JSON.stringify(tops));
+
+  const rankOf = (ap) => {
+    const top = tops[ids[ap.amId]];
+    if (!top || !top.length) return null;
+    const t = baseTitle(ap.title);
+    return top.findIndex((x) => { const b = baseTitle(x); return b === t || (t.length >= 3 && (b.startsWith(t) || t.startsWith(b))); });
+  };
+  for (const ap of animeFetch) {
+    const rank = rankOf(ap);
+    animeDecide[ap.amId] = rank === null ? { keep: false, reason: 'トップソングを取れなかった' }
+      : rank >= 0 && rank < TOP_N ? { keep: true, reason: `アーティストのトップソング ${rank + 1}位` }
+      : { keep: false, reason: rank >= 0 ? `トップソング ${rank + 1}位（${TOP_N}位より下）` : 'トップソングに入っていない' };
+  }
+  await writeFile(ANIME_OUT, JSON.stringify(animeDecide, null, 1));
+  const aKept = Object.values(animeDecide).filter((d) => d.keep).length;
+  console.log(`アニソン ${Object.keys(animeDecide).length}曲: 残す ${aKept} / 外す ${Object.keys(animeDecide).length - aKept}`);
 
   for (const ap of toFetch) {
     const top = tops[ids[ap.amId]];
