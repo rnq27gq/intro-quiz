@@ -59,4 +59,6 @@ export const EN_ARTIST_YOMI = {
   'QUEENDOM': 'クイーンダム', 'Wake Up, Girls!': 'ウェイクアップガールズ', 'CHiCO with HoneyWorks': 'チコウィズハニーワークス', 'SEATBELTS': 'シートベルツ', 'GUMI': 'グミ', 'JAM Project': 'ジャムプロジェクト', 'AKINO': 'アキノ',
   'fripSide': 'フリップサイド', 'angela': 'アンジェラ', 'Folder 5': 'フォルダーファイブ', 'fhána': 'ファナ', "May'n": 'メイン', 'OxT': 'オクト', 'ClariS': 'クラリス', 'ST☆RISH': 'スターリッシュ', 'TrySail': 'トライセイル',
   'YURI!!! on ICE feat. w.hatano': 'ユーリオンアイス', "Petit Rabbit's": 'プチラビッツ',
+  'FEEL SO BAD': 'フィールソーバッド', 'Fire Bomber': 'ファイアーボンバー', 'YUKA': 'ユカ', 'SIAM SHADE': 'シャムシェイド', 'F.MAP': 'エフマップ', 'KUSU KUSU': 'クスクス', 'YURIMARI': 'ユリマリ', 'TAKADA BAND': 'タカダバンド',
+  'ROMANTIC MODE': 'ロマンティックモード', 'bôa': 'ボア', 'Hiromi': 'ヒロミ', 'Lia & VISUAL ARTS / Key': 'リア', 'can/goo': 'キャングー', 'See-Saw': 'シーソー', 'KOTOKO': 'コトコ',
 };

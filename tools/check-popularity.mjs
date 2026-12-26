@@ -85,6 +85,7 @@ async function main() {
   for (const ap of animeAps) { const k = songKey(ap.title, ap.artist); const set = aniLists.get(k) || new Set(); ap.src.filter(isAni).forEach((x) => set.add(x)); aniLists.set(k, set); }
   const animeDecide = {};
   const animeFetch = [];
+  const animeFill = []; // 年代をそろえる候補（Apple Music の年代別アニメ ベストにあり、アーティストが普段のライブラリにいない曲）
   for (const ap of animeAps) {
     const k = songKey(ap.title, ap.artist);
     const libSrc = ap.src.some((x) => !/^ani(?!me\d)/.test(x) && !isVoc(x)) && decide[ap.amId]?.keep !== false;
@@ -92,9 +93,12 @@ async function main() {
     else if (aniLists.get(k).size >= 2) animeDecide[ap.amId] = { keep: true, reason: `アニソンのプレイリスト ${aniLists.get(k).size}つ` };
     // アニソン歌手やキャラクターのユニットは自分のトップソングがアニメの曲ばかりなので、アーティストが普段のライブラリにもいる時だけトップソングで見る
     else if (poolArtists.has(mainArtist(ap.artist))) animeFetch.push(ap);
-    else animeDecide[ap.amId] = { keep: false, reason: 'アーティストが普段のライブラリにいない' };
+    else {
+      animeDecide[ap.amId] = { keep: false, reason: 'アーティストが普段のライブラリにいない' };
+      if (ap.src.some((x) => /^ani(80|90|00|10)s$/.test(x))) animeFill.push(ap);
+    }
   }
-  const fetchAll = [...new Map([...toFetch, ...animeFetch].map((a) => [a.amId, a])).values()];
+  const fetchAll = [...new Map([...toFetch, ...animeFetch, ...animeFill].map((a) => [a.amId, a])).values()];
 
   // アーティストID（iTunes lookup、150件ずつ）
   const ids = await readJson(ID_CACHE, {});
@@ -136,6 +140,36 @@ async function main() {
       : rank >= 0 && rank < TOP_N ? { keep: true, reason: `アーティストのトップソング ${rank + 1}位` }
       : { keep: false, reason: rank >= 0 ? `トップソング ${rank + 1}位（${TOP_N}位より下）` : 'トップソングに入っていない' };
   }
+  // 2020年代は特に有名な曲（年間トップソング100・紅白）だけ
+  const strongKeys = new Set(apple.filter((a) => a.src.some((x) => /^(top20\d\d|k\d+)$/.test(x))).map((a) => songKey(a.title, a.artist)));
+  for (const ap of animeAps) {
+    if (animeDecide[ap.amId]?.keep && ap.year >= 2020 && !strongKeys.has(songKey(ap.title, ap.artist))) animeDecide[ap.amId] = { keep: false, reason: '2020年代は特に有名な曲（年間トップソング100・紅白）だけ' };
+  }
+  // 中間の年代（1990〜2010年代）の曲数をそろえる: 足りない年代を、Apple Music の年代別アニメ ベストで
+  // アーティストのトップソング1位の曲から、プレイリストの並び順に補う
+  const decOf = (ap) => { const m = ap.src.map((x) => x.match(/^ani(80|90|00|10)s$/)).find(Boolean); return m ? { 80: 1980, 90: 1990, '00': 2000, 10: 2010 }[m[1]] : Math.floor(ap.year / 10) * 10; };
+  const count = {};
+  const keptKeys = new Set();
+  for (const ap of animeAps) {
+    if (!animeDecide[ap.amId]?.keep) continue;
+    const k = songKey(ap.title, ap.artist);
+    if (keptKeys.has(k)) continue;
+    keptKeys.add(k);
+    count[decOf(ap)] = (count[decOf(ap)] || 0) + 1;
+  }
+  const MID = [1990, 2000, 2010];
+  const target = Math.max(...MID.map((d) => count[d] || 0));
+  const order = new Map((await readFile(join(ROOT, 'tools', 'src-applemusic.tsv'), 'utf8')).trim().split(/\r?\n/).map((l, i) => [l.split('\t').slice(0, 2).join('\t'), i]));
+  const pos = (ap) => Math.min(...ap.src.map((x) => order.get(`${x}\t${ap.amId}`) ?? Infinity));
+  for (const ap of animeFill.filter((a) => rankOf(a) === 0).sort((a, b) => pos(a) - pos(b))) {
+    const d = decOf(ap);
+    const k = songKey(ap.title, ap.artist);
+    if (!MID.includes(d) || (count[d] || 0) >= target || keptKeys.has(k)) continue;
+    keptKeys.add(k);
+    count[d] = (count[d] || 0) + 1;
+    animeDecide[ap.amId] = { keep: true, reason: `${d}年代を補う（アーティストのトップソング1位）` };
+  }
+  console.log('アニソンの年代別', JSON.stringify(count), '（そろえる目安', target, '曲）');
   await writeFile(ANIME_OUT, JSON.stringify(animeDecide, null, 1));
   const aKept = Object.values(animeDecide).filter((d) => d.keep).length;
   console.log(`アニソン ${Object.keys(animeDecide).length}曲: 残す ${aKept} / 外す ${Object.keys(animeDecide).length - aKept}`);
