@@ -113,4 +113,5 @@ export const EN_TITLE_YOMI = {
   'ALONES': 'アローンズ', 'D-tecnoLife': 'ディーテクノライフ', 'Black Catcher': 'ブラックキャッチャー', 'graphite/diamond': 'グラファイトダイヤモンド', 'PAiNT it BLACK': 'ペイントイットブラック', 'Black Rover': 'ブラックローバー', 'Hard Knock Days': 'ハードノックデイズ',
   'YOU GET TO BURNING': 'ユーゲットトゥバーニング', 'FLYING IN THE SKY': 'フライングインザスカイ', 'Feeling Heart': 'フィーリングハート', 'HEART TO HEART': 'ハートトゥハート', 'Hello,I love you.': 'ハローアイラブユー',
   'Resolution': 'レゾリューション', 'Duvet': 'デュベ', 'Love Destiny': 'ラブデスティニー', 'Last regrets': 'ラストリグレッツ', 'Re-sublimity': 'リサブリミティ',
+  'TELL ME WHY': 'テルミーホワイ', 'Let Me Be With You': 'レットミービーウィズユー', 'Red fraction': 'レッドフラクション',
 };

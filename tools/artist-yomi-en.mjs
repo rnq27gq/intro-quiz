@@ -61,4 +61,5 @@ export const EN_ARTIST_YOMI = {
   'YURI!!! on ICE feat. w.hatano': 'ユーリオンアイス', "Petit Rabbit's": 'プチラビッツ',
   'FEEL SO BAD': 'フィールソーバッド', 'Fire Bomber': 'ファイアーボンバー', 'YUKA': 'ユカ', 'SIAM SHADE': 'シャムシェイド', 'F.MAP': 'エフマップ', 'KUSU KUSU': 'クスクス', 'YURIMARI': 'ユリマリ', 'TAKADA BAND': 'タカダバンド',
   'ROMANTIC MODE': 'ロマンティックモード', 'bôa': 'ボア', 'Hiromi': 'ヒロミ', 'Lia & VISUAL ARTS / Key': 'リア', 'can/goo': 'キャングー', 'See-Saw': 'シーソー', 'KOTOKO': 'コトコ',
+  'PENPALS': 'ペンパルズ', 'ROUND TABLE': 'ラウンドテーブル', 'T-Pistonz': 'ティーピストンズ', 'MELL': 'メル',
 };

@@ -24,6 +24,7 @@ const OUT = join(ROOT, 'tools', 'popularity.json');
 const ANIME_OUT = join(ROOT, 'tools', 'anime-popularity.json');
 const SONGS = join(ROOT, 'data', 'songs.json');
 export const TOP_N = 10;
+export const ANIME_FILL_YT = 1500000; // アニソンの年代をそろえる時に足す曲の、YouTube の再生数の下限
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (p, d) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return d; } };
 
@@ -161,7 +162,11 @@ async function main() {
   const target = Math.max(...MID.map((d) => count[d] || 0));
   const order = new Map((await readFile(join(ROOT, 'tools', 'src-applemusic.tsv'), 'utf8')).trim().split(/\r?\n/).map((l, i) => [l.split('\t').slice(0, 2).join('\t'), i]));
   const pos = (ap) => Math.min(...ap.src.map((x) => order.get(`${x}\t${ap.amId}`) ?? Infinity));
-  for (const ap of animeFill.filter((a) => rankOf(a) === 0).sort((a, b) => pos(a) - pos(b))) {
+  // 補う候補は YouTube の再生数（tools/fetch-youtube-anime.mjs → tools/anime-youtube.json）が ANIME_FILL_YT 以上の曲だけ（マイナーな曲を入れない）
+  const fillCands = animeFill.filter((a) => rankOf(a) === 0 && MID.includes(decOf(a)) && (count[decOf(a)] || 0) < target);
+  await writeFile(join(ROOT, 'tools', 'anime-fill-candidates.json'), JSON.stringify(fillCands.map((a) => ({ amId: a.amId, title: a.title, artist: a.artist })), null, 1));
+  const yt = await readJson(join(ROOT, 'tools', 'anime-youtube.json'), {});
+  for (const ap of fillCands.filter((a) => (yt[a.amId]?.views || 0) >= ANIME_FILL_YT).sort((a, b) => pos(a) - pos(b))) {
     const d = decOf(ap);
     const k = songKey(ap.title, ap.artist);
     if (!MID.includes(d) || (count[d] || 0) >= target || keptKeys.has(k)) continue;
