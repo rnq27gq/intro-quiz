@@ -115,11 +115,11 @@ export function buildQuestions(db, opt, rng) {
   const pk = picker(rng, opt);
   const pool = candidates(db, opt);
 
-  if (mode === 'hits' || mode === 'kohaku') {
+  if (mode === 'hits' || mode === 'kohaku' || mode === 'anime') { // アニソンは年代の重み付けなしでランダムに
     return pk.take(pool, count).map((s) => ({ songId: s.id, owner: null }));
   }
 
-  if (mode === 'mix' || mode === 'anime') {
+  if (mode === 'mix') {
     // 年代ごとに順番に1曲ずつ（上限・出題済みは take 側で考慮）
     const byDecade = {};
     for (const s of pool) (byDecade[Math.floor(s.year / 10) * 10] ||= []).push(s);

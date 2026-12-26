@@ -3,6 +3,8 @@
 // 結果は tools/popularity.json に書き、import-applemusic.mjs が「普段の出題に入れるか」に使う。
 // 使い方: node tools/check-popularity.mjs   （プロキシ環境の Node は NODE_USE_ENV_PROXY=1 を付ける）
 //
+// アニソン（tools/anime-popularity.json）: 「ライブラリに入っている」「アニソンのプレイリスト2つ以上」
+//   「アーティストが普段のライブラリにいて、トップソング上位 TOP_N 曲に入っている」のどれかならアニソンモードに入れる
 // 判定:
 //  - そのまま残す: 年間トップソング100・紅白・年代ベスト・平成/カラオケヒッツ・2012年以前の邦楽ヒッツ・2つ以上のプレイリスト
 //  - 確かめる: それ以外。「アーティストが根拠の強い曲を持つ or 邦楽ヒッツ（年別）に入っている」かつ
@@ -76,7 +78,8 @@ async function main() {
   const isAni = (x) => /^ani/.test(x);
   const songKey = (title, artist) => baseTitle(title) + '|' + mainArtist(artist);
   let poolKeys = new Set();
-  try { poolKeys = new Set(JSON.parse(await readFile(SONGS, 'utf8')).songs.filter((x) => x.pool).map((x) => songKey(x.title, x.artist))); } catch {}
+  const poolArtists = new Set(present);
+  try { for (const x of JSON.parse(await readFile(SONGS, 'utf8')).songs.filter((x) => x.pool)) { poolKeys.add(songKey(x.title, x.artist)); poolArtists.add(mainArtist(x.artist)); } } catch {}
   const animeAps = apple.filter((ap) => ap.src.some(isAni));
   const aniLists = new Map();
   for (const ap of animeAps) { const k = songKey(ap.title, ap.artist); const set = aniLists.get(k) || new Set(); ap.src.filter(isAni).forEach((x) => set.add(x)); aniLists.set(k, set); }
@@ -87,7 +90,9 @@ async function main() {
     const libSrc = ap.src.some((x) => !/^ani(?!me\d)/.test(x) && !isVoc(x)) && decide[ap.amId]?.keep !== false;
     if (poolKeys.has(k) || libSrc) animeDecide[ap.amId] = { keep: true, reason: 'ライブラリに入っている' };
     else if (aniLists.get(k).size >= 2) animeDecide[ap.amId] = { keep: true, reason: `アニソンのプレイリスト ${aniLists.get(k).size}つ` };
-    else animeFetch.push(ap);
+    // アニソン歌手やキャラクターのユニットは自分のトップソングがアニメの曲ばかりなので、アーティストが普段のライブラリにもいる時だけトップソングで見る
+    else if (poolArtists.has(mainArtist(ap.artist))) animeFetch.push(ap);
+    else animeDecide[ap.amId] = { keep: false, reason: 'アーティストが普段のライブラリにいない' };
   }
   const fetchAll = [...new Map([...toFetch, ...animeFetch].map((a) => [a.amId, a])).values()];
 

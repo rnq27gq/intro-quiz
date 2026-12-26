@@ -338,11 +338,27 @@ test('英字の曲名はカナ読みでも正解（KING ← きんぐ）、読�
   const king = db.songs.find((s) => s.title === 'KING');
   assert.equal(judge(king, { title: 'きんぐ' }).result, 'correct');
   assert.equal(judgeSpoken(king, ['キング']).result, 'correct');
-  const noYomi = db.songs.filter((s) => (s.pool || s.vocaloid) && /[A-Za-z]/.test(s.title) && !s.titleYomi && !(s.titleAliases || []).some((a) => /^[ァ-ヿぁ-ゖー・\s]+$/.test(a)));
+  const noYomi = db.songs.filter((s) => (s.pool || s.vocaloid || s.anime) && /[A-Za-z]/.test(s.title) && !s.titleYomi && !(s.titleAliases || []).some((a) => /^[ァ-ヿぁ-ゖー・\s]+$/.test(a)));
   assert.deepEqual(noYomi.map((s) => s.title), []);
   // アーティスト名も（Orangestar ← おれんじすたー）
   const orange = db.songs.find((s) => s.artist === 'Orangestar');
   assert.equal(judge(orange, { artist: 'おれんじすたー' }).artistOk, true);
-  const noArtistYomi = db.songs.filter((s) => (s.pool || s.vocaloid) && /[A-Za-z]/.test(s.artist) && !s.artistYomi && !(s.artistAliases || []).some((a) => /^[ァ-ヿぁ-ゖー・\s]+$/.test(a)));
+  const noArtistYomi = db.songs.filter((s) => (s.pool || s.vocaloid || s.anime) && /[A-Za-z]/.test(s.artist) && !s.artistYomi && !(s.artistAliases || []).some((a) => /^[ァ-ヿぁ-ゖー・\s]+$/.test(a)));
   assert.deepEqual([...new Set(noArtistYomi.map((s) => s.artist))], []);
+});
+
+test('アニソンモード: アニソンの曲だけ・年代の範囲・アニソンだけの曲は普段のモードに出ない・4択はアニソンから', () => {
+  const db = JSON.parse(readFileSync(new URL('../data/songs.json', import.meta.url)));
+  const anime = candidates(db, { mode: 'anime' });
+  assert.ok(anime.length >= 200, `アニソン ${anime.length}曲`);
+  assert.ok(anime.every((s) => s.anime));
+  assert.ok(candidates(db, { mode: 'anime', yearMin: 2010, yearMax: 2019 }).every((s) => s.year >= 2010 && s.year <= 2019));
+  const mix = new Set(candidates(db, { mode: 'mix' }).map((s) => s.id));
+  assert.ok(anime.filter((s) => !s.pool).every((s) => !mix.has(s.id)));
+  const only = anime.find((s) => !s.pool);
+  const ch = makeChoices(db, only, makeRng(3));
+  assert.ok(ch.every((t) => db.songs.some((s) => s.title === t && s.anime)), ch.join(','));
+  const qs = buildQuestions(db, { mode: 'anime', count: 30, players: [{ id: 'p0' }] }, makeRng(5));
+  assert.equal(qs.length, 30);
+  assert.ok(qs.every((q) => db.songs.find((s) => s.id === q.songId).anime));
 });

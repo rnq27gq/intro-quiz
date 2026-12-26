@@ -208,7 +208,6 @@ let n = 0;
 for (const [key, s] of list2) {
   const c = cache[key];
   if (!c?.preview) { fail.push(`${s.artist} / ${s.title}`); continue; }
-  if (s.genre === 'アニソン' && (s.pool || s.vocaloid)) s.anime = true; // Apple Music のジャンルが「アニメ」の曲もアニソン
   const enYomi = !s.titleYomi && EN_TITLE_YOMI[s.title];
   if (enYomi) s.titleYomi = enYomi; // 英字の曲名のカナ読み（「スピカ」で SPiCa を正解に）
   if (!s.artistYomi && EN_ARTIST_YOMI[s.artist]) s.artistYomi = EN_ARTIST_YOMI[s.artist]; // 英字のアーティスト名のカナ読み

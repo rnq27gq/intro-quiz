@@ -104,4 +104,11 @@ export const EN_TITLE_YOMI = {
   'Ever ∞ Lasting ∞ Night': 'エバーラスティングナイト', 'Happy Halloween': 'ハッピーハロウィン', 'Twilight ∞ nighT': 'トワイライトナイト', 'KILLER B': 'キラービー', 'SPiCa': 'スピカ', 'CH4NGE': 'チェンジ',
   'No Logic': 'ノーロジック', 'Nostalogic': 'ノスタロジック', 'Surges': 'サージズ', 'Henceforth': 'ヘンスフォース', 'flos': 'フロス', 'EYE': 'アイ', 'p.h.': 'ピーエイチ', 'GETCHA!': 'ゲッチャ',
   'LUVORATORRRRRY!': 'ラボラトリー', 'shake it!': 'シェイクイット', 'Black Board (Scop Arrange)': 'ブラックボード', 'drop pop candy': 'ドロップポップキャンディ', 'Blackjack': 'ブラックジャック',
+  // アニソン
+  'BANG!!!': 'バン', 'Get up! Shout!': 'ゲットアップシャウト', 'POP TEAM EPIC': 'ポプテピピック', 'Love is Show': 'ラブイズショー', 'Gold': 'ゴールド', 'Shouted Serenade': 'シャウテッドセレナーデ',
+  'GG': 'ジージー', 'Watch me!': 'ウォッチミー', 'End of Days': 'エンドオブデイズ', 'GET BACK': 'ゲットバック', 'CIRCUS GAME': 'サーカスゲーム', 'Tank!': 'タンク', 'Catch You Catch Me': 'キャッチユーキャッチミー',
+  'Good-bye Tears': 'グッバイティアーズ', 'ETERNAL BLAZE': 'エターナルブレイズ', 'SOULTAKER': 'ソウルテイカー', 'Don\'t say "lazy"': 'ドントセイレイジー', 'only my railgun': 'オンリーマイレールガン',
+  'Shangri-La': 'シャングリラ', 'Cagayake!GIRLS': 'カガヤケガールズ', 'Agapē': 'アガペー', 'OK!': 'オーケー', 'DAYS': 'デイズ', 'UNION': 'ユニオン', 'Synchrogazer': 'シンクロゲイザー', 'adrenaline!!!': 'アドレナリン',
+  'GO! GO! MANIAC': 'ゴーゴーマニアック', 'You Only Live Once': 'ユーオンリーリブワンス', 'Daydream cafe': 'デイドリームカフェ', 'Polaris': 'ポラリス', 'FAITH': 'フェイス', 'Sign': 'サイン', "Blazin' Beat": 'ブレイジンビート',
+  'ALONES': 'アローンズ', 'D-tecnoLife': 'ディーテクノライフ', 'Black Catcher': 'ブラックキャッチャー', 'graphite/diamond': 'グラファイトダイヤモンド', 'PAiNT it BLACK': 'ペイントイットブラック', 'Black Rover': 'ブラックローバー', 'Hard Knock Days': 'ハードノックデイズ',
 };

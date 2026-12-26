@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261225d';
-import * as G from './game.js?v=20261225d';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261225d';
-import * as S from './store.js?v=20261225d';
-import * as V from './voice.js?v=20261225d';
+import * as A from './audio.js?v=20261226a';
+import * as G from './game.js?v=20261226a';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261226a';
+import * as S from './store.js?v=20261226a';
+import * as V from './voice.js?v=20261226a';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -115,7 +115,7 @@ function vSetup() {
       <div class="row" style="margin-top:8px"><button class="small" data-act="delPlayer" ${c.players.length <= 2 ? 'disabled' : ''}>− 減らす</button><button class="small" data-act="addPlayer" ${c.players.length >= 8 ? 'disabled' : ''}>＋ 増やす</button></div>
     </div>
     <div class="card"><h2>出題モード</h2>${segBtns('setMode', c.mode, Object.entries(MODES))}
-      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、全問その中から出ます（人ごとに均等）' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : c.mode === 'anime' ? `アニメの主題歌などから年代バランスよく出題（${db.songs.filter((s) => s.anime).length}曲）` : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
+      <p class="sub" style="margin:6px 0 0">${c.mode === 'artist' ? '各自が得意アーティストを選び、全問その中から出ます（人ごとに均等）' : c.mode === 'hits' ? `Apple Music「2026年トップソング100：日本」から（${nHit}曲）` : c.mode === 'kohaku' ? 'NHK紅白歌合戦で歌われた曲から出題（Apple Music の各回のプレイリスト）' : c.mode === 'anime' ? `アニメの主題歌などからランダムに出題（${db.songs.filter((s) => s.anime).length}曲）` : `${yearLabel(c)}から年代バランスよく出題`}</p></div>
     <div class="card"><h2>問題数</h2>${segBtns('setCount', c.count, [[10, '10問'], [20, '20問'], [30, '30問']])}</div>
     ${c.mode !== 'hits' ? vRange() : ''}
     <div class="card"><h2>変な音問題（早回し・スロー・逆再生）</h2>${segBtns('setFx', st.config.fx ?? 'off', [['off', 'なし'], ['some', 'ときどき'], ['always', '毎回']])}

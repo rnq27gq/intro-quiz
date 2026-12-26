@@ -14,6 +14,7 @@
 - **ミックス**: 年代のスライダーで範囲を決め、年代バランスよく出題
 - **追加オプション「ボカロ曲を出題候補に入れる」**（ふだんは閉じている）: チェックすると有名なボーカロイド曲（約270曲。ニコニコ動画で投稿年ごとの基準（〜2009年300万・2010〜2014年200万・2015〜2020年400万・2021年〜500万回）以上再生された元の曲）が得意アーティスト・ミックスの候補に入る。得意アーティストの一覧の先頭に「🎤 ボカロ（全般）」（ボカロ曲ぜんぶ）が出て、ボカロPも選べる。チェックしなければボカロ曲は出題・4択・アーティスト一覧のどこにも出ない
 - **紅白歌合戦**: NHK紅白歌合戦で歌われた曲から（第60〜77回＝2009〜2026年。スライダーで開催年を絞れる・「今年」ボタンあり）。正解発表で「紅白で歌唱：○年（第○回）」も表示
+- **アニソン**: アニメの主題歌など（約260曲）からランダムに出題（年代の重み付けなし・年代のスライダーで絞れる）。Apple Music の「1980〜2010年代 アニメ ベスト」「アニメ ヒッツ：2021〜2025年」と、Nipponophone・Filtr・MaXX・maP のアニソンのプレイリストから、知名度の根拠がある曲だけ（普段のライブラリに入っている／アニソンのプレイリスト2つ以上／アーティストが普段のライブラリにいてトップソング上位10曲）。アニソンのプレイリストだけの曲は普段のモードには出ない
 
 ### 遊び方（早押し＋入力判定）
 - 「スタート」→ 3・2・1 → 曲が流れる
@@ -75,6 +76,7 @@
 - 曲データは2系統を `node tools/build-songs.mjs` で `data/songs.json` に統合する
   - 手書き: `tools/src-artists.mjs`・`tools/src-artists-extra.mjs`（アーティストプール）、`tools/src-hits2026.mjs`（Billboard JAPAN 2026年間チャートから抜粋。通常の出題対象）。iTunes Search API で試聴URLを検索（約20回/分の制限があり数十分かかる。結果は `tools/itunes-cache.json` にキャッシュ）
   - **知名度の精査**: `node tools/check-popularity.mjs` → `tools/popularity.json`。年間トップソング100・紅白・年代ベスト・平成/カラオケヒッツ・2012年以前の邦楽ヒッツ・複数のプレイリストに入っている曲はそのまま。それ以外（ジャンル別の年別ヒッツ・2010年代○○ベスト・2013年以降の邦楽ヒッツ）は「アーティストに知名度の根拠がある」かつ「Apple Music のアーティストページのトップソング（人気順）上位10曲に入っている」曲だけ残し、満たさない曲は曲データに入れない
+  - **アニソン**: `tools/applemusic-playlists.mjs` の `aniXXX`（アニソンのプレイリスト。これだけでは普段の出題に入れない）と `animeYYYY`。`node tools/check-popularity.mjs` が `tools/anime-popularity.json` に入れるかを書き、曲データに `anime: true` が付く
   - **ボカロ曲**: `node tools/fetch-niconico-vocaloid.mjs`（ニコニコ動画スナップショット検索API）。タグ「VOCALOID」で再生数100万回以上の動画を集め、ニコニコ動画の投稿年ごとの基準（`NICO_VIEWS_BY_YEAR`。〜2009年300万・2010〜2014年200万・2015〜2020年400万・2021年〜500万回）以上の曲に絞り（YouTube の再生数は `USE_YOUTUBE = false` で使っていない）、歌ってみた・リミックス・マッシュアップ等を除いた元の曲だけを、iTunes で「同じ曲名かつボカロP本人の名義」の曲が見つかったときに取り込む（人間の歌い直しよりボカロ版を優先）。年はニコニコ動画への投稿年。結果は `tools/niconico-vocaloid.json`、`tools/src-applemusic.tsv` の `nicoYYYY` 行を置き換える（曲データの `vocaloid: true`、普段の出題用の `pool` には入れない）。名義は「初音ミク」等の歌声と feat. を外してボカロP名にそろえる
   - **YouTube の再生数**（いまは選定に使っていない）: `node tools/fetch-youtube-vocaloid.mjs`（YouTube Data API v3。投稿年ごとに歌声の名前で再生数順に検索 → `tools/youtube-vocaloid.json`）。API キーはクラウド環境の Network secrets に `www.googleapis.com`・ヘッダー `X-Goog-Api-Key` で保存（手元では環境変数 `YT_API_KEY`）。無料枠1日10,000ユニットでほぼ1日分
   - Apple Music のプレイリストから曲を足す: `tools/applemusic-playlists.mjs` に [区分, 名前, プレイリストID] を書き、`node tools/fetch-applemusic-playlists.mjs` で `tools/src-applemusic.tsv` に追記（「邦楽 ヒッツ：1970〜2025年」＝ yYYYY、「YYYY年トップソング100：日本」＝ topYYYY を取り込み済み）。プロキシ環境の Node は `NODE_USE_ENV_PROXY=1` を付ける

@@ -55,4 +55,8 @@ export const EN_ARTIST_YOMI = {
   'M.S.S Project': 'エムエスエスプロジェクト', 'mathru': 'マスル', 'minato': 'ミナト', 'Storyteller': 'ストーリーテラー', 'r-906': 'アールキューマルロク', 'yukkedoluce': 'ユッケドルーチェ', 'Misumi': 'ミスミ',
   'SEVENTHLINKS': 'セブンスリンクス', 'LonePi': 'ロンピ', 'Guiano': 'ギアノ', 'Kai': 'カイ', 'Giga & KIRA': 'ギガアンドキラ', 'SLAVE.V-V-R': 'スレイブブイブイアール',
   '765PRO ALLSTARS': 'ナムコプロオールスターズ', "μ's": 'ミューズ', '1640mP': 'イチロクヨンマルメートルピー', 'yuukiss': 'ユウキス', 'REOL': 'レオル', 'emon': 'エモン', 'Giga/Reol': 'ギガレオル', 'ゆちゃP': 'ユチャピー',
+  // アニソン
+  'QUEENDOM': 'クイーンダム', 'Wake Up, Girls!': 'ウェイクアップガールズ', 'CHiCO with HoneyWorks': 'チコウィズハニーワークス', 'SEATBELTS': 'シートベルツ', 'GUMI': 'グミ', 'JAM Project': 'ジャムプロジェクト', 'AKINO': 'アキノ',
+  'fripSide': 'フリップサイド', 'angela': 'アンジェラ', 'Folder 5': 'フォルダーファイブ', 'fhána': 'ファナ', "May'n": 'メイン', 'OxT': 'オクト', 'ClariS': 'クラリス', 'ST☆RISH': 'スターリッシュ', 'TrySail': 'トライセイル',
+  'YURI!!! on ICE feat. w.hatano': 'ユーリオンアイス', "Petit Rabbit's": 'プチラビッツ',
 };
