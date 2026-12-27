@@ -143,13 +143,21 @@ export function buildQuestions(db, opt, rng) {
   // 出題済みの曲は後回し。本人が選んだアーティストには同一アーティストの上限をかけない
   const exclude = opt.exclude || new Set();
   const candsOf = (p) => { const names = new Set(picks[p.id] || []); return pool.filter((s) => isOwnedBy(s, names)); };
+  // 出題済みは後回しにして、アーティストを交互に並べる
+  const fresh = (l) => [...shuffle(l.filter((s) => !exclude.has(s.id)), rng), ...shuffle(l.filter((s) => exclude.has(s.id)), rng)];
+  const interleave = (lists) => { const q = []; for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) q.push(l[i]); return q; };
   const queueOf = (p) => {
+    const names = new Set(picks[p.id] || []);
     const byArtist = new Map();
-    for (const s of candsOf(p)) (byArtist.get(s.artist) || byArtist.set(s.artist, []).get(s.artist)).push(s);
-    const lists = shuffle([...byArtist.values()], rng).map((l) => [...shuffle(l.filter((s) => !exclude.has(s.id)), rng), ...shuffle(l.filter((s) => exclude.has(s.id)), rng)]);
-    const q = [];
-    for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) q.push(l[i]);
-    return q;
+    const voca = new Map(); // 「ボカロ（全般）」の曲（ボカロPごと）。全体で選んだアーティスト1組分として数える
+    for (const s of candsOf(p)) {
+      const m = names.has(s.artist) ? byArtist : voca;
+      (m.get(s.artist) || m.set(s.artist, []).get(s.artist)).push(s);
+    }
+    const lists = [...byArtist.values()].map(fresh);
+    // ボカロ（全般）の中ではボカロPを交互に（同じボカロPが続かない）
+    if (voca.size) lists.push(interleave(shuffle([...voca.values()], rng).map(fresh)));
+    return interleave(shuffle(lists, rng));
   };
   const queues = shuffle(players, rng).map((p) => ({ p, q: queueOf(p) }));
   const used = new Set();

@@ -362,3 +362,19 @@ test('アニソンモード: アニソンの曲だけ・年代の範囲・アニ
   assert.equal(qs.length, 30);
   assert.ok(qs.every((q) => db.songs.find((s) => s.id === q.songId).anime));
 });
+
+test('得意アーティスト: ボカロ（全般）は選んだアーティスト1組分として交互に出る・同じボカロPは続かない', () => {
+  const db = JSON.parse(readFileSync(new URL('../data/songs.json', import.meta.url)));
+  const by = (id) => db.songs.find((s) => s.id === id);
+  const others = ['米津玄師', 'YOASOBI'];
+  let voca = 0, other = 0;
+  for (let seed = 1; seed <= 10; seed++) {
+    const qs = buildQuestions(db, { mode: 'artist', count: 30, players: [{ id: 'p0' }, { id: 'p1' }], picks: { p0: [VOCA_PICK, ...others], p1: ['あいみょん'] }, includeVoca: true, maxPerArtist: 2 }, makeRng(seed));
+    const mine = qs.filter((q) => q.owner === 'p0').map((q) => by(q.songId));
+    for (const s of mine) others.includes(s.artist) ? other++ : voca++;
+    const per = {};
+    for (const s of mine.filter((s) => !others.includes(s.artist))) per[s.artist] = (per[s.artist] || 0) + 1;
+    assert.ok(Math.max(0, ...Object.values(per)) <= 1, `同じボカロPが1ゲームに複数: ${JSON.stringify(per)}`);
+  }
+  assert.ok(voca > other * 0.3 && voca < other, `ボカロ ${voca} / ほか ${other}`); // 3組のうち1組分くらい
+});

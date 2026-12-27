@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261226a';
-import * as G from './game.js?v=20261226a';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261226a';
-import * as S from './store.js?v=20261226a';
-import * as V from './voice.js?v=20261226a';
+import * as A from './audio.js?v=20261227a';
+import * as G from './game.js?v=20261227a';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261227a';
+import * as S from './store.js?v=20261227a';
+import * as V from './voice.js?v=20261227a';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
