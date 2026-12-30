@@ -20,6 +20,7 @@ const revReady = new Map();
 const MAX_CACHE = 4;
 
 // ---------------- 途切れの切り分け用の実験スイッチ（音の診断から切り替え。保存してページを読み込み直す） ----------------
+// noSession: iPhone に音声の種類（playback 等）を伝えない（読み上げが車に出ない時の切り分け用）
 // sfxMode: 効果音の鳴らし方。'' = Web Audio（鳴らし終えたら一時停止） / 'close' = Web Audio を鳴らし終えるたびに閉じる / 'file' = 音声ファイル（Web Audio を使わない）
 const EXP_KEY = 'introquiz.audioexp.v1';
 export const EXP = (() => { try { return JSON.parse(localStorage.getItem(EXP_KEY)) || {}; } catch { return {}; } })();
@@ -27,6 +28,7 @@ export function setExp(k, v) { EXP[k] = v; try { localStorage.setItem(EXP_KEY, J
 
 // ---------------- 音声セッション（iPhone） ----------------
 export function setSessionType(type) {
+  if (EXP.noSession) return;
   try {
     if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type;
   } catch {}
@@ -194,7 +196,7 @@ export function takeDiag() {
     src: audio.src.startsWith('blob:') ? 'memory' : audio.src ? 'stream' : 'none',
     waiting: diag.waiting, stalled: diag.stalled,
     session: sessionType(), ctx: ctx ? ctx.state : 'none',
-    exp: EXP.sfxMode || '',
+    exp: [EXP.sfxMode, EXP.noSession && 'noSession'].filter(Boolean).join(','),
   };
   diag.waiting = 0;
   diag.stalled = 0;

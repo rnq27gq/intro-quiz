@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261230b';
-import * as G from './game.js?v=20261230b';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261230b';
-import * as S from './store.js?v=20261230b';
-import * as V from './voice.js?v=20261230b';
+import * as A from './audio.js?v=20261230c';
+import * as G from './game.js?v=20261230c';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261230c';
+import * as S from './store.js?v=20261230c';
+import * as V from './voice.js?v=20261230c';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -454,6 +454,9 @@ function vDiag() {
     <div class="sub" style="margin:8px 0 4px">実験（効果音ありで曲が途切れる時の切り分け用。切り替えるとページを読み込み直します）</div>
     <div class="sub" style="margin:6px 0 2px">効果音の鳴らし方（効果音「あり」の時）</div>
     ${segBtns('setExp', A.EXP.sfxMode || '', [['', 'これまで'], ['close', '毎回閉じる'], ['file', '音声ファイル']])}
+    <div class="sub" style="margin:6px 0 2px">音声の種類を iPhone に伝える（読み上げが車に出ない時の切り分け用）</div>
+    ${segBtns('setExpSession', A.EXP.noSession ? 1 : 0, [[0, '伝える（音楽用）'], [1, '伝えない']])}
+    <p class="sub" style="margin:4px 0 0">いまの音声の種類: ${esc(A.sessionType() ?? '非対応')}</p>
     ${list.length ? `<table><tr><th>日時</th><th>問</th><th>再生元</th><th>待ち</th><th>マイク</th><th>効果音</th><th>音声モード</th></tr>${list.map(row).join('')}</table>` : '<p class="sub">まだ記録がありません（正解発表のたびに記録します）</p>'}
   </details>`;
 }
@@ -627,6 +630,10 @@ const act = {
   setMaxPer: (d) => { syncNames(); st.config.maxPerArtist = +d.v; render(); },
   setExp: (d) => {
     A.setExp('sfxMode', d.v);
+    location.reload();
+  },
+  setExpSession: (d) => {
+    A.setExp('noSession', d.v === '1');
     location.reload();
   },
   toggleExArtist: (d) => {
