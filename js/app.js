@@ -1,9 +1,9 @@
 // 画面遷移とゲーム進行（親スマホ1台完結）
-import * as A from './audio.js?v=20261227a';
-import * as G from './game.js?v=20261227a';
-import { judge, judgeSpoken, normalize } from './match.js?v=20261227a';
-import * as S from './store.js?v=20261227a';
-import * as V from './voice.js?v=20261227a';
+import * as A from './audio.js?v=20261230a';
+import * as G from './game.js?v=20261230a';
+import { judge, judgeSpoken, normalize } from './match.js?v=20261230a';
+import * as S from './store.js?v=20261230a';
+import * as V from './voice.js?v=20261230a';
 
 const $app = document.getElementById('app');
 const APP_VER = new URL(import.meta.url).searchParams.get('v') || '?'; // index.html の ?v= と同じ値
@@ -448,10 +448,13 @@ function logDiag(qs) {
 }
 function vDiag() {
   const list = loadDiag().slice(-12).reverse();
-  const row = (d) => `<tr><td>${new Date(d.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}</td><td>${d.q}</td><td>${d.src === 'memory' ? '✓メモリ' : d.src === 'stream' ? '📶通信' : '-'}</td><td class="${d.waiting ? 'bad' : ''}">${d.waiting}</td><td>${d.mic ? '🎤' : ''}</td><td>${d.sfx ? 'あり' : 'なし'}</td><td>${esc(d.session ?? '非対応')}</td></tr>`;
+  const row = (d) => `<tr><td>${new Date(d.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}${d.exp ? `<br><small>${esc(d.exp)}</small>` : ''}</td><td>${d.q}</td><td>${d.src === 'memory' ? '✓メモリ' : d.src === 'stream' ? '📶通信' : '-'}</td><td class="${d.waiting ? 'bad' : ''}">${d.waiting}</td><td>${d.mic ? '🎤' : ''}</td><td>${d.sfx ? 'あり' : 'なし'}</td><td>${esc(d.session ?? '非対応')}</td></tr>`;
   return `<details class="diag"><summary>🔧 音の診断（途切れる時に見てください）</summary>
     <p class="sub">曲を「✓メモリ」で再生していて「待ち」が 0 なのに途切れる時は、通信ではなく出力（Bluetooth・効果音・マイク）が原因です。途切れた問題の時刻を覚えて、この画面のスクリーンショットを送ってください。</p>
-    ${list.length ? `<table><tr><th>時刻</th><th>問</th><th>再生元</th><th>待ち</th><th>マイク</th><th>効果音</th><th>音声モード</th></tr>${list.map(row).join('')}</table>` : '<p class="sub">まだ記録がありません（正解発表のたびに記録します）</p>'}
+    <div class="sub" style="margin:8px 0 4px">実験（途切れの原因の切り分け用。切り替えるとページを読み込み直します）</div>
+    ${[['direct', '曲の読み込み', 'メモリに丸ごと', 'URLから直接'], ['noSession', '音声モードの設定', 'playback に固定', '設定しない'], ['noRate', '再生速度の設定', '毎回設定', '速度1なら触らない']]
+      .map(([k, label, off, on]) => `<div class="sub" style="margin:6px 0 2px">${label}</div>${segBtns('setExp', A.EXP[k] ? `${k}:1` : `${k}:0`, [[`${k}:0`, off], [`${k}:1`, on]])}`).join('')}
+    ${list.length ? `<table><tr><th>日時</th><th>問</th><th>再生元</th><th>待ち</th><th>マイク</th><th>効果音</th><th>音声モード</th></tr>${list.map(row).join('')}</table>` : '<p class="sub">まだ記録がありません（正解発表のたびに記録します）</p>'}
   </details>`;
 }
 
@@ -622,6 +625,11 @@ const act = {
   setCount: (d) => { syncNames(); st.config.count = +d.v; render(); },
   setSpeak: (d) => { syncNames(); st.config.speak = d.v === '1'; if (st.config.speak) { V.unlockSpeech(); V.speak('読み上げをオンにしました'); } render(); },
   setMaxPer: (d) => { syncNames(); st.config.maxPerArtist = +d.v; render(); },
+  setExp: (d) => {
+    const [k, v] = d.v.split(':');
+    A.setExp(k, v === '1');
+    location.reload();
+  },
   toggleExArtist: (d) => {
     syncNames();
     const exA = S.loadExArtists();

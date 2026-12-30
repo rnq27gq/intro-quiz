@@ -19,8 +19,15 @@ const revFull = new Map(); // url -> Promise<string|null>（逆再生の Blob UR
 const revReady = new Map();
 const MAX_CACHE = 4;
 
+// ---------------- 途切れの切り分け用の実験スイッチ（音の診断から切り替え。保存してページを読み込み直す） ----------------
+// direct: 丸ごと読み込まず URL から直接再生 / noSession: 音声セッションの種類を設定しない / noRate: 速度1の時に再生速度・音程の設定を触らない
+const EXP_KEY = 'introquiz.audioexp.v1';
+export const EXP = (() => { try { return JSON.parse(localStorage.getItem(EXP_KEY)) || {}; } catch { return {}; } })();
+export function setExp(k, v) { EXP[k] = v; try { localStorage.setItem(EXP_KEY, JSON.stringify(EXP)); } catch {} }
+
 // ---------------- 音声セッション（iPhone） ----------------
 export function setSessionType(type) {
+  if (EXP.noSession) return;
   try {
     if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type;
   } catch {}
@@ -42,7 +49,7 @@ function evict(map, readyMap, keep) {
 
 /** 曲を丸ごとダウンロード（同じ URL は1回だけ）。成功すると Blob URL、失敗すると null */
 export function fetchFull(url) {
-  if (!url) return Promise.resolve(null);
+  if (!url || EXP.direct) return Promise.resolve(null);
   if (!full.has(url)) {
     const p = fetch(url, { mode: 'cors' })
       .then((r) => (r.ok ? r.blob() : null))
@@ -154,6 +161,7 @@ export function upgrade(url) {
 
 /** 再生速度。1 以外は音程も変える（早回しは高い声、スローは低い声） */
 export function setRate(r) {
+  if (EXP.noRate && r === 1 && audio.playbackRate === 1) return;
   const keepPitch = r === 1;
   try { audio.preservesPitch = keepPitch; } catch {}
   try { audio.webkitPreservesPitch = keepPitch; } catch {}
@@ -187,6 +195,7 @@ export function takeDiag() {
     src: audio.src.startsWith('blob:') ? 'memory' : audio.src ? 'stream' : 'none',
     waiting: diag.waiting, stalled: diag.stalled,
     session: sessionType(), ctx: ctx ? ctx.state : 'none',
+    exp: ['direct', 'noSession', 'noRate'].filter((k) => EXP[k]).join(','),
   };
   diag.waiting = 0;
   diag.stalled = 0;
