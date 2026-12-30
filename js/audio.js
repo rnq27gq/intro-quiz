@@ -20,14 +20,13 @@ const revReady = new Map();
 const MAX_CACHE = 4;
 
 // ---------------- 途切れの切り分け用の実験スイッチ（音の診断から切り替え。保存してページを読み込み直す） ----------------
-// direct: 丸ごと読み込まず URL から直接再生 / noSession: 音声セッションの種類を設定しない / noRate: 速度1の時に再生速度・音程の設定を触らない
+// sfxMode: 効果音の鳴らし方。'' = Web Audio（鳴らし終えたら一時停止） / 'close' = Web Audio を鳴らし終えるたびに閉じる / 'file' = 音声ファイル（Web Audio を使わない）
 const EXP_KEY = 'introquiz.audioexp.v1';
 export const EXP = (() => { try { return JSON.parse(localStorage.getItem(EXP_KEY)) || {}; } catch { return {}; } })();
 export function setExp(k, v) { EXP[k] = v; try { localStorage.setItem(EXP_KEY, JSON.stringify(EXP)); } catch {} }
 
 // ---------------- 音声セッション（iPhone） ----------------
 export function setSessionType(type) {
-  if (EXP.noSession) return;
   try {
     if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type;
   } catch {}
@@ -49,7 +48,7 @@ function evict(map, readyMap, keep) {
 
 /** 曲を丸ごとダウンロード（同じ URL は1回だけ）。成功すると Blob URL、失敗すると null */
 export function fetchFull(url) {
-  if (!url || EXP.direct) return Promise.resolve(null);
+  if (!url) return Promise.resolve(null);
   if (!full.has(url)) {
     const p = fetch(url, { mode: 'cors' })
       .then((r) => (r.ok ? r.blob() : null))
@@ -126,7 +125,8 @@ export const hasReversed = (url) => revReady.has(url);
 /** ユーザー操作（タップ）の中で呼ぶ: 曲をセットし、無音で一瞬再生して再生許可を得る */
 export async function prime(url, variant = 'normal') {
   setSessionType('playback');
-  if (sfxOn) {
+  if (sfxOn && EXP.sfxMode === 'file') unlockSfx();
+  else if (sfxOn) {
     try {
       ctx ||= new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
@@ -161,7 +161,6 @@ export function upgrade(url) {
 
 /** 再生速度。1 以外は音程も変える（早回しは高い声、スローは低い声） */
 export function setRate(r) {
-  if (EXP.noRate && r === 1 && audio.playbackRate === 1) return;
   const keepPitch = r === 1;
   try { audio.preservesPitch = keepPitch; } catch {}
   try { audio.webkitPreservesPitch = keepPitch; } catch {}
@@ -195,7 +194,7 @@ export function takeDiag() {
     src: audio.src.startsWith('blob:') ? 'memory' : audio.src ? 'stream' : 'none',
     waiting: diag.waiting, stalled: diag.stalled,
     session: sessionType(), ctx: ctx ? ctx.state : 'none',
-    exp: ['direct', 'noSession', 'noRate'].filter((k) => EXP[k]).join(','),
+    exp: EXP.sfxMode || '',
   };
   diag.waiting = 0;
   diag.stalled = 0;
@@ -213,12 +212,46 @@ export function setSfx(on) {
 let idleTimer = 0;
 function idleSoon() {
   clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => { try { if (ctx?.state === 'running') ctx.suspend(); } catch {} }, 1500);
+  idleTimer = setTimeout(() => {
+    try {
+      if (EXP.sfxMode === 'close') { ctx?.close(); ctx = null; } // 閉じて、音楽の出力に影響を残さない
+      else if (ctx?.state === 'running') ctx.suspend();
+    } catch {}
+  }, 1500);
+}
+
+// ---- 効果音を音声ファイルで鳴らす（Web Audio を使わない） ----
+// 正弦波の WAV を作って <audio> で鳴らす。タップの中で一度鳴らした <audio> を使い回す（後からでも鳴らせるように）
+const sfxWav = new Map();
+function toneUrl(freq, ms) {
+  const k = `${freq}:${ms}`;
+  if (!sfxWav.has(k)) {
+    const rate = 44100, n = Math.floor((rate * ms) / 1000);
+    const v = new DataView(new ArrayBuffer(44 + n * 2));
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+    v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(0.25 * Math.sin((2 * Math.PI * freq * i) / rate) * Math.exp((-5 * i) / n) * 0x7fff), true);
+    sfxWav.set(k, URL.createObjectURL(new Blob([v], { type: 'audio/wav' })));
+  }
+  return sfxWav.get(k);
+}
+const sfxPool = [new Audio(), new Audio(), new Audio()];
+let sfxNext = 0;
+function unlockSfx() {
+  for (const a of sfxPool) { a.src = toneUrl(880, 30); a.muted = true; a.play().then(() => { a.pause(); a.muted = false; }, () => { a.muted = false; }); }
+}
+function beepFile(freq, ms) {
+  const a = sfxPool[sfxNext++ % sfxPool.length];
+  a.src = toneUrl(freq, ms);
+  a.play().catch(() => {});
 }
 
 /** ピッ音（カウントダウン用） */
 export function beep(freq = 880, ms = 120) {
   if (!sfxOn) return;
+  if (EXP.sfxMode === 'file') return beepFile(freq, ms);
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
     const go = () => {
